@@ -105,7 +105,7 @@ write('woods', {
 const D11 = tables('### D11.', '## Appendix E').text, start = (re) => pairs(D11.match(re)[1]);
 write('settings', {
 	keys: D11.match(/Keys: (.*)\./)[1].split('; ').map((k) => { const i = k.lastIndexOf(': '); return { name: k.slice(0, i), key: k.slice(i + 2) }; }),
-	hacks: start(/Hacks start at: (.*?)\. Ranges/), hackRanges: ranges(D11.match(/Ranges: (range.*?)\.\n/)[1]), dev: start(/Dev menu switches start at: (.*?)\.\n/), gunFeel: start(/Gun feel starts at: (.*?)\. Ranges/), gunFeelRanges: ranges(D11.match(/Ranges: (recoil.*?)\.\n/)[1]),
+	dev: start(/Dev menu switches start at: (.*?)\.\n/), gunFeel: start(/Gun feel starts at: (.*?)\. Ranges/), gunFeelRanges: ranges(D11.match(/Ranges: (recoil.*?)\.\n/)[1]),
 	gore: start(/Blood and gore starts at: (.*?)\. Ranges/), goreRanges: ranges(D11.match(/Ranges: (blood.*?)\. Presets/)[1]), gorePresets: Object.fromEntries([...D11.matchAll(/(None|Light|Realistic|Brutal|Ridiculous|Paint) \{(.*?)\}/g)].map((m) => [m[1], m[2] ? pairs(m[2]) : {}])),
 	graphics: D11.match(/Graphics presets: (.*?)\./)[1].split(', '), high: start(/What High switches: (.*?)\.\n/), sounds: [...D11.match(/tied to the hallucination: (.*)\./)[1].matchAll(/([A-Z][\w ]+) \((.*?)\)/g)].map((m) => ({ name: m[1], text: m[2] })),
 });

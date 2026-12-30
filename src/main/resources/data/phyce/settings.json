@@ -93,10 +93,6 @@
 			"key": "Tab"
 		},
 		{
-			"name": "Hack menu",
-			"key": "Numpad0"
-		},
-		{
 			"name": "Laptop, in Dealer Mode",
 			"key": "KeyK"
 		},
@@ -141,61 +137,6 @@
 			"key": "KeyP"
 		}
 	],
-	"hacks": {
-		"esp": false,
-		"boxes": true,
-		"bones": false,
-		"names": true,
-		"health": true,
-		"cars": false,
-		"lines": false,
-		"items": false,
-		"range": 150,
-		"aim": false,
-		"aimWhen": "aim",
-		"cone": 14,
-		"smooth": 0.55,
-		"part": "head",
-		"who": "all",
-		"sight": true,
-		"circle": true,
-		"trigger": false,
-		"delay": 0.05,
-		"noRecoil": false,
-		"noSpread": false,
-		"silent": false,
-		"radar": false,
-		"places": false,
-		"blink": false,
-		"aura": false,
-		"reach": 6,
-		"loot": false,
-		"drip": false,
-		"spin": false,
-		"tag": false
-	},
-	"hackRanges": {
-		"range": [
-			30,
-			300
-		],
-		"cone": [
-			2,
-			90
-		],
-		"smooth": [
-			0.05,
-			1
-		],
-		"delay": [
-			0,
-			0.5
-		],
-		"reach": [
-			2,
-			25
-		]
-	},
 	"dev": {
 		"god": false,
 		"fly": false,

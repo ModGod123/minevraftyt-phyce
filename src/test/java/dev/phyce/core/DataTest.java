@@ -27,7 +27,7 @@ public class DataTest {
 	}
 
 	@Test public void counts() throws Exception {
-		assertEquals(21, all(list("guns", null), "id").size()); assertEquals(74, 21 + all(list("items", null), "id").size());
+		assertEquals(22, all(list("guns", null), "id").size()); assertEquals(75, 22 + all(list("items", null), "id").size());
 		assertEquals(24, all(list("substances", null), "id").size()); assertEquals(21, all(list("strains", null), "id").size());
 		assertEquals(42, all(list("vehicles", "vehicles"), "id").size()); assertEquals(66, all(list("effects", "effects"), "id").size());
 		assertEquals(7, list("effects", "presets").size()); assertEquals(14, list("effects", "palettes").size()); assertEquals(19, all(list("woods", "woods"), "name").size());

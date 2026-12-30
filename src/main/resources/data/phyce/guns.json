@@ -578,5 +578,31 @@
 		],
 		"parts": [],
 		"through": 0
+	},
+	{
+		"id": "chowmein",
+		"name": "Chow Chow Mein",
+		"damage": 17,
+		"pellets": 1,
+		"rpm": 620,
+		"mag": 60,
+		"reload": 1.9,
+		"each": false,
+		"spread": 0.012,
+		"climb": 0,
+		"side": 0,
+		"push": 0,
+		"zoom": 1.2,
+		"flags": [
+			"auto",
+			"quiet"
+		],
+		"slow": 1,
+		"text": "Lo mein with intent. Hold right mouse to wind up a big one, then click to throw it",
+		"modes": [
+			"auto"
+		],
+		"parts": [],
+		"through": 0
 	}
 ]

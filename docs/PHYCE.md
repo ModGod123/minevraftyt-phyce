@@ -4,59 +4,61 @@ You are building one Minecraft mod that recreates my whole game PHYCE: Sandbox, 
 
 ## Contents
 
-- 1. What I want (lines 55 to 66)
-- 2. How to use this file (lines 67 to 76)
-- 3. Where things are (lines 77 to 88)
-- 4. What "1:1" means (lines 89 to 103)
-- 5. Rules (lines 104 to 116)
-- 6. Shape of the mod (lines 117 to 134)
-- 7. The city (lines 135 to 185)
-- 8. The player, screen, menus and saves (lines 186 to 210)
-- 9. Items, guns and fighting (lines 211 to 231)
-- 10. People, wizards, gangs and police (lines 232 to 251)
-- 11. Vehicles (lines 252 to 263)
-- 12. The hallucination engine (lines 264 to 288)
-- 13. Home, rolling, the bong and yarts (lines 289 to 305)
-- 14. Shops, money, jobs and food (lines 306 to 321)
-- 15. Sandbox: the dev menu, hacks and garage (lines 322 to 346)
-- 16. Trippy Walks (lines 347 to 357)
-- 17. The story engine, for both stories (lines 358 to 404)
-- 18. Story Mode: all 29 chapters (lines 405 to 448)
-- 19. Dealer Mode: the back room and laptop (lines 449 to 467)
-- 20. Dealer Mode: growing and making (lines 468 to 496)
-- 21. Dealer Mode: selling, sellers and trouble (lines 497 to 522)
-- 22. Dealer Mode: all 20 acts (lines 523 to 559)
-- 23. Graphics, sound and settings (lines 560 to 568)
-- 24. Order of work (lines 569 to 594)
-- 25. Finish line (lines 595 to 617)
-- Appendix A. Story Mode: the complete script of all 29 chapters (lines 618 to 621)
-  - A1. chapters.js: chapters 1 to 6, 18 and 29 (lines 622 to 1589)
-  - A2. errands.js: chapters 7 to 12 (lines 1590 to 2618)
-  - A3. nights.js: chapters 13 to 17 (lines 2619 to 3998)
-  - A4. tickets.js: chapters 19 to 28 (lines 3999 to 5773)
-- Appendix B. Dealer Mode: the complete script of all 20 acts (lines 5774 to 5775)
-  - B1. acts.js (lines 5776 to 7441)
-- Appendix C. Dealer Mode: the numbers (lines 7442 to 7443)
-  - C1. goods.js (lines 7444 to 7836)
-- Appendix D. Every item, gun, vehicle, effect and setting (lines 7837 to 7840)
-  - D1. Guns (lines 7841 to 7888)
-  - D2. Everything else you can carry (lines 7889 to 7947)
-  - D3. Substances in the game (lines 7948 to 7979)
-  - D4. Strains (lines 7980 to 8008)
-  - D5. Yarts, papers (lines 8009 to 8021)
-  - D6. Vehicles (lines 8022 to 8096)
-  - D7. Shops (lines 8097 to 8118)
-  - D8. Places (lines 8119 to 8128)
-  - D9. The hallucination engine: 66 effects (lines 8129 to 8216)
-  - D10. The 19 woods of Trippy Walks (lines 8217 to 8244)
-  - D11. Settings (lines 8245 to 8260)
-- Appendix E. Test values (lines 8261 to 8291)
+- 1. What I want (lines 57 to 68)
+- 2. How to use this file (lines 69 to 78)
+- 3. Where things are (lines 79 to 90)
+- 4. What "1:1" means (lines 91 to 105)
+- 5. Rules (lines 106 to 118)
+- 6. Shape of the mod (lines 119 to 136)
+- 7. The city (lines 137 to 187)
+- 8. The player, screen, menus and saves (lines 188 to 212)
+- 9. Items, guns and fighting (lines 213 to 233)
+- 10. People, wizards, gangs and police (lines 234 to 253)
+- 11. Vehicles (lines 254 to 265)
+- 12. The hallucination engine (lines 266 to 290)
+- 13. Home, rolling, the bong and yarts (lines 291 to 307)
+- 14. Shops, money, jobs and food (lines 308 to 323)
+- 15. Sandbox: the dev menu and garage (lines 324 to 371)
+- 16. Trippy Walks (lines 372 to 410)
+- 17. The story engine, for both stories (lines 411 to 457)
+- 18. Story Mode: all 29 chapters (lines 458 to 501)
+- 19. Dealer Mode: the back room and laptop (lines 502 to 520)
+- 20. Dealer Mode: growing and making (lines 521 to 549)
+- 21. Dealer Mode: selling, sellers and trouble (lines 550 to 575)
+- 22. Dealer Mode: all 20 acts (lines 576 to 612)
+- 23. Graphics, sound and settings (lines 613 to 621)
+- 24. Order of work (lines 622 to 650)
+- 25. Finish line (lines 651 to 672)
+- 26. Creative mode: every item, in tabs (lines 673 to 700)
+- 27. Models and art (lines 701 to 770)
+- Appendix A. Story Mode: the complete script of all 29 chapters (lines 771 to 774)
+  - A1. chapters.js: chapters 1 to 6, 18 and 29 (lines 775 to 1742)
+  - A2. errands.js: chapters 7 to 12 (lines 1743 to 2771)
+  - A3. nights.js: chapters 13 to 17 (lines 2772 to 4151)
+  - A4. tickets.js: chapters 19 to 28 (lines 4152 to 5926)
+- Appendix B. Dealer Mode: the complete script of all 20 acts (lines 5927 to 5928)
+  - B1. acts.js (lines 5929 to 7594)
+- Appendix C. Dealer Mode: the numbers (lines 7595 to 7596)
+  - C1. goods.js (lines 7597 to 7989)
+- Appendix D. Every item, gun, vehicle, effect and setting (lines 7990 to 7993)
+  - D1. Guns (lines 7994 to 8042)
+  - D2. Everything else you can carry (lines 8043 to 8101)
+  - D3. Substances in the game (lines 8102 to 8133)
+  - D4. Strains (lines 8134 to 8162)
+  - D5. Yarts, papers (lines 8163 to 8175)
+  - D6. Vehicles (lines 8176 to 8250)
+  - D7. Shops (lines 8251 to 8273)
+  - D8. Places (lines 8274 to 8283)
+  - D9. The hallucination engine: 66 effects (lines 8284 to 8371)
+  - D10. The 19 woods of Trippy Walks (lines 8372 to 8399)
+  - D11. Settings (lines 8400 to 8413)
+- Appendix E. Test values (lines 8414 to 8444)
 
 ## 1. What I want
 
 Build my whole game PHYCE inside Minecraft: **every mode, every mission, every feature**. It is a first-person and third-person city you can walk and drive, with a hallucination engine that reshapes it live. It has five parts, all of which you must finish:
 
-1. **Sandbox**: the city with everything switched on, a dev menu and a hack menu.
+1. **Sandbox**: the city with everything switched on and a dev menu. The original also has a hack menu. **I don’t want that one in the mod.**
 2. **Story Mode**: 29 chapters, two endings.
 3. **Dealer Mode**: 20 acts, two endings, its own shop, money and save.
 4. **Trippy Walks**: an endless forest of 19 woods.
@@ -71,16 +73,16 @@ This file is long on purpose. It holds the complete scripts of all 49 missions a
 1. Read sections 1 to 6 now.
 2. Read the other sections and appendices when their milestone comes. The table of contents above gives line numbers, so you can read just that part.
 3. **The appendices are the truth.** If a section and an appendix differ, the appendix wins. If both are silent, look in `reference/source/`, then choose what is most fun.
-4. Copy this file into the repo as `docs/PHYCE.md` first. Write a short `CLAUDE.md` that points to it, and keep `PROGRESS.md`: what is done, what is next, how to run the tests. After any break, or when your context is cleared, read those before doing anything.
+4. This file is `docs/PHYCE.md` in the repo. Keep the short `CLAUDE.md` that points to it, and keep `PROGRESS.md`: what is done, what is next, how to run the tests. After any break, or when your context is cleared, read those before doing anything.
 5. If you also have an older file called "PHYCE Dealer Mode" or "PHYCE-Minecraft-Master-Prompt", ignore it. This file replaces it.
 
 ## 3. Where things are
 
-- **GitHub repo:** https://github.com/ModGod123/minevraftyt-phyce (that spelling is correct). The mod’s source goes here. When this prompt was written the repo had no commits, so expect an empty repo and don’t be surprised by it.
+- **GitHub repo:** https://github.com/ModGod123/minevraftyt-phyce (that spelling is correct). The mod’s source goes here. It holds what you have built so far: read `CLAUDE.md`, `PROGRESS.md` and `DIFFERENCES.md` there.
 - **Modrinth modpack:** I have put the project in a Modrinth modpack. Find it before you write any code, in this order:
   1. In the repo: a `.mrpack` file (a zip with `modrinth.index.json` inside) or an unpacked `modrinth.index.json`. Its `dependencies` block names the Minecraft version and the loader.
   2. On this computer, in the Modrinth App’s instances: `%AppData%\ModrinthApp\profiles\` on Windows, `~/Library/Application Support/ModrinthApp/profiles/` on macOS, `~/.local/share/ModrinthApp/profiles/` on Linux. Look for a name like "phyce" or "minevraftyt". `logs/latest.log` states the exact Minecraft version and loader, and the jars in `mods/` confirm the loader (`fabric.mod.json` or `META-INF/neoforge.mods.toml`).
-- **Reference folder (optional, but use it if it is there):** `reference/source/` is the full source code of the original game, tidied so that it is readable. `reference/pictures/` has screenshots of the rooms, screens and modes. `reference/places.json` has exact positions. Read the code of a feature before you rebuild that feature. If the folder isn’t there, this file is enough. The original game’s own GitHub repo may be an old version without Dealer Mode, so don’t rely on it.
+- **Reference folder (optional, but use it if it is there):** `reference/source/` is the full source code of the original game (version 2.4.0, without the hack menu), tidied so that it is readable. `reference/pictures/` has screenshots of the rooms, screens and modes. `reference/places.json` has exact positions. Read the code of a feature before you rebuild that feature. If the folder isn’t there, this file is enough. The original game’s own GitHub repo may be an old version without Dealer Mode, so don’t rely on it.
 
 **Match the pack exactly:** its Minecraft version, its loader, its Java version. If you find neither a pack nor a version, ask me one question, "Which Minecraft version and loader?", and wait. If I say "you choose", use Fabric on the newest Minecraft version that has a stable Fabric API.
 
@@ -90,11 +92,11 @@ Minecraft modding changes quickly. Version 26.1 and later need Java 25 and use M
 
 | Must be identical | Made in Minecraft’s style |
 |---|---|
-| All 29 chapters and 20 acts, every step, their order, choices and endings | Buildings, people, vehicles and items: blocks, voxel models, 16× to 32× textures |
-| Every line of dialogue, caption, goal and message, character for character, curly quotes included | Animations: simple Minecraft-like poses |
+| All 29 chapters and 20 acts, every step, their order, choices and endings | Buildings: blocks with 32× textures. People: Minecraft’s shape, richly drawn. Vehicles, items, plants and furniture: the original’s own models (section 27) |
+| Every line of dialogue, caption, goal and message, character for character, curly quotes included | Animations: in Minecraft’s way, but each action has its own (section 27) |
 | Every price, timer, count, damage, health value, formula, reward and unlock | Mouse minigames become custom screens with the same steps and scoring |
 | Where everything stands in the city (1 metre = 1 block, same x and z) | Aiming, driving and movement, tuned to feel good in Minecraft |
-| Every item, vehicle, strain, effect, hack, cheat and setting in Appendix D, by name | How each one is drawn |
+| Every item, vehicle, strain, effect, dev menu switch and setting in Appendix D, by name | How each one is drawn |
 | Boss tricks and phases | Sounds: vanilla ones, or ones you make |
 
 Some things can’t be the same in this engine: soft metal, flowing blood, muscles in ragdolls. For those, section 9 and section 11 say what the player must be able to see and do. Reach that by the simplest way that works.
@@ -105,8 +107,8 @@ If you differ from the original, pick the closest thing that is fun and add one 
 
 1. **It stays a game.** Substances are game items with game effects, exactly as listed in Appendix D. Never add real doses, recipes, growing or making instructions. The names of real plants are only names, and their effects are invented. Dealer Mode sells only invented goods. Keep the parts that show harm as they are: overdoses, crashes, naloxone, and Juno’s chapter.
 2. **No sexual content, no minors in fights, drugs or crime.** Everybody in the city is an adult. The only children are the lines in the script (the girl at the bus stop), and nobody can hurt them.
-3. All art, models and sounds are made by you in code or drawn by you, or are CC0/MIT and listed in `CREDITS.md`. No real brands or logos, no characters from other games, nothing copied from other mods. Vehicle and shop names are invented: use the ones here.
-4. **Hacks and cheats work only on this mod’s own characters, in this mod’s own world.** They must do nothing to other players and be off on any server.
+3. The models and pictures in the kit are mine: use them (section 27). All other art, models and sounds are made by you in code or drawn by you, or are CC0/MIT and listed in `CREDITS.md`. No real brands or logos, no characters from other games, nothing copied from other mods. Vehicle and shop names are invented: use the ones here.
+4. **No hack menu.** Never build one: no seeing people through walls as a cheat, no aimbot, triggerbot, kill aura, bunny hop, radar cheats or anything like them, and no key for it. The dev menu’s cheats stay. They work only in this mod’s own worlds, and are off on any server.
 5. A photosensitivity warning on first start, a key that returns to normal vision at any moment (N), a flash limiter that is on by default, and a camera-motion setting.
 6. Don’t touch my playing instance until the end. Back it up first, never change my existing worlds, never remove my mods. Test in the development client or in a copy.
 7. **Don’t publish anything to Modrinth.** Its content rules don’t allow projects made mostly by AI to be published publicly, and it has a rule about real-life drugs. This is for my own pack. Tell me if you think I’m about to break those rules.
@@ -187,7 +189,7 @@ Entering a shop, home or the back room is a door, a short fade and a room built 
 
 **Moving:** walk, sprint, walk slowly, jump, lean left and right (Q and E on foot), look behind (C), first or third person (V). Step up kerbs and stairs. Being hit by a car knocks you over (slow) or kills you (fast).
 
-**Keys** are in Appendix D11, all rebindable. The important ones: F use, talk, enter; Tab inventory and dev menu; `` ` `` hallucination editor; M map; K laptop (Dealer Mode); Numpad 0 hacks; B garage; 1 to 9 and the wheel for item slots, the same number again puts the item away; N normal vision; X random effects; T quick effect bar; `[` `]` weaker or stronger; `,` `.` previous and next preset; R reload; Y fire mode, next flower or cart heat; L lights; H horn or siren; G manual gears; P music; U hide the interface. While this mod’s world is open, its keys win over vanilla ones.
+**Keys** are in Appendix D11, all rebindable. The important ones: F use, talk, enter; Tab inventory and dev menu; `` ` `` hallucination editor; M map; K laptop (Dealer Mode); B garage; 1 to 9 and the wheel for item slots, the same number again puts the item away; N normal vision; X random effects; T quick effect bar; `[` `]` weaker or stronger; `,` `.` previous and next preset; R reload; Y fire mode, next flower or cart heat; L lights; H horn or siren; G manual gears; P music; U hide the interface. While this mod’s world is open, its keys win over vanilla ones.
 
 **On screen:**
 - Top left: money, what you carry (Dealer Mode), the current goal with its marker in the world and on the map.
@@ -212,7 +214,7 @@ Entering a shop, home or the back room is a door, a short fade and a room built 
 
 All items are in Appendix D1 and D2. Every one must exist, have its own model in the hand and on the ground, a picture in the inventory, and work.
 
-**Guns (21).** First-person hands hold them properly, with a hip pose and an aimed pose that lines up the real sights. Scopes can be looked through. Each has recoil you can learn, settling, sway, muzzle flash, tracers, casings, a reload animation, its own sound, and fire modes (Y). Shots go through thin walls, car doors and bodies by the "Through" value. Special ones: rocket launcher, grenade launcher, stun gun, minigun (spins up), flamethrower, crossbow (silent), rail gun (goes through people and cars). You can shoot out of cars.
+**Guns (22).** First-person hands hold them properly, with a hip pose and an aimed pose that lines up the real sights. Scopes can be looked through. Each has recoil you can learn, settling, sway, muzzle flash, tracers, casings, a reload animation, its own sound, and fire modes (Y). Shots go through thin walls, car doors and bodies by the "Through" value. Special ones: rocket launcher, grenade launcher, stun gun, minigun (spins up), flamethrower, crossbow (silent), rail gun (goes through people and cars), and **Chow Chow Mein**: an open noodle box in one hand and chopsticks in the other. Hold left mouse to flick noodles that arc and stick to people, cars and walls. Hold right mouse to wind up one big ball (full after 1.1 seconds, damage 25 to 120, costs up to 9 of 60), then click to throw it: it bursts and knocks over whoever is close. Anyone who walks over noodles on the floor may slip. R throws the empty box over your shoulder and opens a new one. You can shoot out of cars.
 
 **Parts** (Appendix D1): sights, muzzles, foregrip, lasers and lights, magazines, and for the pistol also a closed red dot, a compensator, a weapon light, a 50-round drum, a gold trigger and a switch that makes it fully automatic.
 
@@ -254,8 +256,8 @@ Get out of sight and the stars blink while they search the blue circle on the ma
 All 42 are in Appendix D6: cars, vans, trucks, a bus, emergency vehicles, two motorbikes and six hyper cars. Hyper cars never appear in traffic or the garage, only in the dev menu.
 
 - **Driving:** engine, gears (automatic or manual), grip, weight and springs that make a bus feel like a bus and a buggy like a buggy. Handbrake, drifting, nitro if fitted, jumps, rolling over, R to flip upright. Let speeds feel fast: cap ordinary cars at about 35 blocks a second and hyper cars at about 60, in proportion to the table.
-- **Inside:** the player sits in the driver’s seat with hands on the wheel or handlebars, in every vehicle, in first and third person. The interior, mirrors and dashboard are modelled. **Getting in and out is instant, with no animation.**
-- **Motorbikes** lean and are easy to ride. Ctrl + W is a wheelie. Hitting something throws you off.
+- **Inside:** the player sits in the driver’s seat with hands on the wheel or handlebars, in every vehicle, in first and third person. Every car has its own interior, with working dials, mirrors and a steering wheel that turns. They are in the models of section 27. **Getting in and out is instant, with no animation.**
+- **Motorbikes** turn because they lean. Steer and the bike rolls into the corner, faster when slow than when fast; let go and it stands up. Braking in a corner stands it up and runs it wide, too much throttle lets the tail step out, Space slides it. Ctrl + W is a wheelie, Ctrl + S lifts the back wheel under braking, W and S tip the nose in the air. Hitting something throws you off.
 - **Crash damage:** cars bend and break. Give each body at least front, rear, left, right and roof, with several stages of dents that depend on where and how hard it was hit. Hood, doors, bumpers, mirrors, glass and wheels can come off as loose pieces. The engine loses power, smokes, burns and explodes. All crash settings and presets of Appendix D6 change this for real.
 - **Traffic** keeps to lanes and lights, has drivers and sometimes passengers, and stops, swerves or panics. Shoot the driver and the car rolls to a stop. Stop beside a car and press F to take it.
 - **Garage (B):** 36 vehicles, any color. **Tuning:** the sliders and setups of Appendix D6.
@@ -297,7 +299,7 @@ The present picture is the mix of three layers: what the player set in the edito
 
 **The rolling table.** Press F at the coffee table. A custom screen seen from above, everything done with the mouse, every step graded: Break it up → Grind → Roll the filter → Lay the paper → Set the filter → Fill → Shape it → Tuck → Lick → Seal → Pack → Twist. Choose the flower (18 strains) and the paper (Classic, King size, Blunt wrap). The scoring is in section 20. The result burns evenly or badly and lasts longer or shorter by its grade, and **keeps its strain**. Y with a joint in your hand chooses which flower to light next.
 
-**The bong.** On the same table, to the right: Fill it → Ice → Grind → Load → Tamp → Seat the bowl → Light → Draw → Pull the bowl → Clear it → Hold → Breathe out. The water bubbles, the glass turns milky, quick clicks at the end blow rings. Too much smoke, too little water or holding too long makes you cough. Bowl sizes; a party bowl is good for about three hits. Advice lines: "Fill it until the stem is covered, no higher." "Two or three cubes make it smoother." "Stop grinding while it is still fluffy." "Fill the bowl level with the rim." "Two to four light presses. It still has to breathe." "Let go when the glass turns white, before it goes stale." "Keep pulling until the glass is empty." "Two to five seconds is enough."
+**The bong.** On the same table, to the right: Fill it → Ice → Grind → Load → Tamp → Seat the bowl → Light → Draw → Pull the bowl → Clear it → Hold → Breathe out. Strike the lighter (the second click lights it), then hold to pull **with the flame on the bowl until it glows. Then move the flame away: it keeps burning by itself while you pull.** Left on too long, the flame scorches it. Water, packing and the glow all change how fast it draws. Let go when the glass is milky, drag the bowl out by its handle and keep holding to clear the glass in one breath, because smoke left standing goes stale. The water bubbles, the glass turns milky, quick clicks at the end blow rings. Too much smoke, too little water, a scorched bowl or holding too long makes you cough. Bowl sizes; a party bowl is good for about three hits. Graded parts and their weight: water 1, ice 0.5, grind 0.9, load 0.8, packing 0.6, milk 1.6, clearing 1.4, flame 0.9, hold 1. Advice lines: "Fill it until the stem is covered, no higher." "Two or three cubes make it smoother." "Stop grinding while it is still fluffy." "Fill the bowl level with the rim." "Two to four light presses. It still has to breathe." "Let go when the glass turns white, before it goes stale." "Pull the bowl and clear it in one go. Smoke left standing goes stale." "Take the lighter away once the bowl glows. It keeps burning by itself." "Two to five seconds is enough."
 
 **Yarts.** A yart is a cart of a strain screwed into a battery. Two batteries: a box with a screen and a slim pen. Click for a pull, **R** fits the next cart, **Y** changes the heat (Appendix D5). The screen shows volts, pulls and oil left. In the inventory you swap carts, move a cart between batteries, and pick the shell, mouthpiece and heat. A part-used cart keeps its oil. Hold a cart and press F on somebody to sell it: strains fetch different prices, part-used ones less, some people say no, and it is a crime if the police see.
 
@@ -319,41 +321,92 @@ The cook: “Five minutes. It’s always five minutes.” / “Chopsticks are in
 Dealers: “You looking, or you lost?” / “Keep your voice down.” / “I got what the wizards won’t touch.” / “You police? You have to say if you’re police.” / “Nobody gets this stuff. Nobody.” / “Cash. I don’t do favors.”
 Wizards with nothing left: “Patience. My sleeves are empty.” / “The moon must turn first. Find another of my kind.” / “You again? Go and look at something slowly.”
 
-## 15. Sandbox: the dev menu, hacks and garage
+## 15. Sandbox: the dev menu and garage
 
 Start on foot by the park with empty pockets and $60. No goals. Everything in the city works.
 
-**Dev menu** (second half of the Tab menu), docked at the side while the city keeps running. Twelve pages, every control from Appendix D11 and D6:
+**Two ways to get things.** The dev menu below, and Minecraft’s own creative inventory with every item of the mod in it (section 26). Both must be complete.
 
-1. **Items:** pictures of everything, click to get it, "Give me everything".
-2. **Cheats:** one-tap mixes (Bullet time, Low gravity, Super speed, Big heads, Kung fu), Heal me, $500, Clear my wanted level, Turn off every cheat. Can’t be hurt, fly through walls, heal on every kill, running speed, jump height, one-hit kills, super punch, rapid fire, endless ammo, never reload, explosive bullets, hover drive, force field, endless nitro, my car can’t be damaged, reckless traffic, gravity, game speed.
-3. **Go to:** every landmark, the top of the tower, my waypoint.
-4. **Gun feel:** Realistic, Arcade, Brutal; recoil, recovery, kick, spread, scope sway; parts for the gun you hold.
-5. **Spawn vehicles:** all 42 with pictures and colors, hyper cars first; drive it, in front of me, or from the sky; 1 to 12 of them. Repair, flip, launch, blow up, color-changing paint, stop all traffic, repair every car, remove what I spawned.
-6. **Tune my car:** section 11.
-7. **Crashes:** presets, metal, impact, what can break, explosions, "Set one off ahead of me".
-8. **People:** chance they fight back, stand up to a gun, reactions to being shot, riot, stay down, head size, freeze, bring 10 or 30 people here, knock everyone over, bring or visit a wizard, calm everyone.
-9. **Police and gangs:** each on or off, set your stars, never wanted, call a helicopter, drive a patrol car; bring, visit or fight each gang; nobody shoots.
-10. **Blood and gore:** section 9.
-11. **Substances:** strength and length of each one, "Feel it now", "Clear my head".
-12. **Visuals:** filters, wireframe, giant and tiny, folding city, floating objects, time of day, weather, field of view.
+**Dev menu** (Tab, then "Dev menu"), docked at the left side while the city keeps running, just under half the screen wide: a column of page names, then the page. `reference/pictures/51` to `62` show every page. The mouse works in the menu, and W A S D still move you. It has twelve pages. Every control below must exist, must do what it says at once, and starts at the value in Appendix D11 or D6. Numbers in brackets are the lowest and highest value of a slider.
 
-**Hack menu (Numpad 0),** a small window over the running game: ESP (boxes, skeletons, names and distance, health bars, tracker lines, vehicles, dropped items, range), aimbot (when, body part, search circle, strength, only if visible, show the circle), magic bullets, kill aura, triggerbot, no recoil, no spread, blink (jump to the crosshair), loot magnet, money drip, spin, labels for shops and dealers, everyone on the radar, flying. "All off" button. See rule 4: only against this mod’s own characters.
+**1. Items.** A picture of every one of the 75 items, in three groups: "Guns", "Close combat and thrown", "Smokes, substances and gear". Click to get one. Under each: "Click to add", then how many you have, or the spare rounds. Buttons: "Give me everything", "Open inventory".
 
-**Dev menu on the title page:** open or re-lock every chapter of each story, skip the keypad, add or empty money for each mode, start a walk in any wood at any strength, and ready-made sandbox starts: every weapon and $5,000; no way to be hurt; everyone against you; moon gravity; in any hyper car.
+**2. Cheats.**
+- One tap: Bullet time (game speed 0.3), Low gravity (gravity 0.22, jump 1.6), Super speed (running 3, jump 2.5), Big heads (2.6), Kung fu (super punch, jump 2.4, game speed 0.75). Pressing one again switches it off.
+- Buttons: Heal me, $500, Clear my wanted level, Turn off every cheat, and **Creative mode**, which is new: it switches Minecraft’s creative mode on and off in this world.
+- You: Can’t be hurt. Fly through walls (jump goes up, walk slowly goes down). Heal on every kill. Running speed (0.25 to 8). Jump height (0.5 to 8).
+- Fighting: One-hit kills. Super punch (sends people and cars flying). Rapid fire (every gun three times faster). Endless ammo. Never reload. Explosive bullets.
+- In a vehicle: Hover drive (hold jump to lift off, then steer and accelerate as usual). Force field (throws traffic out of your way). Endless nitro. My car can’t be damaged.
+- World: Reckless traffic. Gravity (−0.2 to 3). Game speed (0.05 to 3).
 
-**In both stories** the dev menu, garage, hack menu and hallucination editor are locked. Their keys bring up a keypad. The code is **7002**, and it stays open until you leave the story.
+**3. Go to.** Every landmark of Appendix D8, "Top of the tower" (188 up), "My waypoint", "Open the map".
+
+**4. Gun feel.** Realistic (all 1), Arcade (recoil 0.35, kick 0.6, spread 0.6, sway 0.2), Brutal (recoil 1.9, kick 1.5, spread 1.4, sway 1.8, recovery 0.6). Sliders: Recoil, Recovery, Kick, Bullet spread, Scope sway. The parts for the gun in your hand, fitted at once and seen on the gun.
+
+**5. Spawn vehicles.** All 42, each with its picture. "Hyper cars, only from here" first, then "Everything else". Paint swatches and any color. Where: Drive it, In front of me, From the sky. How many (1 to 12). The vehicle you’re in: Repair, Flip upright, Launch it, Blow it up, Color-changing paint. Everyone else: Stop all traffic, Repair every car, Remove what I spawned.
+
+**6. Tune my car.** Power, Gearing, Weight, Driven wheels (Standard, Front, Rear, All), Nitro, Grip, Downforce, Brakes, Brake balance, Driver aids, Spring stiffness, Dampers, Ride height, Steering lock, Paint, wheels (Standard, Multi-spoke, Five-spoke, Rugged steel, Forged mesh, Truck), underglow (none, pink, cyan, violet, green, orange), and the ready-made setups. Ranges and setups are in Appendix D6. With no car: "Sit in the vehicle you want to work on, or spawn one."
+
+**7. Crashes.** "Cars bend and break", the presets, Softness, Strength, Springiness, Dent size, Fragility, Cabin weakness, Creasing, Shove, Injury, Sparks. What can break: Glass cracks and shatters; Doors, hood and bumpers tear off; Wheels break off; Engine loses power; Wrecks catch fire and explode. Explosions: Size (0.4 to 3), Rubble (0 to 3), Smoke (0 to 2), Camera shake (0 to 2), Shock wave, "Set one off ahead of me".
+
+**8. People.** Chance they fight back (0 to 100%, starts at 10%, rolled each time you punch someone). Stand up to a gun (0 to 100%, starts at 8%). Everyone nearby attacks you. Reactions to being shot (0 is off, up to 2). Stay down. Head size (0.5 to 4). Freeze people. Bring 10 people here, Bring 30, Knock everyone over, Bring a wizard here, Go to a wizard, Calm everyone.
+
+**9. Police and gangs.** Police on or off (off clears every officer, car and helicopter). Wanted level: none to five stars, set at once. Never wanted. Call a helicopter. Drive a patrol car. Gangs on or off. For each of the four: Bring here, Go there, Start a fight. Nobody shoots. Calm everyone.
+
+**10. Blood and gore.** The presets, and every slider and switch of Appendix D11 under these names: Amount, Spray distance, Splat size, How much bodies bleed, How easily limbs come off, Stains last, a color of its own; Arms, legs and heads come off; Wounds and stained clothes; Chunks from explosions; Flowing liquid with Runniness and Time to dry; Footprints and tyre tracks; Pools under bodies; Splatter on walls and cars; Blood on the camera when you’re hurt. "Clean up the city".
+
+**11. Substances.** For each one: Strength (0 to 200%), Length (0.1 to 4), "Feel it now" (full effect at once). "Clear my head".
+
+**12. Visuals.** The six filters (pixel, VHS, night vision, thermal, comic, noir), Giant and tiny, Folding city, Floating objects, each with a strength slider. Wireframe. Time of day, the six kinds of weather, Field of view (40 to 120).
+
+Crash, gore, gun feel and substance settings are saved. Cheats switch off when the game closes.
+
+**Garage (B):** 36 vehicles in groups, in any color, seen from outside or from the driver’s seat. No hyper cars.
+
+**Dev menu on the title page:** open or lock again every chapter of each story; skip the keypad; +$100, +$1,000 or empty the money of each mode; start a walk in any of the 19 woods, with "How strong it gets" (0.2 to 2); and ready-made sandbox starts: every weapon and $5,000; no way to be hurt; everyone against you; moon gravity; in any hyper car.
+
+**In both stories** the dev menu, garage and hallucination editor are locked. Their keys bring up a keypad. The code is **7002**, and it stays open until you leave the story.
+
+**Test it:** one test presses every button and moves every slider of all twelve pages in a running world, reads the result back from the game (health, stars, gravity, number of vehicles, head size and so on), and fails if nothing changed. A second test counts the controls against this section.
 
 ## 16. Trippy Walks
 
-An endless forest. A winding path, hills, and nothing to finish. 19 woods in Appendix D10, each about 230 blocks long along the path, in a new order every time. Sky, fog, ground, glow and light change slowly from one to the next. The name of a wood appears when you enter it, and its line a little later. Every 25 seconds or so comes one of the lines in Appendix D10.
+An endless forest at dusk, noon or midnight. A winding path, hills, and nothing to finish. It has its own world, "PHYCE Walk". You start on foot on the path, hands empty, in a random wood or the one chosen on the title page. The pockets hold 5 joints, 3 shrooms, 2 LSD tabs, 3 balloons and a bong. There is nothing dangerous here, no hunger, no end.
 
-- The same place always grows the same trees. Generate as the player walks, in every direction, not only along the path. Each kind of plant in the table is its own model, 3 to 9 blocks tall: mushrooms with glowing gills, crystals, curling vines, doors standing alone, moons on strings, stacks of books, hands, paper trees, clock trees, candles, honeycombs, umbrellas, organ pipes, lollipops, ribs over the path, trees with eyes that follow you.
-- Grass, ferns, glowing small caps, 150 fireflies.
-- **The hallucination never holds still:** from each of the five voices a few effects at a time fade in for a while and out again, with random strength up to the listed value, colors from the wood.
-- **Something happens every so often**, never the same twice running: a stag made of light walks beside you; a whale the size of a church swims over the treetops; 18 jellyfish rise; six robed walkers pass the other way; a giant 7 to 12 blocks tall crosses the path; seven people dance in a ring; someone who looks like you walks ahead; people lean out from behind trees; eyes open on the trunks.
-- F lets your legs do the walking. `[` and `]` make it weaker or stronger, `` ` `` opens the editor, N is normal vision. The pockets hold 5 joints, 3 shrooms, 2 LSD tabs, 3 balloons and a bong.
-- There is nothing dangerous here, no hunger, no end.
+**The land.** Use these formulas, so that the ground, the plants, the creatures and the path agree. Distances are in blocks, and the path starts at z = 0 and runs towards −z:
+
+- Height of the ground: `1.7·sin(0.031x + 1.7)·cos(0.027z) + 0.55·sin(0.083x + 0.061z) + 0.18·sin(0.31x)·sin(0.27z)`. Build it smooth, with slabs or a ground mesh, not in full-block steps.
+- Middle of the path at z: `x = 15·sin(0.021z) + 8·sin(0.047z + 1.3)`. The path is trodden earth about 3.4 wide, with a soft edge that glows here and there in the wood’s glow color.
+
+**19 woods** in Appendix D10, each 230 blocks long. The first is random, then every third one in the list, round and round, so all 19 come by before one repeats. At a border the two woods mix over about 50 blocks. Hour, sky tint, fog, ground color and glow slide from one to the next over some 10 to 20 seconds and never jump. The wood’s name appears when you enter it. Its own line comes about 9 seconds later. After that, one of the lines in Appendix D10 every 38 to 68 seconds.
+
+**The plants.** The land is divided into cells of 22 × 22 blocks. "Plants a cell" says how many stand in each, and the numbers under "What grows" are the odds. Position, kind, size and turn come from a hash of the cell, so **the same place always grows the same trees**. Nothing grows within 2.7 blocks of the middle of the path (4.6 under the ribs). Plants reach 130 blocks in every direction, also behind you and off the path. Size factor: small ones are common, giants are rare, up to about 3 times. Doors, and the eyes on eye trees, turn towards the path. In The Ribs an arch of giant ribs stands over the path every 7 blocks. Everything you can bump into is solid: you slide round it.
+
+Every kind has a finished model in `meshes/wood/` (section 27): oak, birch, pine, shroomA, shroomB, shroomC, crystal, curl, lamp, door, eye with its eyeball, moon, coral, book, hand, paper, clock, candle, hive, brolly, organ, lolly, cane, rib. Use them. What glows, glows at night.
+
+**The forest floor:** thick swaying grass, ferns, and little glowing caps, all round you with no visible edge, in the wood’s ground color. 150 fireflies within 20 blocks, drifting and blinking.
+
+**The hallucination never holds still.** Five voices, listed in Appendix D10. Each voice always plays one of its effects, never one that another voice is playing. It lasts 26 to 60 seconds, rises for 9 and fades for 9. Its top strength is 65% to 100% of the listed value. Speed 0.35 to 1.05, scale 0.7 to 2, frequency 0.7 to 1.6, any direction, wander up to 0.6, any palette but the first. So five effects are always blending, and no two minutes look the same. What you take from your pockets is added on top. World effects bend the plants, the creatures and the ground too, not only blocks.
+
+**Something happens every 13 to 26 seconds**, never the same twice running:
+
+| What | How |
+|---|---|
+| The stag | A stag made of light steps out of the trees, walks beside you a few blocks ahead for half a minute, shedding sparks, then runs off. `meshes/wood/stag`, four legs that swing |
+| The whale | A whale 36 blocks long swims across, 19 blocks up, slowly rolling, with one low note. `meshes/wood/whale` |
+| Jellyfish | 18 of them rise from the ground, pulse and drift upwards for 46 seconds. `meshes/wood/jelly` |
+| The procession | Six robed walkers with staffs come down the path in two files and pass you without a word |
+| The giant | A person 7 to 12 blocks tall crosses the path in the distance |
+| The dance | Seven people dance in a ring beside the path for 26 seconds |
+| The twin | Somebody who looks like you walks ahead on the path. After 22 seconds they slow down, turn round and look at you, and are gone |
+| Peeking | Up to seven people lean out from behind trees and watch |
+| Eyes | Eyes open on the trunks all around, look at you, blink, and close |
+
+People fade in and out and are tinted. The other modes' "company" uses the same figures.
+
+**Walking.** 2.9 blocks a second, 6.4 sprinting, 1.3 slowly. **F: "Let your legs do it"** walks you along the path at 2.1 and gently turns your view with it; touch any movement key, or F again ("Take over walking"), to stop. `[` and `]` make the whole hallucination weaker or stronger (0 to 1.5 in steps of 0.1), `` ` `` opens the editor, `X` throws in random effects, N is normal vision: then only the forest is left, until you press N again.
+
+**Test it:** walk 1,200 blocks with the legs doing it, and check that five or more woods came by, their names appeared, at least 300 plants stood within sight all the way, all nine events can be started and end by themselves, five effects were always playing, N cleared the picture, and coming back to the start shows the same trees. Take a picture of every wood at its own hour, and of every event. Look at them.
 
 ## 17. The story engine, for both stories
 
@@ -568,27 +621,30 @@ Playing a later act from the list first applies the `after` results of every act
 
 ## 24. Order of work
 
-Finish each milestone, test it, commit it, then start the next. After each one send me a screenshot or a short note, and keep going without waiting, unless something in section 5 needs my answer.
+Finish each milestone, test it, commit it, then start the next. After each one send me screenshots or a short note, and keep going without waiting, unless something in section 5 needs my answer.
 
-1. **Set-up.** Find the pack, set up the project from the official template, an empty mod that loads in the pack’s version. The converter that turns the appendices into data files. `core` passing Appendix E.
-2. **A playable slice: Story chapter 1 from beginning to end**, on a small piece of the city: the park, Mirrow, dialogue, buying, taking the tab, a first ten effects, home, the couch, the company, saving. Plain art is fine. Show me this before building wide.
-3. **The city:** generator, districts, landmarks, shopfronts, day and night, weather, map and waypoints.
-4. **Player and interface:** HUD, inventory, menus, saves, settings, title page.
-5. **The hallucination engine:** all 66 effects, editor, presets, substances, strains.
-6. **Fighting:** all guns and parts, close combat, reactions, gore, explosions.
-7. **People:** crowd, wizards, gangs, police with all five stars.
-8. **Vehicles:** all 42, traffic, damage, garage, tuning.
-9. **Shops, jobs, food, home, rolling, bong, yarts.**
-10. **Sandbox finished:** dev menu, hack menu, title-page dev menu.
-11. **Trippy Walks:** all 19 woods and all visitors.
-12. **Story chapters 1 to 6 and 18.**
-13. **Chapters 7 to 12.**
-14. **Chapters 13 to 17.**
-15. **Chapters 19 to 29, both endings.**
-16. **Dealer Mode, acts 1 to 10**, with the back room, laptop, growing, making and selling.
-17. **Dealer Mode, acts 11 to 20, both endings.**
-18. **Looks and sound:** models, textures, animations, effects, screens, performance.
-19. **Into the pack:** section 25.
+Milestones 1 (set-up) and 2 (Story chapter 1 and Dealer act 1) are done. The new order puts Sandbox and Trippy Walks first:
+
+3. **Art and items.** The mesh loader and renderer, all models and icons in, **every item registered, in the creative tabs, and doing something in any world** (sections 26 and 27). Swap the plain art of milestone 2 for the new.
+4. **The hallucination engine:** all 66 effects, editor, presets, substances, strains, N, flash limiter.
+5. **Trippy Walks:** all 19 woods, the five voices, all nine events. Playable from the title page.
+6. **The city:** generator, districts, landmarks, shopfronts, day and night, weather, map and waypoints.
+7. **Player and interface:** HUD, inventory, menus, saves, settings, title page. The Sandbox opens from here on.
+8. **Fighting:** all guns and parts, close combat, reactions, gore, explosions.
+9. **People:** crowd, wizards, gangs, police with all five stars.
+10. **Vehicles:** all 42, traffic, damage, garage, tuning.
+11. **Shops, jobs, food, home, rolling, bong, yarts.**
+12. **Sandbox finished:** all twelve pages of the dev menu, the dev menu on the title page.
+13. **Story chapters 2 to 6 and 18.**
+14. **Chapters 7 to 12.**
+15. **Chapters 13 to 17.**
+16. **Chapters 19 to 29, both endings.**
+17. **Dealer Mode, acts 2 to 10**, with the back room, laptop, growing, making and selling.
+18. **Dealer Mode, acts 11 to 20, both endings.**
+19. **Looks and sound, a second time:** go through every model, texture, animation, effect, screen and sound with fresh eyes, and performance.
+20. **Into the pack:** section 25.
+
+The dev menu grows along the way: when a milestone brings something that a page controls, add that page’s controls in the same milestone.
 
 At the start of each milestone, write its features from this file as a checklist in `PROGRESS.md`. A milestone is done when every line is ticked and tested, not when it compiles.
 
@@ -597,7 +653,8 @@ At the start of each milestone, write its features from this file as a checklist
 Don’t tell me it’s done until all of this is true. Show the command and its result for each check.
 
 - [ ] Unit tests for `core` pass, with every value in Appendix E.
-- [ ] A **data test** counts what the mod has registered against Appendix D and fails on any gap: 21 guns, 74 items, 24 substances, 21 strains, 42 vehicles, 66 effects, 7 presets, 19 woods, 3 kinds of shop with 29 doors, 12 dealers, every dev menu and hack switch.
+- [ ] A **data test** counts what the mod has registered against Appendix D and fails on any gap: 22 guns, 75 items, 24 substances, 21 strains, 42 vehicles, 66 effects, 7 presets, 19 woods, 3 kinds of shop with 29 doors, 12 dealers, every dev menu switch. It also fails if anything called a hack is registered, bound to a key or shown in a menu.
+- [ ] The **creative test** and the **art test** of sections 26 and 27 pass.
 - [ ] A **script test** pulls every line passed to `say`, `lines`, `call`, `whisper`, `goal`, `caption` and `toast` out of Appendix A and B and fails if one is missing from the mod or differs by a single character. There are 29 chapters and 20 acts (51 steps).
 - [ ] A **playthrough test** runs both stories in a real game server (game tests or a scripted player), first step to last, once for each of the four endings, doing what each goal asks. It also dies once in a fight, lets one timer run out, and quits and reloads in the middle of a chapter.
 - [ ] A test for each boss: beaten the intended way with the chapter’s kit, and not beaten by standing still.
@@ -613,7 +670,103 @@ Don’t tell me it’s done until all of this is true. Show the command and its 
 
 If something can’t be tested where you are running, say so plainly instead of guessing.
 
-**Start now:** find the pack and tell me in two or three sentences which Minecraft version, loader and mods you found. Then begin milestone 1.
+## 26. Creative mode: every item, in tabs
+
+**Everything this mod adds can be found in Minecraft’s creative inventory**, in its own tabs, with its name, its picture and one line of text. Creative mode must work in the Sandbox and Walk worlds (dev menu, page 2, or `/gamemode creative`) and in an ordinary creative world.
+
+| Tab | Its icon | What is in it, in this order |
+|---|---|---|
+| PHYCE Guns | Pistol | the 22 guns, loaded; the 14 parts of Appendix D1; bat, knife, machete; grenade, molotov |
+| PHYCE Smokes and substances | Joint | a plain joint and one for each of the 18 flowers; every other item of the kinds smoke, eat, roll and bong in Appendix D2 that isn’t food or a yart; naloxone |
+| PHYCE Yarts | Box battery | both batteries, empty; both with a cart fitted; 18 carts, one for each flower |
+| PHYCE Food and drink | Lo mein | chips, sandwich, lo mein, orange chicken, fried rice, brownie, soda, energy drink, beer, wine, whiskey |
+| PHYCE Dealer | Nightjar | nightjar, night roll, porchlight, hush; seeds, the Old Lady’s cutting, soil, feed, empty bags; every upgrade and tool the laptop sells |
+| PHYCE Vehicles | Sedan | all 42. Use one on the ground to park it there. The color can be chosen |
+| PHYCE People | Wizard | a spawn egg for every kind: passers-by, wizard, officer, armored officer, a member of each of the four gangs, alley dealer, clerk, cook, buyers, people sleeping out, every named person, every boss; and the walk’s stag, whale, jellyfish and giant |
+| PHYCE Home and street | Couch | everything in `meshes/home`, `meshes/den`, `meshes/grow` and `meshes/street` as blocks to place; shop counters, shelves, fridges and signs; the city’s own building blocks |
+| PHYCE The woods | Red mushroom tree | every plant of the 19 woods in small, normal and giant; grass, ferns, glowing caps, eyes; a bottle of each wood’s air, which gives the place you stand its sky, fog and light |
+
+Rules:
+
+- **One list in code feeds the registry, the tabs, the dev menu’s Items page and the tests.** Nothing can be registered and forgotten.
+- Things that come in kinds (a strain, a color, how much oil is left, fitted parts, rounds in the magazine) are one item with data components. Each kind still gets its own entry in the tab.
+- **Every item does its job in every world**, not only while a mode runs. Today `Takeable.use` does nothing unless a story is running: change that. A gun shoots, food heals, a joint of Blue Dream brings Blue Dream’s picture and body effects, a car drives, a couch can be sat on. Outside the mod’s own worlds the vanilla HUD stays, and the mod adds only what the item in hand needs: ammunition, speed, the name of what you are feeling.
+- N ends the hallucination in every world.
+- A tooltip has the name, the text from Appendix D, and the numbers that matter (damage, rounds, strain, oil left). Search finds things by name and by kind, so "gun", "strain" and "car" work.
+- Pick block works on everything placed.
+- On a server the mod stays quiet: section 5, rule 4.
+
+**The creative test** opens the creative inventory in a real client and fails if: a registered item is in no tab; the number of entries differs from the data files; an item has the missing-texture picture, no name or no text; two items share a picture without a reason written down; or using it once in an ordinary creative world changes nothing. It saves a screenshot of every tab. Look at each one.
+
+## 27. Models and art
+
+**I want very good models and art for everything.** Plain boxes, noise textures and "good enough for now" are not enough any more. The bar: put a screenshot of the mod next to `reference/pictures`, and somebody who knows PHYCE says "that’s it".
+
+### What you already have
+
+The original game’s own models are in the kit, ready for this mod. They belong to me. Use them instead of building copies out of cubes.
+
+- `assets/phyce/meshes/**.glb`: 398 models. `meshes/index.json` lists every one with its number of triangles, its size in blocks, the names of its parts, and its `info`.
+- `assets/phyce/textures/item/**.png`: 266 pictures of 64 × 64 with a clear background, one for each thing. `textures/item/joint/<strain>.png` and `textures/item/cart/<strain>.png` are there for each flower.
+- `assets/phyce/textures/gui/picture/{gun,vehicle}/*.png`: 256 × 256 for the garage and the menus.
+
+| Folder | What | Notes |
+|---|---|---|
+| `gun/` | 21 guns, and `_low` versions | the moving parts are separate: body, slide, barrel, bolt, pump, mag, cyl, hammer, trigger, rocket, scope … `_low` is for other people’s hands and for the ground |
+| `part/` | 14 parts | box is the closed red dot, x3 the scope, quiet the suppressor, comp the compensator, lamp the weapon light, long the extended magazine, gold the trigger, switch the full-auto switch |
+| `item/` | everything else you carry | `chowmein` has `box` and `sticks`. `lomein_0` to `_5` and the other two meals: the box with that many bites left. `yart_empty` and `yartpen_empty`: a battery without a cart |
+| `cart/` | 18 carts | put one at the same origin as an empty battery and it sits in its socket. Parts: model, oil, glass |
+| `vehicle/` | 42 vehicles in three versions | no ending: full model with the cabin, for up to about 24 blocks. `_mid`: to 64. `_far`: beyond. Loose parts: hood, trunk, front, rear, doorL, doorR, mirrorL, mirrorR |
+| `wheel/`, `steering/` | 7 rims, 4 steering wheels | wheels have a radius and width of 1: scale them with `wheelWidth, wheelRadius, wheelRadius` from the vehicle’s info |
+| `wood/` | plants and creatures of the walks | `_far` for beyond 40 blocks. `shrooma`, `shroomb`, `shroomc` are the table’s shroomA, B and C: file names are lower case |
+| `home/`, `den/` | furniture | `was` is where it stood, measured from the middle of the room’s floor |
+| `grow/` | the dealer’s plants, six stages, and porchlights | |
+| `street/` | lamps, signals, tree, bench, bins, hydrant, mailbox, camp … | `signal` info has the place and color of each light |
+
+**The format** is plain glTF 2.0 binary, so any glTF tool opens it. To read it in the mod you need only this much:
+
+- 1 unit is 1 block. Y is up, **−Z is forward**, +X is right. Vehicles stand on y = 0.
+- Every node has one mesh with one primitive, and at most a `translation`, which is also the pivot of that part. No rotations, no scales, no skins.
+- `POSITION`: 3 floats. `NORMAL`: 3 signed bytes, normalized, 4 bytes apart. Indices: 16 or 32 bit. All little-endian.
+- `COLOR_0`: 4 unsigned bytes. **It is sRGB, ready for the screen**, not linear as glTF usually has it. Soft shadows are already painted in, so the models look right in Minecraft’s simple light. The fourth byte is how solid it is: draw parts called `glass` and `oil` see-through, after the rest.
+- `_MATERIAL`: 4 unsigned bytes: roughness, metal, glow, paint. Where **paint** is 255, multiply the color by the vehicle’s paint. `info.paint` is set for vehicles that always have the same one. Where **glow** is above 0, draw it at full brightness in proportion. Use roughness and metal for a small moving highlight, so that chrome, glass and lacquer read as such.
+- Nodes called `leaves` also have `TEXCOORD_0` and use `meshes/street/leaf.png` with cut-out transparency.
+
+`info` for guns: `view` is where the model’s origin sits from the eye when held at the hip (x right, y up, z back). `aim` is the z when aiming; then the sight line, `sight[1]` above the origin, goes through the middle of the screen. `muzzle` is the tip. `offHand` is where the other hand holds it ("pistol" means both hands round the grip). `action` says what moves when it fires (slide, bolt, pump, hand), `travel` by how much. `rail` and `under` are the [y, z] where a sight and a foregrip clamp on. `info` for vehicles: wheels, seats, where the steering wheel goes and how far it tilts.
+
+**The kit was checked** by drawing all of these files outside the game. They have not been in Minecraft yet, so the first thing to do is to get one gun, one car and one tree on screen and compare them with their pictures.
+
+### How to draw them
+
+- One loader, one baked form in memory, one renderer with three doors: item, entity, block. Read this Minecraft version’s own code and the current Fabric documentation for how items, entities and blocks are drawn now. Don’t write it from memory.
+- **In the inventory** an item shows its PNG. **In the hand, on the ground, in frames and on other people** it shows its mesh. Item definitions can choose by where the item is displayed.
+- **Vehicles, plants and street things live in buffers on the graphics card** and are drawn from there. Don’t send thousands of corners again every frame. Things that never move are baked into the chunks if this version’s rendering API allows arbitrary shapes there: then they get light, fog and the bending of the world for free.
+- The bending effects must move meshes exactly as they move blocks. `bend.glsl` belongs in every shader that draws the world.
+- Look things up by distance, draw only what can be seen, and measure: 20 vehicles and 400 plants in view must not cost more than a few milliseconds.
+
+### What you still have to make, and how good it has to be
+
+**Hands.** First person shows both arms, in the player’s own skin and sleeve, with modelled fingers that close round what they hold. A pistol grip, a fore-end, a lighter, a can, chopsticks and a steering wheel are held in different ways. Every item gets a drawing motion, an idle sway, and its own use: firing with the slide or bolt moving and the case flying out, a reload in which the magazine really comes out and goes in, biting, sipping, lighting, inhaling with a glowing tip, breathing out, throwing, striking.
+
+**People.** Minecraft’s shape, but not Minecraft’s plainness: 128 × 128 skins with eyes, brows, mouth, shaded folds, pockets, laces. Second-layer clothes and extra modelled parts: hair with volume, caps, hoods, beanies, glasses, beards, scarves, bags, chains, coats that swing. At least 40 different passers-by, made by combining faces, hair, clothes and colors. Wizards, police, armored police, each gang in its color, clerks, cooks and people sleeping out are known at a glance. Every named person and every boss has a face and clothes of their own, as the scripts describe them. They blink, look at you, move their mouth when they talk, and hold things properly. Walking, running, jogging, sitting, smoking, dancing, leaning, hands up, limping, crawling and falling each have their own animation.
+
+**The city.** Blocks with 32 × 32 textures drawn for this city: at least six kinds of brick, stone, plaster, glass front, metal shutter, wood siding, roof tar, pavement, asphalt with cracks, patches and tyre marks, painted lines. Several versions of each, so nothing repeats visibly. Edges and corners get trims, ledges, gutters, cables, air conditioners, fire escapes and awnings. Windows show curtains, plants and light, some on and some off. Signs are made with the shop’s own name. Look at each district’s picture before building it.
+
+**Shops and rooms.** Shelves carry the real items from `meshes/item`, dozens of them, with price tags. Fridges glow. Your room, the back room and the other place are furnished from `meshes/home` and `meshes/den`, and lit warmly.
+
+**Effects.** Muzzle flash, tracers, sparks by what was hit, smoke that thins out, fire, blood, breaking glass, tyre smoke, rain on puddles, breath and vapor. Drawn as soft sprites of your own, not vanilla particles in another color.
+
+**Screens.** The colors of section 8, a proper wide bold typeface with an open license (list it in `CREDITS.md`), drawn panels and buttons. No grey vanilla buttons anywhere in the mod. Big painted pictures on the title page, made from the mod’s own screenshots.
+
+**Sound.** Every gun, engine, door, step, shop bell and bite has its own sound, made in code or CC0. No silent item.
+
+### Rules for art
+
+1. Original only: section 5, rule 3. No real brands or logos, nothing traced from other games or mods.
+2. Never leave a placeholder without a line in `PROGRESS.md`. Never ship the purple-and-black square.
+3. **Look at everything you make.** After each group of models, take a screenshot in the game and open it: in the hand from the player’s eyes, in third person, on the ground, in the inventory. Compare with `reference/pictures` or the PNG. Write down what is worse, fix it, look again.
+
+**The art test** fails if: an item, block, entity or vehicle has no model or no picture; a mesh in `index.json` is used nowhere; a texture is missing in the log; an item mesh in the hand covers more than 60% of the screen or less than 1%; or a gun’s sights are more than 2 pixels away from the middle of the screen when aiming. It makes one sheet each of all items in the hand, all guns aimed, all vehicles from outside and from the driver’s seat, all people, all furniture and all plants. Send me those sheets.
 
 ## Appendix A. Story Mode: the complete script of all 29 chapters
 
@@ -7865,6 +8018,7 @@ Damage is on the 100 HP scale. Kick is climb, sideways, push back. "Through" is 
 | crossbow | Crossbow | 135 | 60 | 1 | 1.7 | 0.0015 | 0.012 / 0.1 / 0.8 | 2.6 | quiet. Nobody hears it but them | single |  | 0.6 |
 | railgun | Rail gun | 260 | 42 | 4 | 2.8 | 0.0004 | 0.05 / 0.2 / 2.8 | 3 | beam slows you to 0.85. Goes through people, cars and the people behind the cars | single |  | 0.98 |
 | flamer | Flamethrower | 5 | 1100 | 200 | 3.2 | 0.05 | 0.0006 / 0.3 / 0.06 | 1.1 | auto, flame slows you to 0.85. Short range, long consequences | auto |  |  |
+| chowmein | Chow Chow Mein | 17 | 620 | 60 | 1.9 | 0.012 | 0 / 0 / 0 | 1.2 | auto, quiet. Lo mein with intent. Hold right mouse to wind up a big one, then click to throw it | auto |  |  |
 
 What each part changes (before → after):
 
@@ -8113,6 +8267,7 @@ Prices are [item, dollars, how many you get].
 **wok** (LUCKY CARTON / NIGHT NOODLES, sign #b3121f):
 - From the wok, boxed to go: Lo mein $11, Orange chicken $13, Fried rice $9
 - Cold drinks: Soda $2, Beer $4, Energy drink $4
+- Not on the menu: Chow Chow Mein $88
 
 **Alley dealers**, 12 of them, each with 9 of these: Cocaine $30, Crack $20, Crystal $25, Down $25, Fentanyl $15, PCP $25, Opium $30, Ketamine $25, DMT $35, Bars $12 for 2, Lean $15, Study pills $18 for 2, 2C-B $15, Salvia $14, LSD tab $12 for 2, Pill $10 for 2. And 3 of these: Pistol $90, SMG $220, Revolver $160, Machete $35, Grenade $40 for 2, Naloxone $10. And 5 carts at $14. Names: Half-Moon, Teeth, Uncle Static, Slim, The Dentist, Quarters, Mothman, Lefty, Cousin Ray, Nine Lives, Wet Paul, Sundial.
 
@@ -8244,9 +8399,7 @@ The five voices the hallucination drifts between, each picking a few at a time: 
 
 ### D11. Settings
 
-Keys: Move forward / accelerate: KeyW; Move back / brake and reverse: KeyS; Move left / steer left: KeyA; Move right / steer right: KeyD; Sprint / hold breath / nitro: ShiftLeft; Jump / handbrake: Space; Walk slowly: ControlLeft; Get in or out, talk, pick up, use lifts: KeyF; Map and waypoints: KeyM; Switch camera: KeyV; Look behind: KeyC; Headlights: KeyL; Horn: KeyH; Lean right / shift up: KeyE; Lean left / shift down: KeyQ; Automatic / manual gearbox: KeyG; Reload / flip car upright: KeyR; Garage: KeyB; Inventory: KeyI; Fire mode: KeyY; Next slot: KeyZ; Drop what you hold: KeyJ; Inventory and dev menu: Tab; Hack menu: Numpad0; Laptop, in Dealer Mode: KeyK; Hallucination editor: Backquote; Normal vision on / off: KeyN; Randomize effects: KeyX; Next preset: Period; Previous preset: Comma; Stronger: BracketRight; Weaker: BracketLeft; Quick effect bar: KeyT; Hide interface: KeyU; Play / pause music: KeyP.
-
-Hacks start at: esp false, boxes true, bones false, names true, health true, cars false, lines false, items false, range 150, aim false, aimWhen aim, cone 14, smooth 0.55, part head, who all, sight true, circle true, trigger false, delay 0.05, noRecoil false, noSpread false, silent false, radar false, places false, blink false, aura false, reach 6, loot false, drip false, spin false, tag false. Ranges: range 30 to 300, cone 2 to 90, smooth 0.05 to 1, delay 0 to 0.5, reach 2 to 25.
+Keys: Move forward / accelerate: KeyW; Move back / brake and reverse: KeyS; Move left / steer left: KeyA; Move right / steer right: KeyD; Sprint / hold breath / nitro: ShiftLeft; Jump / handbrake: Space; Walk slowly: ControlLeft; Get in or out, talk, pick up, use lifts: KeyF; Map and waypoints: KeyM; Switch camera: KeyV; Look behind: KeyC; Headlights: KeyL; Horn: KeyH; Lean right / shift up: KeyE; Lean left / shift down: KeyQ; Automatic / manual gearbox: KeyG; Reload / flip car upright: KeyR; Garage: KeyB; Inventory: KeyI; Fire mode: KeyY; Next slot: KeyZ; Drop what you hold: KeyJ; Inventory and dev menu: Tab; Laptop, in Dealer Mode: KeyK; Hallucination editor: Backquote; Normal vision on / off: KeyN; Randomize effects: KeyX; Next preset: Period; Previous preset: Comma; Stronger: BracketRight; Weaker: BracketLeft; Quick effect bar: KeyT; Hide interface: KeyU; Play / pause music: KeyP.
 
 Dev menu switches start at: god false, fly false, ammo false, noReload false, explosive false, superPunch false, speed 1, jump 1, gravity 1, time 1, freezePeople false, freezeTraffic false, riot false, ceasefire false, neverWanted false, ragdollCalm false, heads 1, boost 1, grip 1, carProof false, wire false, rainbow false, oneHit false, rapid false, vampire false, hover false, field false, rush false, nitro false.
 

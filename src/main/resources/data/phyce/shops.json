@@ -400,6 +400,16 @@
 							"n": 1
 						}
 					]
+				},
+				{
+					"name": "Not on the menu",
+					"goods": [
+						{
+							"name": "Chow Chow Mein",
+							"price": 88,
+							"n": 1
+						}
+					]
 				}
 			],
 			"doors": [
