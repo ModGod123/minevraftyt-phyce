@@ -35,7 +35,6 @@ final class PersonRenderer extends LivingEntityRenderer<Person, PersonRenderer.S
 		pose.pushPose();
 		if (s.act.equals("float")) pose.translate(0, 0.28 + Mth.sin(s.ageInTicks * 0.07f) * 0.12, 0);
 		if (s.act.equals("down")) { pose.rotate(com.mojang.math.Axis.YP.rotationDegrees(180 - s.bodyRot)); pose.translate(0, 0.14, 0.85); pose.rotate(com.mojang.math.Axis.XP.rotationDegrees(-90)); pose.rotate(com.mojang.math.Axis.YP.rotationDegrees(-180 + s.bodyRot)); }
-		else if (s.act.equals("drive")) pose.translate(0, -0.62, 0);
 		super.submit(s, pose, out, camera); pose.popPose();
 	}
 

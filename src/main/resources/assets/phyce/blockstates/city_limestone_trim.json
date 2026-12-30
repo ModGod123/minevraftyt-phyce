@@ -1,0 +1,11 @@
+{
+	"variants": {
+		"axis=z": {
+			"model": "phyce:block/city_limestone_trim"
+		},
+		"axis=x": {
+			"model": "phyce:block/city_limestone_trim",
+			"y": 90
+		}
+	}
+}

@@ -1,0 +1,11 @@
+{
+	"variants": {
+		"axis=z": {
+			"model": "phyce:block/city_goods_flowers"
+		},
+		"axis=x": {
+			"model": "phyce:block/city_goods_flowers",
+			"y": 90
+		}
+	}
+}

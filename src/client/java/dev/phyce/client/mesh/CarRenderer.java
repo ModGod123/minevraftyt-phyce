@@ -17,7 +17,7 @@ import net.minecraft.util.*;
 import net.minecraft.world.phys.AABB;
 
 public final class CarRenderer extends EntityRenderer<Car, CarRenderer.State> {
-	public static final class State extends EntityRenderState { String kind = "sedan", wheels = "", glow = ""; int paint, lost, dents, tilt; float yaw, roll, steer, sway, dive, height; boolean bike; }
+	public static final class State extends EntityRenderState { String kind = "sedan", wheels = "", glow = ""; int paint, lost, dents, tilt; float yaw, roll, steer, sway, dive, height; boolean bike, mine; }
 	private static final net.minecraft.resources.Identifier SOFT = Phyce.id("textures/misc/soft.png");
 	/** The tuning menu's names, in the order of the kit's wheels. */
 	public static final java.util.List<String> WHEELS = java.util.List.of("Multi-spoke", "Five-spoke", "Rugged steel", "Forged mesh", "Truck");
@@ -29,6 +29,7 @@ public final class CarRenderer extends EntityRenderer<Car, CarRenderer.State> {
 		super.extractRenderState(car, s, part);
 		s.kind = car.kind(); s.paint = car.paint(); s.yaw = car.getYRot(part); s.roll = Mth.lerp(part, car.rollO, car.roll); s.steer = Mth.lerp(part, car.steerO, car.steer); s.sway = Mth.lerp(part, car.swayO, car.sway); s.dive = Mth.lerp(part, car.diveO, car.dive);
 		s.lost = car.lost(); s.dents = car.dents(); s.tilt = car.tilt(); s.bike = car.bike(); s.height = (float) car.tune("height"); s.wheels = car.fitted("wheels", ""); s.glow = car.fitted("glow", "");
+		var me = Minecraft.getInstance(); s.mine = me.player != null && me.player.getVehicle() == car && car.getControllingPassenger() == me.player && me.options.getCameraType().isFirstPerson();
 		if (Rules.on("dev.rainbow") && Minecraft.getInstance().player != null && Minecraft.getInstance().player.getVehicle() == car) s.paint = java.awt.Color.HSBtoRGB(s.ageInTicks * 0.012f, 0.85f, 1) & 0xffffff;
 	}
 	@Override protected AABB getBoundingBoxForCulling(Car car, float part) { return car.getBoundingBox().inflate(4); }
@@ -44,7 +45,7 @@ public final class CarRenderer extends EntityRenderer<Car, CarRenderer.State> {
 		// The body moves on its springs; the wheels stay on the road.
 		at.pushPose(); at.translate(0, s.height, 0); if (!s.bike) at.rotate(Axis.ZP.rotationDegrees(s.sway)); at.rotate(Axis.XP.rotationDegrees(s.dive * (s.bike ? 0.4f : 1)));
 		Meshes.draw(to, shape, at, s.paint, s.lightCoords, s.lost == 0 ? null : (p, m) -> { int n = Car.PARTS.indexOf(p.name()); return n < 0 || (s.lost & 1 << n) == 0; }, bend);
-		if (size.isEmpty() && i.has("steeringAt")) steering(to, i, at, s.paint, s.lightCoords, s.steer); at.popPose();
+		if (size.isEmpty() && i.has("steeringAt")) { steering(to, i, at, s.paint, s.lightCoords, s.steer); if (s.mine) hands(to, i, at, s.lightCoords, s.steer, full); } at.popPose();
 		wheels(to, i, size, at, s.paint, s.lightCoords, s.roll, s.steer, WHEELS.contains(s.wheels) ? "wheel/" + WHEELS.indexOf(s.wheels) : null, s.lost >> 9);
 		at.popPose(); super.submit(s, at, to, camera);
 	}
@@ -74,6 +75,14 @@ public final class CarRenderer extends EntityRenderer<Car, CarRenderer.State> {
 	private static void steering(SubmitNodeCollector to, JsonObject i, PoseStack at, int paint, int light, float steer) {
 		JsonArray p = i.getAsJsonArray("steeringAt"); at.pushPose(); at.translate(p.get(0).getAsFloat(), p.get(1).getAsFloat(), p.get(2).getAsFloat());
 		at.rotate(Axis.XP.rotation(i.get("steeringTilt").getAsFloat())); at.rotate(Axis.ZP.rotationDegrees(-steer * 4)); Meshes.draw(to, Shape.of(i.get("steering").getAsString()), at, paint, light, null); at.popPose();
+	}
+
+	/** The driver's own hands, at ten to two; they go round with the wheel. */
+	private static void hands(SubmitNodeCollector to, JsonObject i, PoseStack at, int light, float steer, Shape car) {
+		JsonArray p = i.getAsJsonArray("steeringAt"); at.pushPose(); at.translate(p.get(0).getAsFloat(), p.get(1).getAsFloat(), p.get(2).getAsFloat()); at.rotate(Axis.XP.rotation(i.get("steeringTilt").getAsFloat()));
+		Shape wheel = Shape.of(i.get("steering").getAsString()); float r = wheel.high[0] - 0.012f, turn = Math.clamp(-steer * 4, -75f, 75f); at.rotate(Axis.ZP.rotationDegrees(turn));
+		for (int side : new int[] {-1, 1}) { at.pushPose(); at.rotate(Axis.ZP.rotationDegrees(side * -68)); at.translate(0, r, 0.052f); at.rotate(Axis.ZP.rotationDegrees(side * 20)); at.translate(0, -0.035f, 0.05f); at.rotate(Axis.XP.rotation(0.95f)); at.rotate(Axis.YP.rotation(side * 0.25f)); Hand.draw(to, side > 0, Hand.WHEEL, at, light, -0.35f, side * 0.25f); at.popPose(); }
+		at.popPose();
 	}
 
 	/** One piece that has come off. */

@@ -33,18 +33,11 @@ public final class Den {
 		for (int x = -4; x <= -3; x++) set(level, x, 0, 3, Blocks.DARK_OAK_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.TOP));
 		set(level, -4, 1, 3, Things.LAPTOP); set(level, -3, 1, 3, Things.TELEPHONE);
 		for (int i = 0; i < 2; i++) set(level, 4, i, -4, Blocks.WOOL.white()); // the old plant, under its sheet
-		BlockState cot = Blocks.BED.lime().defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.EAST);
-		set(level, 0, 0, 3, cot.setValue(BedBlock.PART, BedPart.FOOT)); set(level, 1, 0, 3, cot.setValue(BedBlock.PART, BedPart.HEAD));
+		Rooms r = new Rooms(level, X, Y, Z); r.put(1, 0, 3, "den_cot", 8);
 		BlockState door = Blocks.DARK_OAK_DOOR.defaultBlockState().setValue(DoorBlock.FACING, Direction.EAST);
 		set(level, -6, 0, 1, door); set(level, -6, 1, 1, door.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER));
-		set(level, -5, 0, -2, Blocks.FURNACE.defaultBlockState().setValue(FurnaceBlock.FACING, Direction.EAST).setValue(FurnaceBlock.LIT, true));
-		for (int z = -2; z <= 2; z += 2) set(level, 4, 2, z, Blocks.CHISELED_BOOKSHELF.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.WEST));
+		r.put(-5, 0, -2, "den_stove", 4); r.put(4, 1, 0, "den_jar_shelf", 8); r.put(-2, 0, 3, "den_stool", 8); r.put(2, 0, 0, "den_stool", 12); r.put(3, 1, -2, "den_table_lamp", 0); r.put(3, 0, -4, "den_soil_sack", 2); r.put(0, 2, -2, "den_drying_line", 0); r.put(-1, 1, 3, "den_photographs", 0); r.put(-1, 0, 0, "den_rag_rug", 0);
 		for (int x : new int[] {-4, -1, 2}) set(level, x, 2, 0, Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true));
-		for (int x : new int[] {-5, -2, 1, 3}) set(level, x, 2, x % 2 == 0 ? 2 : -2, Blocks.HANGING_ROOTS);
-		for (int x = -2; x <= 1; x++) for (int z = -2; z <= 1; z++) {
-			boolean corner = (x == -2 || x == 1) && (z == -2 || z == 1), edge = x == -2 || x == 1 || z == -2 || z == 1;
-			if (!corner) set(level, x, 0, z, edge ? Blocks.CARPET.red() : (x + z) % 2 == 0 ? Blocks.CARPET.green() : Blocks.CARPET.white());
-		}
 	}
 
 	private static Block shell(int x, int y, int z) {

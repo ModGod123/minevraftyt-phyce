@@ -1,0 +1,156 @@
+{
+	"model": {
+		"type": "minecraft:select",
+		"property": "minecraft:display_context",
+		"cases": [
+			{
+				"when": "gui",
+				"model": {
+					"type": "minecraft:select",
+					"property": "minecraft:component",
+					"component": "phyce:variant",
+					"cases": [
+						{
+							"when": "2",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/own/air_2"
+							}
+						},
+						{
+							"when": "3",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/own/air_3"
+							}
+						},
+						{
+							"when": "4",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/own/air_4"
+							}
+						},
+						{
+							"when": "5",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/own/air_5"
+							}
+						},
+						{
+							"when": "6",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/own/air_6"
+							}
+						},
+						{
+							"when": "7",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/own/air_7"
+							}
+						},
+						{
+							"when": "8",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/own/air_8"
+							}
+						},
+						{
+							"when": "9",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/own/air_9"
+							}
+						},
+						{
+							"when": "10",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/own/air_10"
+							}
+						},
+						{
+							"when": "11",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/own/air_11"
+							}
+						},
+						{
+							"when": "12",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/own/air_12"
+							}
+						},
+						{
+							"when": "13",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/own/air_13"
+							}
+						},
+						{
+							"when": "14",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/own/air_14"
+							}
+						},
+						{
+							"when": "15",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/own/air_15"
+							}
+						},
+						{
+							"when": "16",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/own/air_16"
+							}
+						},
+						{
+							"when": "17",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/own/air_17"
+							}
+						},
+						{
+							"when": "18",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/own/air_18"
+							}
+						},
+						{
+							"when": "19",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/own/air_19"
+							}
+						}
+					],
+					"fallback": {
+						"type": "minecraft:model",
+						"model": "phyce:item/own/air_1"
+					}
+				}
+			}
+		],
+		"fallback": {
+			"type": "minecraft:special",
+			"base": "phyce:item/mesh",
+			"model": {
+				"type": "phyce:mesh"
+			}
+		}
+	},
+	"hand_animation_on_swap": true
+}

@@ -1,0 +1,12 @@
+{
+	"parent": "minecraft:block/cube",
+	"textures": {
+		"particle": "phyce:block/city_asphalt_edge",
+		"up": "phyce:block/city_asphalt_edge",
+		"down": "phyce:block/city_asphalt",
+		"north": "phyce:block/city_asphalt",
+		"south": "phyce:block/city_asphalt",
+		"west": "phyce:block/city_asphalt",
+		"east": "phyce:block/city_asphalt"
+	}
+}

@@ -127,7 +127,9 @@ public class Car extends VehicleEntity {
 	/** Where the kit says the driver and the passenger sit. The model faces -z, Minecraft's 0 degrees faces +z. */
 	@Override protected Vec3 getPassengerAttachmentPoint(Entity who, EntityDimensions d, float scale) {
 		JsonArray s = info().getAsJsonObject("seats").getAsJsonArray(getPassengers().indexOf(who) > 0 ? "passenger" : "driver");
-		return new Vec3(-s.get(0).getAsDouble(), s.get(1).getAsDouble() - 0.12, -s.get(2).getAsDouble()).yRot((float) Math.toRadians(-getYRot()));
+		// The kit measures where you sit. Minecraft moves your feet: eyes are 1.62 above them, hips 0.75.
+		double feet = s.get(1).getAsDouble() - (bike() ? 0.75 : 1.07) + who.getVehicleAttachmentPoint(this).y;
+		return new Vec3(-s.get(0).getAsDouble(), feet, -s.get(2).getAsDouble()).yRot((float) Math.toRadians(-getYRot()));
 	}
 	@Override protected void positionRider(Entity who, Entity.MoveFunction move) { super.positionRider(who, move); if (who instanceof Folk f) { f.setYRot(getYRot()); f.setYBodyRot(getYRot()); f.setYHeadRot(getYRot()); } }
 

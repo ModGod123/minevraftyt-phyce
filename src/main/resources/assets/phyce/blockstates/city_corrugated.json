@@ -1,0 +1,11 @@
+{
+	"variants": {
+		"axis=z": {
+			"model": "phyce:block/city_corrugated"
+		},
+		"axis=x": {
+			"model": "phyce:block/city_corrugated",
+			"y": 90
+		}
+	}
+}

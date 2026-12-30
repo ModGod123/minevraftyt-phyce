@@ -1,0 +1,11 @@
+{
+	"variants": {
+		"axis=z": {
+			"model": "phyce:block/city_neon_pink"
+		},
+		"axis=x": {
+			"model": "phyce:block/city_neon_pink",
+			"y": 90
+		}
+	}
+}

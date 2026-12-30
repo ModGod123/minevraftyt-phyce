@@ -7,7 +7,7 @@
 		"CameraMixin",
 		"FirstPersonMixin",
 		"GameRendererMixin",
-		"GlobalSettingsUniformMixin",
+		"GlobalSettingsUniformMixin", "SkinMixin",
 		"WorldOpenFlowsMixin"
 	],
 	"injectors": {

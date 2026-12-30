@@ -27,14 +27,8 @@ public final class Home {
 		for (int x = -5; x <= 4; x++) for (int z = -4; z <= 3; z++) for (int y = -1; y <= 3; y++) r.set(x, y, z, shell(x, y, z));
 		BlockState door = Blocks.MANGROVE_DOOR.defaultBlockState().setValue(DoorBlock.FACING, Direction.WEST);
 		r.set(-5, 0, 0, door); r.set(-5, 1, 0, door.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER));
-		BlockState seat = Blocks.WOOL_STAIRS.purple().defaultBlockState().setValue(StairBlock.FACING, Direction.NORTH);
-		for (int x = -1; x <= 1; x++) { r.set(x, 0, -2, seat); r.set(x, 0, -3, Blocks.BOOKSHELF); }
-		for (int x = -2; x <= 1; x++) for (int z = -1; z <= 1; z++) r.set(x, 0, z, (x == -2 || x == 1 || z != 0) ? Blocks.CARPET.magenta() : Blocks.CARPET.orange());
-		r.set(0, 0, 0, Blocks.DARK_OAK_SLAB); r.set(-1, 0, 0, Blocks.DARK_OAK_SLAB);
-		r.set(0, 0, 2, Blocks.BARREL); r.set(0, 1, 2, Things.TELEVISION);
-		r.set(3, 0, 2, Blocks.JUKEBOX); r.set(-3, 0, 2, Blocks.NOTE_BLOCK); r.set(2, 0, 2, Blocks.NOTE_BLOCK);
-		r.set(3, 0, -3, Blocks.BOOKSHELF); r.set(3, 1, -3, Blocks.CHISELED_BOOKSHELF.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.WEST)); r.set(3, 0, -2, Blocks.BARREL); r.set(3, 1, -2, Blocks.OCHRE_FROGLIGHT);
-		r.set(-4, 0, -3, Blocks.BARREL); r.set(-4, 1, -3, Blocks.POTTED_FERN); r.set(-4, 0, 2, Blocks.FLOWER_POT);
+		r.put(1, 0, 0, "home_rug", 0); r.put(0, 0, 0, "home_coffee_table", 0); r.put(0, 0, -2, "home_couch", 8); r.put(0, 0, 2, "home_television", 0);
+		r.put(2, 0, 2, "home_speaker", 0); r.put(-3, 0, 2, "home_speaker", 0); r.put(3, 0, 1, "home_bookshelf", 8); r.put(3, 0, -3, "home_floor_lamp", 0); r.put(-3, 0, -3, "home_lava_lamp", 0); r.put(-4, 0, 2, "home_house_plant", 8); r.put(2, 0, -1, "home_pizza_box", 3);
 		r.set(-3, 2, -1, Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true));
 	}
 
@@ -43,7 +37,7 @@ public final class Home {
 		if (y == -1) return Blocks.SPRUCE_PLANKS;
 		if (y == 3) return Blocks.CALCITE;
 		if (!wall) return Blocks.AIR;
-		if (x == 4 && y == 1 && (z == 0 || z == -1)) return Blocks.STAINED_GLASS.yellow();
+		if (x == 4 && y == 1 && (z == 0 || z == -1)) return dev.phyce.play.Kit.CITY.get("window_blind");
 		return y == 0 ? Blocks.STRIPPED_DARK_OAK_WOOD : Blocks.DYED_TERRACOTTA.purple();
 	}
 

@@ -1,0 +1,11 @@
+{
+	"variants": {
+		"axis=z": {
+			"model": "phyce:block/city_gold_door"
+		},
+		"axis=x": {
+			"model": "phyce:block/city_gold_door",
+			"y": 90
+		}
+	}
+}

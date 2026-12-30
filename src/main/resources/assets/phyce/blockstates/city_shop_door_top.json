@@ -1,0 +1,11 @@
+{
+	"variants": {
+		"axis=z": {
+			"model": "phyce:block/city_shop_door_top"
+		},
+		"axis=x": {
+			"model": "phyce:block/city_shop_door_top",
+			"y": 90
+		}
+	}
+}

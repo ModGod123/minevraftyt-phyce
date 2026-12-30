@@ -27,6 +27,7 @@ loom.runs.named("clientGameTest") {
 	property "renderpearl.vulkan.allowcpudevice", "true"
 	// ./gradlew runClientGameTest -Ponly=art
 	property "phyce.only", project.findProperty("only") ?: ""
+	property "phyce.part", project.findProperty("part") ?: ""
 }
 
 dependencies {

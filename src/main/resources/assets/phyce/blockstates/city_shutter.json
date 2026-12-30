@@ -1,0 +1,11 @@
+{
+	"variants": {
+		"axis=z": {
+			"model": "phyce:block/city_shutter"
+		},
+		"axis=x": {
+			"model": "phyce:block/city_shutter",
+			"y": 90
+		}
+	}
+}

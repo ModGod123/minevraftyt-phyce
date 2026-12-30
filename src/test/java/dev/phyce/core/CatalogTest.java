@@ -19,7 +19,8 @@ public class CatalogTest {
 		assertEquals(11, of(Tab.FOOD).size());
 		assertEquals(42, of(Tab.VEHICLES).size());
 		assertEquals("a plain joint and one for each flower", 19, of(Tab.SMOKES).stream().filter(e -> e.item().equals("joint")).count());
-		assertEquals("every plant in three sizes", 28 * 3, of(Tab.WOODS).size());
+		assertEquals("every plant in three sizes, and 19 bottles", 31 * 3 + 19, of(Tab.WOODS).size()); assertEquals("nine tabs", 9, Tab.values().length);
+		Set<String> people = of(Tab.PEOPLE).stream().map(Entry::name).collect(Collectors.toSet()); for (var b : Goods.PEOPLE) assertTrue(b.name(), people.contains(b.name())); for (var d : Goods.DRIFTERS) assertTrue(d.name(), people.contains(d.name())); for (String s : new String[] {"Wizard", "Officer", "Armored officer", "Mr. Sunday", "Glowing stag", "Sky whale", "Giant"}) assertTrue(s, people.contains(s));
 	}
 
 	@Test public void everyItemOfTheDataIsInSomeTab() {
@@ -31,7 +32,7 @@ public class CatalogTest {
 		for (Entry e : Catalog.ALL) {
 			assertFalse(e + " has no name", e.name().isBlank()); assertFalse(e + " has no text", e.text().isBlank());
 			assertTrue(e + " has no picture", Files.exists(ASSETS.resolve("textures/item/" + e.icon() + ".png")));
-			assertTrue(e + " has no model", Files.exists(ASSETS.resolve("meshes/" + e.mesh() + ".glb")));
+			assertTrue(e + " has no model", e.mesh().isEmpty() && Set.of("person", "sign", "block").contains(e.kind()) || Files.exists(ASSETS.resolve("meshes/" + e.mesh() + ".glb")));
 		}
 	}
 

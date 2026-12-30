@@ -5,7 +5,7 @@ import com.mojang.serialization.Codec;
 import dev.phyce.Phyce;
 import dev.phyce.core.*;
 import dev.phyce.entity.*;
-import dev.phyce.world.ModelBlock;
+import dev.phyce.world.*;
 import io.netty.buffer.ByteBuf;
 import java.util.*;
 import java.util.function.Consumer;
@@ -51,6 +51,10 @@ public final class Kit {
 	static {
 		try (var in = new java.io.InputStreamReader(Kit.class.getResourceAsStream("/assets/phyce/meshes/index.json"), java.nio.charset.StandardCharsets.UTF_8)) { MODELS = JsonParser.parseReader(in).getAsJsonObject(); } catch (java.io.IOException e) { throw new java.io.UncheckedIOException(e); }
 	}
+	/** The city's own blocks by name, without "city_". */
+	public static final Map<String, Block> CITY = new HashMap<>();
+	public static final ShopSign SIGN = (ShopSign) Blocks.register(ResourceKey.create(Registries.BLOCK, Phyce.id("shop_sign")), ShopSign::new, BlockBehaviour.Properties.of().strength(0.6f).noOcclusion().noCollision().noLootTable().lightLevel(s -> 9));
+	private static Block city(Catalog.Entry e) { int light = Integer.parseInt(e.details()); Block b = Blocks.register(ResourceKey.create(Registries.BLOCK, Phyce.id(e.item())), CityBlock::new, BlockBehaviour.Properties.of().strength(1.5f, 6).lightLevel(s -> light)); CITY.put(e.item().substring(5), b); return b; }
 	public static float size(String mesh, int axis) { return MODELS.getAsJsonObject(mesh).getAsJsonArray("size").get(axis).getAsFloat(); }
 
 	static {
@@ -58,6 +62,11 @@ public final class Kit {
 			ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Phyce.id(e.item())); Item.Properties p = new Item.Properties().setId(key);
 			Item item = switch (e.kind()) {
 				case "furniture", "street", "plant" -> new ModelBlock.Placer(block(e), p.stacksTo(64), e);
+				case "block" -> new CityBlock.Piece(city(e), p, e);
+				case "sign" -> new ShopSign.Hanger(SIGN, p, e);
+				case "person", "creature" -> new Egg(p, e);
+				case "air" -> new Air(p.stacksTo(16), e);
+				case "supply" -> new Supply(p.stacksTo(List.of("deal_drip", "deal_blades", "deal_press").contains(e.item()) ? 1 : 16), e);
 				case "gun" -> new Gun(p.stacksTo(1), e);
 				case "gun part" -> new GunPart(p.stacksTo(16), e);
 				case "car", "motorbike" -> new CarItem(p.stacksTo(1), e);
@@ -71,11 +80,13 @@ public final class Kit {
 	}
 
 	public static final BlockEntityType<ModelBlock.Spot> SPOT = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Phyce.id("spot"), FabricBlockEntityTypeBuilder.create(ModelBlock.Spot::new, BLOCKS.toArray(Block[]::new)).build());
+	public static final BlockEntityType<ShopSign.Board> BOARD = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Phyce.id("board"), FabricBlockEntityTypeBuilder.create(ShopSign.Board::new, SIGN).build());
+	public static final EntityType<Beast> BEAST = entity("beast", EntityType.Builder.<Beast>of(Beast::new, MobCategory.MISC).sized(1, 1.6f).noLootTable().clientTrackingRange(12));
 	public static final EntityType<Car> CAR = entity("car", EntityType.Builder.<Car>of(Car::new, MobCategory.MISC).sized(1.9f, 1.4f).noLootTable().clientTrackingRange(12).updateInterval(2));
 	public static final EntityType<Thrown> THROWN = entity("thrown", EntityType.Builder.<Thrown>of(Thrown::new, MobCategory.MISC).sized(0.2f, 0.2f).noLootTable().clientTrackingRange(6).updateInterval(2));
 	public static final EntityType<Seat> SEAT = entity("seat", EntityType.Builder.<Seat>of(Seat::new, MobCategory.MISC).sized(0.01f, 0.01f).noLootTable().noSave().noSummon().clientTrackingRange(6));
 
-	public static final EntityType<Folk> FOLK = entity("folk", EntityType.Builder.<Folk>of(Folk::new, MobCategory.MISC).sized(0.6f, 1.8f).eyeHeight(1.62f).noLootTable().noSave().clientTrackingRange(8));
+	public static final EntityType<Folk> FOLK = entity("folk", EntityType.Builder.<Folk>of(Folk::new, MobCategory.MISC).sized(0.6f, 1.8f).eyeHeight(1.62f).noLootTable().clientTrackingRange(8));
 	public static final EntityType<Chopper> CHOPPER = entity("chopper", EntityType.Builder.<Chopper>of(Chopper::new, MobCategory.MISC).sized(3, 2.4f).noLootTable().noSave().clientTrackingRange(12).updateInterval(2));
 	public static final EntityType<Debris> DEBRIS = entity("debris", EntityType.Builder.<Debris>of(Debris::new, MobCategory.MISC).sized(0.7f, 0.4f).noLootTable().noSave().clientTrackingRange(5));
 
@@ -126,7 +137,7 @@ public final class Kit {
 		net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(FOLK, Mob.createMobAttributes().add(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, 20).add(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, 0.21).add(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE, 1).add(net.minecraft.world.entity.ai.attributes.Attributes.FOLLOW_RANGE, 64));
 		for (Catalog.Tab t : Catalog.Tab.values()) {
 			List<Catalog.Entry> all = Catalog.ALL.stream().filter(e -> e.tab() == t).toList();
-			Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Phyce.id(t.id()), FabricCreativeModeTab.builder().title(Component.literal(t.title)).icon(() -> stack(Catalog.of(t.icon))).displayItems((where, out) -> all.forEach(e -> out.accept(stack(e)))).build());
+			Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Phyce.id(t.id()), FabricCreativeModeTab.builder().title(Component.literal(t.title)).icon(() -> { String[] i = t.icon.split("/"); return stack(Catalog.of(i[0], i.length > 1 ? i[1] : "")); }).displayItems((where, out) -> all.forEach(e -> out.accept(stack(e)))).build());
 		}
 	}
 }

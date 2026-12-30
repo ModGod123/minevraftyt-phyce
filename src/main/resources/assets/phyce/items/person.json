@@ -1,0 +1,776 @@
+{
+	"model": {
+		"type": "minecraft:select",
+		"property": "minecraft:display_context",
+		"cases": [
+			{
+				"when": "gui",
+				"model": {
+					"type": "minecraft:select",
+					"property": "minecraft:component",
+					"component": "phyce:variant",
+					"cases": [
+						{
+							"when": "wizard",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/w1"
+							}
+						},
+						{
+							"when": "officer",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/cop"
+							}
+						},
+						{
+							"when": "armored",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/swat"
+							}
+						},
+						{
+							"when": "gang0",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/gang0a"
+							}
+						},
+						{
+							"when": "gang1",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/gang1a"
+							}
+						},
+						{
+							"when": "gang2",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/gang2a"
+							}
+						},
+						{
+							"when": "gang3",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/gang3a"
+							}
+						},
+						{
+							"when": "dealer",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/dealer"
+							}
+						},
+						{
+							"when": "clerk",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/clerk"
+							}
+						},
+						{
+							"when": "cook",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/cook"
+							}
+						},
+						{
+							"when": "wren",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/f1"
+							}
+						},
+						{
+							"when": "pell",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/m6"
+							}
+						},
+						{
+							"when": "tamsin",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/f3"
+							}
+						},
+						{
+							"when": "ozzie",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/m3"
+							}
+						},
+						{
+							"when": "bea",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/f4"
+							}
+						},
+						{
+							"when": "grist",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/m5"
+							}
+						},
+						{
+							"when": "lark",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/f2"
+							}
+						},
+						{
+							"when": "hollis",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/m1"
+							}
+						},
+						{
+							"when": "dove",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/m4"
+							}
+						},
+						{
+							"when": "mina",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/f5"
+							}
+						},
+						{
+							"when": "arlo",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/m2"
+							}
+						},
+						{
+							"when": "quist",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/f4"
+							}
+						},
+						{
+							"when": "bus",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/m2"
+							}
+						},
+						{
+							"when": "cricket",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/f3"
+							}
+						},
+						{
+							"when": "coat",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/g3"
+							}
+						},
+						{
+							"when": "pilar",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/f2"
+							}
+						},
+						{
+							"when": "ferris",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/m6"
+							}
+						},
+						{
+							"when": "nell",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/f4"
+							}
+						},
+						{
+							"when": "captain",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/m4"
+							}
+						},
+						{
+							"when": "jonah",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/m5"
+							}
+						},
+						{
+							"when": "birdie",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/f1"
+							}
+						},
+						{
+							"when": "moth",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/m3"
+							}
+						},
+						{
+							"when": "gus",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/m6"
+							}
+						},
+						{
+							"when": "sal",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/m1"
+							}
+						},
+						{
+							"when": "peg",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/f4"
+							}
+						},
+						{
+							"when": "dov",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/m5"
+							}
+						},
+						{
+							"when": "mirrow",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/w1"
+							}
+						},
+						{
+							"when": "odile",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/f4"
+							}
+						},
+						{
+							"when": "emmett",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/m2"
+							}
+						},
+						{
+							"when": "nadia",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/f5"
+							}
+						},
+						{
+							"when": "sunday",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/g1"
+							}
+						},
+						{
+							"when": "choir",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/f5"
+							}
+						},
+						{
+							"when": "wheel",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/m3"
+							}
+						},
+						{
+							"when": "barker",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/m4"
+							}
+						},
+						{
+							"when": "conductor",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/m6"
+							}
+						},
+						{
+							"when": "inspector",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/s1"
+							}
+						},
+						{
+							"when": "lamplighter",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/g3"
+							}
+						},
+						{
+							"when": "field",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/m5"
+							}
+						},
+						{
+							"when": "metronome",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/m1"
+							}
+						},
+						{
+							"when": "mothcoat",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/g2"
+							}
+						},
+						{
+							"when": "dtof",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/f3"
+							}
+						},
+						{
+							"when": "reflection",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/p18"
+							}
+						},
+						{
+							"when": "giant",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/person/g3"
+							}
+						}
+					],
+					"fallback": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/p07"
+					}
+				}
+			}
+		],
+		"fallback": {
+			"type": "minecraft:select",
+			"property": "minecraft:component",
+			"component": "phyce:variant",
+			"cases": [
+				{
+					"when": "wizard",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/w1"
+					}
+				},
+				{
+					"when": "officer",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/cop"
+					}
+				},
+				{
+					"when": "armored",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/swat"
+					}
+				},
+				{
+					"when": "gang0",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/gang0a"
+					}
+				},
+				{
+					"when": "gang1",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/gang1a"
+					}
+				},
+				{
+					"when": "gang2",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/gang2a"
+					}
+				},
+				{
+					"when": "gang3",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/gang3a"
+					}
+				},
+				{
+					"when": "dealer",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/dealer"
+					}
+				},
+				{
+					"when": "clerk",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/clerk"
+					}
+				},
+				{
+					"when": "cook",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/cook"
+					}
+				},
+				{
+					"when": "wren",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/f1"
+					}
+				},
+				{
+					"when": "pell",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/m6"
+					}
+				},
+				{
+					"when": "tamsin",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/f3"
+					}
+				},
+				{
+					"when": "ozzie",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/m3"
+					}
+				},
+				{
+					"when": "bea",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/f4"
+					}
+				},
+				{
+					"when": "grist",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/m5"
+					}
+				},
+				{
+					"when": "lark",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/f2"
+					}
+				},
+				{
+					"when": "hollis",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/m1"
+					}
+				},
+				{
+					"when": "dove",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/m4"
+					}
+				},
+				{
+					"when": "mina",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/f5"
+					}
+				},
+				{
+					"when": "arlo",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/m2"
+					}
+				},
+				{
+					"when": "quist",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/f4"
+					}
+				},
+				{
+					"when": "bus",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/m2"
+					}
+				},
+				{
+					"when": "cricket",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/f3"
+					}
+				},
+				{
+					"when": "coat",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/g3"
+					}
+				},
+				{
+					"when": "pilar",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/f2"
+					}
+				},
+				{
+					"when": "ferris",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/m6"
+					}
+				},
+				{
+					"when": "nell",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/f4"
+					}
+				},
+				{
+					"when": "captain",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/m4"
+					}
+				},
+				{
+					"when": "jonah",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/m5"
+					}
+				},
+				{
+					"when": "birdie",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/f1"
+					}
+				},
+				{
+					"when": "moth",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/m3"
+					}
+				},
+				{
+					"when": "gus",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/m6"
+					}
+				},
+				{
+					"when": "sal",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/m1"
+					}
+				},
+				{
+					"when": "peg",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/f4"
+					}
+				},
+				{
+					"when": "dov",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/m5"
+					}
+				},
+				{
+					"when": "mirrow",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/w1"
+					}
+				},
+				{
+					"when": "odile",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/f4"
+					}
+				},
+				{
+					"when": "emmett",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/m2"
+					}
+				},
+				{
+					"when": "nadia",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/f5"
+					}
+				},
+				{
+					"when": "sunday",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/g1"
+					}
+				},
+				{
+					"when": "choir",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/f5"
+					}
+				},
+				{
+					"when": "wheel",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/m3"
+					}
+				},
+				{
+					"when": "barker",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/m4"
+					}
+				},
+				{
+					"when": "conductor",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/m6"
+					}
+				},
+				{
+					"when": "inspector",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/s1"
+					}
+				},
+				{
+					"when": "lamplighter",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/g3"
+					}
+				},
+				{
+					"when": "field",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/m5"
+					}
+				},
+				{
+					"when": "metronome",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/m1"
+					}
+				},
+				{
+					"when": "mothcoat",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/g2"
+					}
+				},
+				{
+					"when": "dtof",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/f3"
+					}
+				},
+				{
+					"when": "reflection",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/p18"
+					}
+				},
+				{
+					"when": "giant",
+					"model": {
+						"type": "minecraft:model",
+						"model": "phyce:item/person/g3"
+					}
+				}
+			],
+			"fallback": {
+				"type": "minecraft:model",
+				"model": "phyce:item/person/p07"
+			}
+		}
+	},
+	"hand_animation_on_swap": true
+}

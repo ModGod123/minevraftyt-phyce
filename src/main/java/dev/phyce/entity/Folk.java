@@ -15,6 +15,7 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.*;
 import net.minecraft.world.phys.*;
 
 /** Somebody who lives in the city: a passer-by, a wizard, a police officer, a gang member. */
@@ -25,6 +26,10 @@ public class Folk extends Person {
 	public int lost() { return entityData.get(LOST); }
 
 	public Job job = Job.PASSER; public int gang = -1;
+	/** Which entry of the People tab this is, or "" for one of the crowd. */
+	public String who = "";
+	/** Only these are saved with the world; the crowd comes back by itself. */
+	public boolean kept;
 	private String mood = "stroll"; private int since, shot, block; private double way = 1, pace = 1; private Vec3 goal; private LivingEntity foe;
 	/** Seconds left on the ground. */
 	private double down;
@@ -46,6 +51,10 @@ public class Folk extends Person {
 		if (job == Job.COP || job == Job.SWAT) mood = "patrol";
 		return this;
 	}
+	public void strong(float health) { getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(health); setHealth(health); }
+	@Override public boolean shouldBeSaved() { return kept && super.shouldBeSaved(); }
+	@Override protected void addAdditionalSaveData(ValueOutput out) { super.addAdditionalSaveData(out); out.putString("job", job.name()); out.putInt("gang", gang); out.putString("skin", kind()); out.putFloat("tall", tall()); out.putString("mood", mood.equals("fight") ? "stand" : mood); out.putString("who", who); }
+	@Override protected void readAdditionalSaveData(ValueInput in) { super.readAdditionalSaveData(in); Job j = Job.PASSER; for (Job k : Job.values()) if (k.name().equals(in.getStringOr("job", ""))) j = k; as(j, Math.clamp(in.getIntOr("gang", -1), -1, Town.GANGS.size() - 1), in.getStringOr("skin", "m1")); look(kind(), in.getFloatOr("tall", 1), 1, 0xffffff); mood = in.getStringOr("mood", "stand"); who = in.getStringOr("who", ""); kept = true; }
 	public String mood() { return mood; }
 	public void mood(String m) { if (!mood.equals(m)) { mood = m; since = 0; } }
 	public LivingEntity foe() { return foe; }
@@ -57,7 +66,7 @@ public class Folk extends Person {
 		List<String> fits = has.stream().filter(i -> armed == Kit.ITEMS.get(i) instanceof Gun).toList(); if (fits.isEmpty()) fits = has;
 		setItemSlot(EquipmentSlot.MAINHAND, fits.isEmpty() ? ItemStack.EMPTY : Kit.stack(Catalog.of(fits.get(random.nextInt(fits.size()))))); setDropChance(EquipmentSlot.MAINHAND, job == Job.GANG ? 1 : 0);
 	}
-	public void calm() { foe = null; setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY); mood(job == Job.PASSER ? "stroll" : job == Job.COP || job == Job.SWAT ? "patrol" : "stand"); act("stand"); }
+	public void calm() { foe = null; setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY); mood(who.startsWith("dealer") || who.equals("clerk") ? "keep" : job == Job.PASSER ? "stroll" : job == Job.COP || job == Job.SWAT ? "patrol" : "stand"); act("stand"); }
 	public void flee(Vec3 from) { if (job != Job.PASSER || mood.equals("fight") || down > 0) return; mood("flee"); Vec3 d = position().subtract(from).multiply(1, 0, 1); goal = position().add((d.lengthSqr() < 0.1 ? new Vec3(1, 0, 0) : d.normalize()).scale(26)); }
 	public void handsUp(LivingEntity who) { if (job != Job.PASSER || down > 0 || !Set.of("stroll", "stand", "jog", "dance").contains(mood)) return; if (random.nextDouble() < Rules.num("people.gun")) fight(who); else if (random.nextInt(3) > 0) { mood("hands"); foe = who; } else flee(who.position()); }
 	/** Knocked off their feet. */
@@ -76,6 +85,7 @@ public class Folk extends Person {
 			case "hands" -> { getNavigation().stop(); act("hands"); if (foe != null) face(foe.position()); if (since > 120 && (foe == null || !(foe.getMainHandItem().getItem() instanceof Gun) || distanceToSqr(foe) > 200)) flee(foe == null ? position() : foe.position()); }
 			case "fight" -> { if (foe != null) attack(level); else calm(); }
 			case "dance" -> act("dance");
+			case "keep" -> { act("stand"); Player p = level.getNearestPlayer(this, 7); if (p != null) { face(p.position()); } }
 			case "patrol" -> patrol();
 			default -> { act("stand"); if (tickCount % 90 == getId() % 90) { setYRot(getYRot() + random.nextInt(120) - 60); setYBodyRot(getYRot()); setYHeadRot(getYRot()); } }
 		}
@@ -85,6 +95,7 @@ public class Folk extends Person {
 
 	/** Round the block on the pavement, from corner to corner. */
 	private void stroll() {
+		if (!dev.phyce.Phyce.isCity(level())) { act("stand"); if (goal == null || distanceToSqr(goal.x, getY(), goal.z) < 2 || since % 200 == 0) goal = position().add(random.nextGaussian() * 9, 0, random.nextGaussian() * 9); go(goal, 0.62); return; }
 		act("stand"); double i = Math.floor((getX() + 50) / 100) * 100, j = Math.floor((getZ() + 50) / 100) * 100;
 		if (goal == null || distanceToSqr(goal.x, getY(), goal.z) < 3) {
 			if (goal != null) block = Math.floorMod(block + (int) way, 4); else { double lx = getX() - i, lz = getZ() - j; block = Math.abs(lx) > Math.abs(lz) ? lx > 0 ? 1 : 3 : lz > 0 ? 2 : 0; }

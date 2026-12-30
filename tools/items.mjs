@@ -9,6 +9,7 @@ const flat = (icon) => ({ type: 'minecraft:model', model: `phyce:item/${icon}` }
 
 const items = new Map();
 for (const [item, variant, kind, icon, mesh] of entries) {
+	if (kind === 'block') continue; // tools/blocks.py
 	if (!items.has(item)) items.set(item, { kind, icon, mesh, kinds: [] });
 	const it = items.get(item);
 	if (icon !== it.icon) it.kinds.push([variant, icon]);
@@ -16,8 +17,8 @@ for (const [item, variant, kind, icon, mesh] of entries) {
 }
 for (const [item, it] of items) {
 	const picture = it.kinds.length ? { type: 'minecraft:select', property: 'minecraft:component', component: 'phyce:variant', cases: it.kinds.map(([v, icon]) => ({ when: v, model: flat(icon) })), fallback: flat(it.icon) } : flat(it.icon);
-	put(`items/${item}.json`, { model: { type: 'minecraft:select', property: 'minecraft:display_context', cases: [{ when: 'gui', model: picture }], fallback: { type: 'minecraft:special', base: `phyce:item/mesh`, model: { type: 'phyce:mesh' } } }, hand_animation_on_swap: true });
-	if (['furniture', 'street', 'plant'].includes(it.kind)) put(`blockstates/${item}.json`, { variants: { '': { model: 'phyce:block/nothing' } } });
+	put(`items/${item}.json`, { model: { type: 'minecraft:select', property: 'minecraft:display_context', cases: [{ when: 'gui', model: picture }], fallback: ['person', 'sign'].includes(it.kind) ? picture : { type: 'minecraft:special', base: `phyce:item/mesh`, model: { type: 'phyce:mesh' } } }, hand_animation_on_swap: true });
+	if (['furniture', 'street', 'plant', 'sign'].includes(it.kind)) put(`blockstates/${item}.json`, { variants: { '': { model: 'phyce:block/nothing' } } });
 }
 put('models/item/mesh.json', { gui_light: 'side', textures: { particle: 'phyce:item/street/cone' } });
 put('models/block/nothing.json', { textures: { particle: 'minecraft:block/gray_concrete' } });

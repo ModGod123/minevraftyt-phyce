@@ -1,0 +1,11 @@
+{
+	"variants": {
+		"axis=z": {
+			"model": "phyce:block/city_asphalt_stripe"
+		},
+		"axis=x": {
+			"model": "phyce:block/city_asphalt_stripe",
+			"y": 90
+		}
+	}
+}

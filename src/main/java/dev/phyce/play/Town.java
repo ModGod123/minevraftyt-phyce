@@ -35,6 +35,8 @@ public final class Town {
 
 	public static int stars(LivingEntity who) { return now != null && who == now.player && !Rules.on("dev.neverWanted") ? now.heat.stars() : 0; }
 	public static void trouble(LivingEntity who, double much) { if (now != null && who == now.player && Rules.on("police.on") && !Rules.on("dev.neverWanted")) now.heat.add(much); }
+	/** An officer is looking. */
+	public static boolean watched() { return now != null && now.seen; }
 	public static void money(ServerPlayer p, int n) { if (now != null && p == now.player) now.pay.accept(n); }
 
 	/** Somebody was hurt. It only counts when it is the player who did it; gangs stand by their own. */

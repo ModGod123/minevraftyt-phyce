@@ -261,3 +261,11 @@ if __name__ == "__main__":
         if r.random() < .2: extra.append(("cap:" if r.random() < .6 else "beanie:") + hue(.6, .5))
         person(f"p{i:02}", r.choice(SKIN), r.choice(HAIR), hue(r.uniform(.15, .75), r.uniform(.35, .85)), r.choice(["#26304a", "#2b3f66", "#22242a", "#4a3a2c", "#5a5a60", "#3a4030", hue(.35, .4)]), r.choice(["#e8e6e0", "#1a1a1e", "#5a3624", hue(.6, .7)]), r.choice(styles), wear, tuple(extra), r.choice(["#3a2a1c", "#3f6a4a", "#3a5a80", "#5a4030"]))
     print(len(list(OUT.glob("*.png"))), "skins")
+    # Their pictures for the creative tab: seen from the front, down to the belt.
+    ICONS = OUT.parent / "item/person"; ICONS.mkdir(parents=True, exist_ok=True)
+    for f in OUT.glob("*.png"):
+        im = Image.open(f).convert("RGBA"); k = im.width // 64; bust = Image.new("RGBA", (16 * k, 20 * k))
+        for u, v, w, h, x, y in ((20, 20, 8, 12, 4, 8), (44, 20, 4, 12, 0, 8), (36, 52, 4, 12, 12, 8), (8, 8, 8, 8, 4, 0), (20, 36, 8, 12, 4, 8), (44, 36, 4, 12, 0, 8), (52, 52, 4, 12, 12, 8), (40, 8, 8, 8, 4, 0)):
+            if im.height == 2 * im.width and v == 8 and u == 40: continue
+            bust.alpha_composite(im.crop((u * k, v * k, (u + w) * k, (v + h) * k)), (x * k, y * k))
+        side = Image.new("RGBA", (20 * k, 20 * k)); side.alpha_composite(bust, (2 * k, 0)); side.resize((80, 80), Image.NEAREST).save(ICONS / f.name)

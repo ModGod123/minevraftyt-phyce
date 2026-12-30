@@ -46,12 +46,13 @@ public class PhyceClient implements ClientModInitializer {
 		Car.hit = f -> { if (f > 0.5) say("hit", "f", f); };
 		net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, Phyce.id("mesh"), ItemMesh.Unbaked.CODEC);
 		EntityRenderers.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, Kit.CAR, CarRenderer::new);
-		var types = net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER; EntityRenderers.register(types, Kit.FOLK, PersonRenderer::new); EntityRenderers.register(types, Kit.CHOPPER, CarRenderer.Air::new); EntityRenderers.register(types, Kit.DEBRIS, CarRenderer.Loose::new);
+		var types = net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER; EntityRenderers.register(types, Kit.FOLK, PersonRenderer::new); EntityRenderers.register(types, Kit.BEAST, BeastRenderer::new); EntityRenderers.register(types, Kit.CHOPPER, CarRenderer.Air::new); EntityRenderers.register(types, Kit.DEBRIS, CarRenderer.Loose::new);
 		EntityRenderers.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, Kit.THROWN, net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
 		EntityRenderers.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, Kit.SEAT, net.minecraft.client.renderer.entity.NoopRenderer::new);
 		net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, Phyce.id("spot"), (net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<dev.phyce.world.ModelBlock.Spot, SpotRenderer.State>) c -> new SpotRenderer());
+		net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, Phyce.id("board"), (net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<dev.phyce.world.ShopSign.Board, BoardRenderer.State>) c -> new BoardRenderer());
 		ClientPlayNetworking.registerGlobalReceiver(Msg.TYPE, (msg, context) -> hear(context.client(), msg));
-		ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> { line = null; Hud.clear(); Trip.clear(); Walk.end(); Stains.clear(); Keypad.open = false; MapScreen.waypoint = null; });
+		ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> { line = null; Hud.clear(); Trip.clear(); Walk.end(); Stains.clear(); Sky.clear(); Keypad.open = false; MapScreen.waypoint = null; });
 		ClientTickEvents.END_CLIENT_TICK.register(PhyceClient::tick);
 		// F would also swap hands. In the mod's worlds its own keys win.
 		ClientTickEvents.START_CLIENT_TICK.register(m -> { if (here()) while (m.options.keySwapOffhand.consumeClick()) {} });
@@ -97,6 +98,7 @@ public class PhyceClient implements ClientModInitializer {
 			case "say" -> { line = o; if (m.gui.screen() instanceof TalkScreen t) t.next(); else if (m.gui.screen() == null) m.gui.setScreen(new TalkScreen()); }
 			case "close" -> { line = null; if (m.gui.screen() instanceof TalkScreen) m.gui.setScreen(null); }
 			case "trip" -> Trip.hear(o);
+			case "air" -> Sky.open(o); case "shop" -> m.gui.setScreen(new ShopScreen(o));
 			case "stain" -> Stains.hear(o); case "shake" -> Sky.shake(o);
 			case "jolt" -> { if (m.player != null && m.player.getVehicle() instanceof Car c) { c.jolt(new net.minecraft.world.phys.Vec3(o.get("x").getAsDouble(), o.get("y").getAsDouble(), o.get("z").getAsDouble())); } }
 			case "trim" -> m.gui.setScreen(new TrimScreen(o.get("n").getAsInt(), o.get("q").getAsDouble()));

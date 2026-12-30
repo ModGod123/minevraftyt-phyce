@@ -1,0 +1,11 @@
+{
+	"variants": {
+		"axis=z": {
+			"model": "phyce:block/city_paving"
+		},
+		"axis=x": {
+			"model": "phyce:block/city_paving",
+			"y": 90
+		}
+	}
+}
