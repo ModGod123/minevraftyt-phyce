@@ -1,0 +1,46 @@
+package dev.phyce.client;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import dev.phyce.Phyce;
+import dev.phyce.entity.Person;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.*;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
+import net.minecraft.client.renderer.rendertype.*;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.*;
+
+final class PersonRenderer extends LivingEntityRenderer<Person, PersonRenderer.State, PersonModel> {
+	static final class State extends HumanoidRenderState { String kind = "m1", act = "stand"; float solid = 1; int dye = 0xffffff; }
+
+	private final PersonModel person, wizard;
+
+	PersonRenderer(EntityRendererProvider.Context c) { super(c, new PersonModel(c.bakeLayer(PersonModel.PERSON)), 0.4f); person = model; wizard = new PersonModel(c.bakeLayer(PersonModel.WIZARD)); }
+
+	@Override public State createRenderState() { return new State(); }
+
+	@Override public void extractRenderState(Person p, State s, float partial) {
+		super.extractRenderState(p, s, partial);
+		s.kind = p.kind(); s.act = p.act(); s.dye = p.dye(); s.scale = p.tall();
+		// People nobody else can see fade in and out.
+		s.solid = p.solid() >= 1 && !s.act.equals("gone") ? 1 : Math.min(p.solid(), 1) * Math.clamp((s.act.equals("gone") ? s.solid - 0.06f : s.ageInTicks / 24), 0, 1);
+	}
+
+	@Override public void submit(State s, PoseStack pose, SubmitNodeCollector out, CameraRenderState camera) {
+		model = s.kind.startsWith("w") ? wizard : person;
+		pose.pushPose();
+		if (s.act.equals("float")) pose.translate(0, 0.28 + Mth.sin(s.ageInTicks * 0.07f) * 0.12, 0);
+		super.submit(s, pose, out, camera); pose.popPose();
+	}
+
+	@Override public Identifier getTextureLocation(State s) {
+		var you = Minecraft.getInstance().player;
+		return s.kind.equals("you") && you != null ? you.getSkin().body().texturePath() : Phyce.id("textures/entity/" + (s.kind.equals("you") ? "m1" : s.kind) + ".png");
+	}
+
+	@Override protected RenderType getRenderType(State s, boolean visible, boolean seeThrough, boolean glowing) { return s.solid < 1 ? RenderTypes.entityTranslucent(getTextureLocation(s)) : super.getRenderType(s, visible, seeThrough, glowing); }
+	@Override protected int getModelTint(State s) { return (int) (s.solid * 255) << 24 | s.dye; }
+	@Override protected boolean shouldShowName(Person p, double distance) { return false; }
+}

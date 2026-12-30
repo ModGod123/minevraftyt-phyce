@@ -1,0 +1,20 @@
+{
+	"variants": {
+		"facing=north": {
+			"model": "phyce:block/eye",
+			"y": 0
+		},
+		"facing=east": {
+			"model": "phyce:block/eye",
+			"y": 90
+		},
+		"facing=south": {
+			"model": "phyce:block/eye",
+			"y": 180
+		},
+		"facing=west": {
+			"model": "phyce:block/eye",
+			"y": 270
+		}
+	}
+}

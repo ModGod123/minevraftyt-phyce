@@ -2,6 +2,12 @@
 	"required": true,
 	"package": "dev.phyce.client.mixin",
 	"compatibilityLevel": "JAVA_25",
-	"client": ["WorldOpenFlowsMixin"],
-	"injectors": { "defaultRequire": 1 }
+	"client": [
+		"GameRendererMixin",
+		"GlobalSettingsUniformMixin",
+		"WorldOpenFlowsMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
 }

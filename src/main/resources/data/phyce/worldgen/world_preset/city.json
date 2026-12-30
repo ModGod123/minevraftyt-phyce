@@ -3,19 +3,8 @@
 		"minecraft:overworld": {
 			"type": "phyce:city",
 			"generator": {
-				"type": "minecraft:flat",
-				"settings": {
-					"biome": "minecraft:the_void",
-					"features": false,
-					"lakes": false,
-					"layers": [
-						{
-							"block": "minecraft:air",
-							"height": 1
-						}
-					],
-					"structure_overrides": []
-				}
+				"type": "phyce:city",
+				"biome": "minecraft:the_void"
 			}
 		}
 	}

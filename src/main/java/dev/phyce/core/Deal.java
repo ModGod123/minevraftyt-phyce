@@ -4,7 +4,7 @@ import com.google.gson.*;
 import java.util.*;
 
 /** One player's story: money, goods, people and progress. read() accepts any JSON and repairs it. */
-public final class Deal {
+public final class Deal extends Progress {
 	public static final class Want {
 		public final String id;
 		public final int n;
@@ -25,11 +25,8 @@ public final class Deal {
 
 	public static final class Crew { public boolean on; public int till; public double t; public final Map<String, Lot> stock = new LinkedHashMap<>(); }
 
-	public int act, step, money, feed, seeds, sugar;
+	public int feed, seeds, sugar;
 	public double rep, heat, hour;
-	public final Set<Integer> done = new TreeSet<>();
-	/** Story flags. A plain yes is 1. */
-	public final Map<String, Integer> flags = new TreeMap<>();
 	public final List<Pot> pots = new ArrayList<>();
 	public Lot raw = Lot.NONE;
 	public final Map<String, Lot> goods = new LinkedHashMap<>();
@@ -45,23 +42,11 @@ public final class Deal {
 
 	private Deal() {}
 
-	public int flag(String name) { return flags.getOrDefault(name, 0); }
 	public int count(String name) { return count.get(name); }
 	public void count(String name, int more) { count.merge(name, more, Integer::sum); }
 	public void add(String product, int n, double q) { goods.put(product, goods.get(product).mix(n, q)); }
 
-	// Reading. Every number is clamped, and anything that isn't what it should be becomes its default.
-
-	private static JsonObject obj(JsonElement e) { return e != null && e.isJsonObject() ? e.getAsJsonObject() : new JsonObject(); }
-	private static JsonObject obj(JsonObject o, String key) { return obj(o.get(key)); }
-
-	private static double num(JsonElement e, double d, double a, double b) {
-		if (e == null || !e.isJsonPrimitive() || !e.getAsJsonPrimitive().isNumber()) return d;
-		double v = e.getAsDouble();
-		return Double.isFinite(v) ? Goods.clamp(v, a, b) : d;
-	}
-	private static double num(JsonObject o, String key, double d, double a, double b) { return num(o.get(key), d, a, b); }
-	private static int whole(JsonObject o, String key, int d) { return (int) num(o, key, d, 0, 1e7); }
+	// Reading
 
 	private static boolean yes(JsonObject o, String key) {
 		if (!(o.get(key) instanceof JsonPrimitive p)) return false;
@@ -74,11 +59,9 @@ public final class Deal {
 
 	public static Deal read(JsonElement json) {
 		JsonObject s = obj(json); Deal d = new Deal();
-		d.act = whole(s, "act", 0); d.step = whole(s, "step", 0); d.money = whole(s, "money", 40);
+		d.readProgress(s, 40);
 		d.feed = whole(s, "feed", 0); d.seeds = whole(s, "seeds", 0); d.sugar = whole(s, "sugar", 0);
 		d.rep = num(s, "rep", 0, 0, 1e7); d.heat = num(s, "heat", 0, 0, 3); d.hour = num(s, "hour", 19, 0, 24); d.raw = lot(s.get("raw"));
-		if (s.get("done") instanceof JsonArray a) for (JsonElement e : a) { int i = (int) num(e, -1, -1, 1000); if (i >= 0) d.done.add(i); }
-		JsonObject flags = obj(s, "flags"); for (String k : flags.keySet()) d.flags.put(k, whole(flags, k, 0));
 		if (s.get("pots") instanceof JsonArray a) for (JsonElement e : a) if (d.pots.size() < 6) d.pots.add(pot(obj(e)));
 		while (d.pots.size() < 2) d.pots.add(new Pot());
 		lots(obj(s, "goods"), d.goods);
@@ -118,7 +101,7 @@ public final class Deal {
 	}
 
 	/** Gson writes the fields under the same names that read() looks for. */
-	public JsonObject write() {
+	@Override public JsonObject write() {
 		JsonObject o = new Gson().toJsonTree(this).getAsJsonObject(), have = new JsonObject();
 		for (String k : up) have.addProperty(k, 1);
 		o.add("up", have);

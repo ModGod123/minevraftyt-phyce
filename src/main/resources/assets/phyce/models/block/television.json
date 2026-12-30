@@ -1,0 +1,9 @@
+{
+	"parent": "minecraft:block/orientable",
+	"textures": {
+		"particle": "minecraft:block/black_concrete",
+		"top": "phyce:block/television_side",
+		"side": "phyce:block/television_side",
+		"front": "phyce:block/television"
+	}
+}

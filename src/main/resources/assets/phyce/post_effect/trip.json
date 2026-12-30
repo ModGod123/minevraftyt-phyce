@@ -1,0 +1,65 @@
+{
+	"targets": {
+		"bent": {},
+		"out": {},
+		"before": {
+			"persistent": true
+		}
+	},
+	"passes": [
+		{
+			"vertex_shader": "minecraft:core/screentriangle",
+			"fragment_shader": "phyce:post/trip",
+			"inputs": [
+				{
+					"sampler_name": "In",
+					"target": "minecraft:main",
+					"bilinear": true
+				},
+				{
+					"sampler_name": "Depth",
+					"target": "minecraft:main",
+					"use_depth_buffer": true
+				}
+			],
+			"output": "bent"
+		},
+		{
+			"vertex_shader": "minecraft:core/screentriangle",
+			"fragment_shader": "phyce:post/trails",
+			"inputs": [
+				{
+					"sampler_name": "In",
+					"target": "bent"
+				},
+				{
+					"sampler_name": "Before",
+					"target": "before"
+				}
+			],
+			"output": "out"
+		},
+		{
+			"vertex_shader": "minecraft:core/screentriangle",
+			"fragment_shader": "phyce:post/copy",
+			"inputs": [
+				{
+					"sampler_name": "In",
+					"target": "out"
+				}
+			],
+			"output": "before"
+		},
+		{
+			"vertex_shader": "minecraft:core/screentriangle",
+			"fragment_shader": "phyce:post/copy",
+			"inputs": [
+				{
+					"sampler_name": "In",
+					"target": "out"
+				}
+			],
+			"output": "minecraft:main"
+		}
+	]
+}

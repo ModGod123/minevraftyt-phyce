@@ -40,12 +40,15 @@ final class Hud {
 	private static String text(String key) { return state.has(key) ? state.get(key).getAsString() : ""; }
 	static String goal() { return text("goal"); }
 	static String prompt() { return text("prompt"); }
+	/** Whether this mode carries things in the nine slots. */
+	static boolean slots() { return text("mode").equals("STORY"); }
 	static int leaf() { return state.has("leaf") ? state.get("leaf").getAsInt() : 0; }
 
 	static void draw(GuiGraphicsExtractor g) {
 		Minecraft m = Minecraft.getInstance();
 		if (!PhyceClient.here() || m.gui.screen() instanceof TrimScreen) return;
 		Font f = m.font; int w = g.guiWidth(), h = g.guiHeight();
+		if (Trip.haze() > 0.01) g.fillGradient(0, 0, w, h, (int) (Trip.haze() * 150) << 24 | 0xcfc6d8, (int) (Trip.haze() * 80) << 24 | 0xb9a8c8);
 		if (state.has("money")) corner(g, f, w);
 		if (state.has("mark")) mark(g, f, m, w, h);
 		for (int i = 0; i < toasts.size(); i++) {
@@ -76,14 +79,18 @@ final class Hud {
 
 	private static void corner(GuiGraphicsExtractor g, Font f, int w) {
 		int y = 8; g.text(f, "$" + state.get("money").getAsInt(), 8, y, TEAL); y += 13;
-		if (state.get("leaf").getAsInt() > 0) { g.text(f, "Leaf " + state.get("leaf").getAsInt(), 8, y, DIM); y += 11; }
+		if (leaf() > 0) { g.text(f, "Leaf " + state.get("leaf").getAsInt(), 8, y, DIM); y += 11; }
 		int x = 8;
-		for (var e : state.getAsJsonObject("goods").entrySet()) {
+		if (state.has("goods")) for (var e : state.getAsJsonObject("goods").entrySet()) {
 			Goods.Product p = Goods.PRODUCTS.get(e.getKey()); String s = p.name() + " " + e.getValue().getAsInt();
 			g.fill(x, y + 2, x + 5, y + 7, 0xff000000 | p.color()); g.text(f, s, x + 8, y, TEXT); x += f.width(s) + 18;
 		}
 		if (x > 8) y += 13;
 		if (state.has("goal")) for (FormattedCharSequence row : f.split(Component.literal(state.get("goal").getAsString()), Math.min(220, w / 2))) { g.text(f, row, 8, y, YELLOW); y += 10; }
+		if (state.has("checks")) for (var e : state.getAsJsonArray("checks")) {
+			JsonObject c = e.getAsJsonObject(); boolean done = c.get("done").getAsBoolean(); y += 2;
+			g.outline(9, y, 7, 7, done ? TEAL : DIM); if (done) g.fill(11, y + 2, 14, y + 5, TEAL); g.text(f, c.get("text").getAsString(), 20, y, done ? DIM : TEXT); y += 9;
+		}
 	}
 
 	private static void prompt(GuiGraphicsExtractor g, Font f, int w, int h) {

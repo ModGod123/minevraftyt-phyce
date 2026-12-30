@@ -3,37 +3,47 @@ package dev.phyce.client;
 import com.google.gson.JsonObject;
 import com.mojang.blaze3d.platform.InputConstants;
 import dev.phyce.*;
+import dev.phyce.world.Things;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.*;
+import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.*;
 import net.fabricmc.fabric.api.client.screen.v1.*;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.network.chat.Component;
 
 public class PhyceClient implements ClientModInitializer {
 	public static final KeyMapping USE = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.phyce.use", InputConstants.Type.KEYBOARD, InputConstants.KEY_F, KeyMapping.Category.register(Phyce.id("keys"))));
+
+	static final KeyMapping NORMAL = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.phyce.normal", InputConstants.Type.KEYBOARD, InputConstants.KEY_N, USE.getCategory()));
 
 	/** What the title screen asked for: an act to start, or -1 to go on from the save. */
 	static int wanted = -1;
 	/** The line being spoken, or null. Kept here so that pausing doesn't lose it. */
 	static JsonObject line;
 
+	public static void postEffects(java.util.List<net.minecraft.resources.Identifier> wanted) { wanted.remove(Trip.CHAIN); if (here() && Trip.strength() > 0) wanted.add(Trip.CHAIN); }
+
 	@Override
 	public void onInitializeClient() {
+		ModelLayerRegistry.registerModelLayer(PersonModel.PERSON, PersonModel::person); ModelLayerRegistry.registerModelLayer(PersonModel.WIZARD, PersonModel::wizard);
+		EntityRenderers.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, Things.PERSON, PersonRenderer::new);
 		ClientPlayNetworking.registerGlobalReceiver(Msg.TYPE, (msg, context) -> hear(context.client(), msg));
-		ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> { line = null; Hud.clear(); });
+		ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> { line = null; Hud.clear(); Trip.clear(); });
 		ClientTickEvents.END_CLIENT_TICK.register(PhyceClient::tick);
 		HudElementRegistry.addLast(Phyce.id("hud"), Hud::draw);
 		for (var id : new net.minecraft.resources.Identifier[] {VanillaHudElements.HEALTH_BAR, VanillaHudElements.FOOD_BAR, VanillaHudElements.ARMOR_BAR, VanillaHudElements.AIR_BAR, VanillaHudElements.INFO_BAR,
-			VanillaHudElements.INFO_BAR_FOREGROUND, VanillaHudElements.EXPERIENCE_LEVEL, VanillaHudElements.HOTBAR, VanillaHudElements.HELD_ITEM_TOOLTIP})
+			VanillaHudElements.INFO_BAR_FOREGROUND, VanillaHudElements.EXPERIENCE_LEVEL, VanillaHudElements.HELD_ITEM_TOOLTIP})
 			HudElementRegistry.replaceElement(id, old -> graphics -> { if (!here()) old.extractRenderState(graphics); });
+		HudElementRegistry.replaceElement(VanillaHudElements.HOTBAR, old -> graphics -> { if (!here() || Hud.slots()) old.extractRenderState(graphics); });
 		ScreenEvents.AFTER_INIT.register((client, screen, w, h) -> {
-			if (screen instanceof TitleScreen) Screens.getWidgets(screen).add(Button.builder(Component.translatable("phyce.title"), b -> client.gui.setScreen(new ActsScreen(screen))).bounds(w / 2 - 100, h / 4 + 24, 200, 20).build());
+			if (screen instanceof TitleScreen) Screens.getWidgets(screen).add(Button.builder(Component.translatable("phyce.title"), b -> client.gui.setScreen(new ModesScreen(screen))).bounds(w / 2 - 100, h / 4 + 24, 200, 20).build());
 		});
 	}
 
@@ -50,6 +60,7 @@ public class PhyceClient implements ClientModInitializer {
 		if (!here() || m.player == null) return;
 		Hud.tick();
 		if (wanted > -2) { if (wanted < 0) say("resume"); else say("start", "act", wanted); wanted = -2; }
+		while (NORMAL.consumeClick()) Trip.normal = !Trip.normal;
 		while (USE.consumeClick()) if (m.gui.screen() == null) say("use");
 		if (line != null && m.gui.screen() == null) m.gui.setScreen(new TalkScreen());
 	}
@@ -59,6 +70,7 @@ public class PhyceClient implements ClientModInitializer {
 		switch (msg.about()) {
 			case "say" -> { line = o; if (m.gui.screen() instanceof TalkScreen t) t.next(); else if (m.gui.screen() == null) m.gui.setScreen(new TalkScreen()); }
 			case "close" -> { line = null; if (m.gui.screen() instanceof TalkScreen) m.gui.setScreen(null); }
+			case "trip" -> Trip.hear(o);
 			case "trim" -> m.gui.setScreen(new TrimScreen(o.get("n").getAsInt(), o.get("q").getAsDouble()));
 			default -> Hud.hear(msg.about(), o);
 		}

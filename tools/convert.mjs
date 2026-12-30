@@ -109,3 +109,7 @@ write('settings', {
 	gore: start(/Blood and gore starts at: (.*?)\. Ranges/), goreRanges: ranges(D11.match(/Ranges: (blood.*?)\. Presets/)[1]), gorePresets: Object.fromEntries([...D11.matchAll(/(None|Light|Realistic|Brutal|Ridiculous|Paint) \{(.*?)\}/g)].map((m) => [m[1], m[2] ? pairs(m[2]) : {}])),
 	graphics: D11.match(/Graphics presets: (.*?)\./)[1].split(', '), high: start(/What High switches: (.*?)\.\n/), sounds: [...D11.match(/tied to the hallucination: (.*)\./)[1].matchAll(/([A-Z][\w ]+) \((.*?)\)/g)].map((m) => ({ name: m[1], text: m[2] })),
 });
+
+// The shaders know an effect by its place in the list.
+const GLSL = 'src/main/resources/assets/phyce/shaders/include/'; mkdirSync(GLSL, { recursive: true });
+writeFileSync(GLSL + 'effects.glsl', '// Made by tools/convert.mjs.\n' + D9.out[0].map((e, i) => `#define FX_${e.Id.toUpperCase()} ${i}\n`).join(''));

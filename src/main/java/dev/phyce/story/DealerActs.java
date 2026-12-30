@@ -6,19 +6,19 @@ import java.util.List;
 import java.util.function.Consumer;
 import net.minecraft.sounds.SoundEvents;
 
-/** The acts, step by step, as in Appendix A. The words are in story.json: s.t(n) is the n-th string of the step. */
-final class Acts {
-	private Acts() {}
+/** The acts, step by step, as in Appendix B. The words are in dealer.json: s.t(n) is the n-th string of the step. */
+final class DealerActs {
+	private DealerActs() {}
 
 	private static final String O = "Odile";
 
-	private static final List<List<Consumer<Stage>>> ALL = List.of(List.of(Acts::telephone, Acts::seed, Acts::trim));
+	private static final List<List<Consumer<DealerStage>>> ALL = List.of(List.of(DealerActs::telephone, DealerActs::seed, DealerActs::trim));
 
 	/** How many acts can be played so far. */
 	static final int BUILT = ALL.size();
 
 	static int steps(int act) { return ALL.get(act).size(); }
-	static void run(int act, int step, Stage s) { ALL.get(act).get(step).accept(s); }
+	static void run(int act, int step, DealerStage s) { ALL.get(act).get(step).accept(s); }
 
 	/** What skipping an act should leave you with. */
 	static void after(int act, Deal d) {
@@ -27,7 +27,7 @@ final class Acts {
 
 	// 1. Marsh Flowers
 
-	private static void telephone(Stage s) {
+	private static void telephone(DealerStage s) {
 		s.quiet = true; s.locked = s.t(0);
 		s.whisper(s.t(1), 5);
 		s.goal(s.t(2), Den.DESK); s.sound(SoundEvents.NOTE_BLOCK_BELL.value(), Den.DESK);
@@ -39,7 +39,7 @@ final class Acts {
 		s.st().seeds = Math.max(2, s.st().seeds); s.st().flags.put("quick", 1);
 	}
 
-	private static void seed(Stage s) {
+	private static void seed(DealerStage s) {
 		s.quiet = true; s.locked = s.t(0);
 		if (!planted(s)) { s.st().seeds = Math.max(1, s.st().seeds); s.goal(s.t(1), Den.pot(0)); s.until(() -> planted(s)); }
 		s.goal(s.t(2), Den.pot(0)); s.until(() -> s.st().pots.stream().anyMatch(p -> p.crop != null && p.w > 0.6)); s.goal();
@@ -48,17 +48,17 @@ final class Acts {
 		s.until(() -> s.st().raw.n() > 0 || bags(s) > 0); s.goal();
 	}
 
-	private static void trim(Stage s) {
+	private static void trim(DealerStage s) {
 		s.quiet = true; s.locked = s.t(0);
 		if (bags(s) == 0) {
 			if (s.st().raw.n() == 0) s.st().raw = new Lot(5, 0.6);
 			s.goal(s.t(1), Den.TRIM); s.until(() -> bags(s) > 0);
 		}
-		s.goal(); s.wait(0.6);
+		s.goal(); s.rest(0.6);
 		s.lines(Den.DESK, O, s.t(2), s.st().goods.get("nightjar").q() > 0.7 ? s.t(3) : s.t(4), s.t(5)); s.close();
 		s.st().flags.put("trade", 1);
 	}
 
-	private static boolean planted(Stage s) { return s.st().pots.stream().anyMatch(p -> p.crop != null); }
-	private static int bags(Stage s) { return s.st().goods.get("nightjar").n(); }
+	private static boolean planted(DealerStage s) { return s.st().pots.stream().anyMatch(p -> p.crop != null); }
+	private static int bags(DealerStage s) { return s.st().goods.get("nightjar").n(); }
 }

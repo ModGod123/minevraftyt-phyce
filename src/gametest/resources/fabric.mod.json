@@ -4,5 +4,5 @@
 	"version": "1.0.0",
 	"name": "PHYCE tests",
 	"environment": "*",
-	"entrypoints": { "fabric-client-gametest": ["dev.phyce.client.Playthrough"] }
+	"entrypoints": { "fabric-client-gametest": ["dev.phyce.client.StoryPlaythrough", "dev.phyce.client.DealerPlaythrough"] }
 }
