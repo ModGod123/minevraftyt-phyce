@@ -13,6 +13,18 @@ loom {
 	}
 }
 
+// Plays the game through in a real client: ./gradlew runClientGameTest
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "phyce_dealer_test"
+		enableGameTests = false
+	}
+}
+
+// Lets the tests run on machines without a graphics card
+loom.runs.named("clientGameTest") { property "renderpearl.vulkan.allowcpudevice", "true" }
+
 dependencies {
 	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"

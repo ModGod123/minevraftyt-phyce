@@ -4,13 +4,28 @@
 	"version": "${version}",
 	"name": "PHYCE: Dealer",
 	"description": "The Dealer Mode story of PHYCE, told in Minecraft.",
-	"authors": ["ModGod123"],
-	"contact": { "sources": "https://github.com/ModGod123/minevraftyt-phyce" },
+	"authors": [
+		"ModGod123"
+	],
+	"contact": {
+		"sources": "https://github.com/ModGod123/minevraftyt-phyce"
+	},
 	"license": "All-Rights-Reserved",
 	"environment": "*",
 	"entrypoints": {
-		"main": ["dev.phyce.dealer.DealerMod"]
+		"main": [
+			"dev.phyce.dealer.DealerMod"
+		],
+		"client": [
+			"dev.phyce.dealer.client.DealerClient"
+		]
 	},
+	"mixins": [
+		{
+			"config": "phyce_dealer.client.mixins.json",
+			"environment": "client"
+		}
+	],
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~26.4.1",
