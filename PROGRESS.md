@@ -13,8 +13,21 @@
 - [x] Dealer act 1, moved over from the earlier plan
 - [x] Both played by `StoryPlaythrough` and `DealerPlaythrough` in a real client, each with a quit and reload halfway
 
-## Next: milestone 3, the city
-What stands now is a first version: streets, blocks, eight wall materials, the park, your house. Still to do: district templates, landmarks, shopfronts, signs, alleys, the exact places of section 7, weather, map, round map, waypoints.
+## Milestone 3, art and items: in progress
+- [x] One list, `core/Catalog`, feeds the registry, the tabs and the tests
+- [x] Loader and renderer for the kit's 398 models, from the graphics card's memory, copies drawn together, three distances for vehicles, two for plants
+- [x] First gun, car and trees compared with the kit's pictures
+- [x] First-person hands with fingers, for everything the mod adds
+- [x] Guns fire, run dry, reload, aim, take parts; food, smokes, carts and batteries, grenades, bottles; 42 vehicles that drive; furniture, street things and plants that stand, light up and can be sat on
+- [ ] Creative test: every tab, every entry, every use
+- [ ] Art sheets looked at: guns in hand and aimed, other items in hand, vehicles outside and from the driver's seat, furniture, plants
+- [ ] Hands in the player's own skin and sleeve
+- [ ] The ninth tab: people
+- [ ] Bottles of the woods' air, grass, ferns, glowing caps
+- [ ] The laptop's tools and upgrades as items
+- [ ] Shop counters, shelves, fridges, signs and the city's own building blocks
+- [ ] The rooms of milestone 2 refurnished with the new models
+- [ ] Frame time of 20 vehicles and 400 plants
 
 ## Unfinished in what is already there
 - Company in the room only comes when the chapter calls for it; section 13 wants it whenever you are high.

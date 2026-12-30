@@ -12,7 +12,7 @@ public final class Catalog {
 		VEHICLES("PHYCE Vehicles", "vehicle_sedan"), HOME("PHYCE Home and street", "home_couch"), WOODS("PHYCE The woods", "wood_shrooma");
 		public final String title, icon;
 		Tab(String title, String icon) { this.title = title; this.icon = icon; }
-		public String id() { return name().toLowerCase(Locale.ROOT); }
+		public String id() { return "tab" + (ordinal() + 1) + "_" + name().toLowerCase(Locale.ROOT); }
 	}
 
 	/**
@@ -44,7 +44,7 @@ public final class Catalog {
 		for (String s : furniture.split(";")) thing(Tab.HOME, "home", s, "furniture");
 		for (String s : den.split(";")) thing(Tab.HOME, "den", s, "furniture");
 		for (String s : street.split(";")) thing(Tab.HOME, "street", s, "street");
-		String wood = "oak|Oak|Somebody planted it in one afternoon;birch|Birch|White as paper;pine|Black pine|It keeps the dark in;shrooma|Red mushroom tree|Taller than it should be;shroomb|Violet mushroom tree|It leans when you aren't looking;shroomc|Blue mushroom tree|Lit from the inside;curl|Curl|It never found out how to stop;crystal|Crystal|It rings when the wind is right;eye|Eye stalk|It noticed you first;eyeball|Eye|Only an eye;rib|Rib|From something larger;door|Door|It opens onto the same wood;moon|Low moon|Close enough to touch;coral|Coral|It is still underwater;book|Book tree|Due back yesterday;hand|Hand|It wants to clap;paper|Paper tree|Folded, not grown;clock|Clock tree|Half past, always;candle|Candle|It has been burning for years;hive|Hive|It hums one note;brolly|Umbrella|In case it rains up;organ|Pipes|Breathe out and it plays;lolly|Lollipop tree|Sweet all the way through;cane|Candy cane|Twice your height;lamp|Wood lamp|Nobody lit it;stag|Stag|It walks where the path would go;whale|Whale|It swims between the crowns;jelly|Jellyfish|Slow light, going up";
+		String wood = "oak|Oak|Somebody planted it in one afternoon;birch|Birch|White as paper;pine|Black pine|It keeps the dark in;shrooma|Red mushroom tree|Taller than it should be;shroomb|Violet mushroom tree|It leans when you aren't looking;shroomc|Orange mushroom tree|Lit from the inside;curl|Curl|It never found out how to stop;crystal|Crystal|It rings when the wind is right;eye|Eye stalk|It noticed you first;eyeball|Eye|Only an eye;rib|Rib|From something larger;door|Door|It opens onto the same wood;moon|Low moon|Close enough to touch;coral|Coral|It is still underwater;book|Book tree|Due back yesterday;hand|Hand|It wants to clap;paper|Paper tree|Folded, not grown;clock|Clock tree|Half past, always;candle|Candle|It has been burning for years;hive|Hive|It hums one note;brolly|Umbrella|In case it rains up;organ|Pipes|Breathe out and it plays;lolly|Lollipop tree|Sweet all the way through;cane|Candy cane|Twice your height;lamp|Wood lamp|Nobody lit it;stag|Stag|It walks where the path would go;whale|Whale|It swims between the crowns;jelly|Jellyfish|Slow light, going up";
 		for (String s : wood.split(";")) {
 			String[] p = s.split("\\|");
 			for (String size : new String[] {"", "small", "giant"}) add(new Entry(Tab.WOODS, "wood_" + p[0], size, "plant", size.isEmpty() ? p[1] : p[1] + ", " + size, p[2], "wood/" + p[0], "wood/" + p[0], ""));

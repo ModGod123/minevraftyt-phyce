@@ -14,7 +14,7 @@ public class ArtScene implements FabricClientGameTest {
 		if (Hands.skipped("art")) return;
 		try (TestSingleplayerContext world = c.worldBuilder().create()) {
 			world.getConnection().waitForChunksRender(); var server = world.getServer();
-			server.runCommand("time set 2000"); server.runCommand("weather clear");
+			server.runCommand("gamemode creative @a"); server.runCommand("time set 2000"); server.runCommand("weather clear");
 			server.runOnServer(s -> {
 				var p = s.getPlayerList().getPlayers().getFirst(); var level = p.level(); BlockPos at = p.blockPosition(); p.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 180, 4);
 				p.connection.teleport(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 180, 4);
