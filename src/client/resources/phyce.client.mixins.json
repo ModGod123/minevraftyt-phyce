@@ -3,6 +3,8 @@
 	"package": "dev.phyce.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
+		"CameraMixin",
+		"FirstPersonMixin",
 		"GameRendererMixin",
 		"GlobalSettingsUniformMixin",
 		"WorldOpenFlowsMixin"

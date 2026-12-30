@@ -19,18 +19,18 @@ public class StoryPlaythrough extends Hands {
 		prompt("Talk to the wizard"); until("Mirrow", m -> PhyceClient.line != null); c.waitTicks(20); shot("s06-talk"); talk();
 
 		until("the walk home", m -> goal().equals("Take the LSD and walk home")); c.waitTicks(5); shot("s07-pockets");
-		check("a tab and three joints, and no money", m -> m.player.getInventory().countItem(dev.phyce.world.Things.LSD) == 1 && m.player.getInventory().countItem(dev.phyce.world.Things.JOINT) == 3);
-		hold(dev.phyce.world.Things.LSD); in.pressMouse(InputConstants.MOUSE_BUTTON_RIGHT); until("it to be gone", m -> m.player.getInventory().countItem(dev.phyce.world.Things.LSD) == 0);
+		check("a tab and three joints, and no money", m -> m.player.getInventory().countItem(dev.phyce.play.Kit.ITEMS.get("lsd")) == 1 && m.player.getInventory().countItem(dev.phyce.play.Kit.ITEMS.get("joint")) == 3);
+		hold(dev.phyce.play.Kit.ITEMS.get("lsd")); in.pressMouse(InputConstants.MOUSE_BUTTON_RIGHT); until("it to be gone", m -> m.player.getInventory().countItem(dev.phyce.play.Kit.ITEMS.get("lsd")) == 0);
 
 		// Quit halfway: the tab is taken, but the step begins again and gives it back.
 		quit(); check("saved at the second step", m -> saved().step == 1); open(); click("Go on");
 		until("the same step", m -> m.player != null && m.gui.screen() == null && goal().equals("Take the LSD and walk home")); c.waitTicks(10);
-		hold(dev.phyce.world.Things.LSD); in.pressMouse(InputConstants.MOUSE_BUTTON_RIGHT);
+		hold(dev.phyce.play.Kit.ITEMS.get("lsd")); in.pressMouse(InputConstants.MOUSE_BUTTON_RIGHT);
 		until("colors", m -> Trip.strength() > 0.9); shot("s08-park-lsd"); in.pressKey(PhyceClient.NORMAL); until("normal vision", m -> Trip.strength() == 0); shot("s09-normal"); in.pressKey(PhyceClient.NORMAL); until("colors again", m -> Trip.strength() > 0.9);
 		walk(6, 52); walk(39, 50.5); walk(46, 50.5); walk(58, 50.5); look(new Vec3(100, 80, 70)); shot("s10-street-lsd"); walk(60.8, 60); walk(60.8, 106.5); walk(63, 106.5); look(Home.RED_DOOR); c.waitTicks(5); shot("s11-red-door"); prompt("Go home");
 
 		until("the couch", m -> goal().equals("Sit on the couch")); c.waitTicks(25); shot("s12-room");
-		hold(dev.phyce.world.Things.JOINT); in.pressMouse(InputConstants.MOUSE_BUTTON_RIGHT); c.waitTicks(30); check("smoke in the room", m -> Trip.haze() > 0.03);
+		hold(dev.phyce.play.Kit.ITEMS.get("joint")); in.pressMouse(InputConstants.MOUSE_BUTTON_RIGHT); c.waitTicks(30); check("smoke in the room", m -> Trip.haze() > 0.03);
 		look(Home.DOOR); prompt("Go outside"); c.waitTicks(4); check("the door says not yet", m -> Home.inside(m.player.position()));
 		walk(Home.at(-1.6, 0, -0.6).x, Home.at(-1.6, 0, -0.6).z); prompt("Sit down"); until("sitting", m -> m.player.isPassenger()); c.waitTicks(150); look(Home.at(0, 1, 2)); shot("s13-couch");
 		c.waitTicks(330); shot("s14-company"); until("the Host", m -> PhyceClient.line != null); c.waitTicks(20); shot("s15-host"); talk();

@@ -9,13 +9,9 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
@@ -66,19 +62,6 @@ public final class Things {
 
 	public static final EntityType<Person> PERSON = Registry.register(BuiltInRegistries.ENTITY_TYPE, Phyce.id("person"),
 		EntityType.Builder.<Person>of(Person::new, MobCategory.MISC).sized(0.6f, 1.8f).eyeHeight(1.62f).noSave().noSummon().clientTrackingRange(8).build(ResourceKey.create(Registries.ENTITY_TYPE, Phyce.id("person"))));
-
-	/** Something to swallow or smoke. What it does is the story's business. */
-	public static final class Takeable extends Item {
-		Takeable(Properties p) { super(p); }
-		@Override public InteractionResult use(Level level, Player player, InteractionHand hand) {
-			if (player instanceof ServerPlayer p && dev.phyce.story.Game.now != null) dev.phyce.story.Game.now.take(p, BuiltInRegistries.ITEM.getKey(this).getPath());
-			return InteractionResult.SUCCESS;
-		}
-	}
-
-	public static final Item LSD = item("lsd"), JOINT = item("joint");
-
-	private static Item item(String name) { ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Phyce.id(name)); return Registry.register(BuiltInRegistries.ITEM, key, new Takeable(new Item.Properties().setId(key).stacksTo(64))); }
 
 	private static Block add(String name, Function<BlockBehaviour.Properties, Block> make) {
 		return Blocks.register(ResourceKey.create(Registries.BLOCK, Phyce.id(name)), make, BlockBehaviour.Properties.of().strength(-1, 3600000).noOcclusion().noLootTable());

@@ -1,0 +1,23 @@
+{
+	"model": {
+		"type": "minecraft:select",
+		"property": "minecraft:display_context",
+		"cases": [
+			{
+				"when": "gui",
+				"model": {
+					"type": "minecraft:model",
+					"model": "phyce:item/part/laser"
+				}
+			}
+		],
+		"fallback": {
+			"type": "minecraft:special",
+			"base": "phyce:item/mesh",
+			"model": {
+				"type": "phyce:mesh"
+			}
+		}
+	},
+	"hand_animation_on_swap": true
+}

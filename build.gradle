@@ -23,7 +23,11 @@ fabricApi {
 }
 
 // Lets the tests run on machines without a graphics card
-loom.runs.named("clientGameTest") { property "renderpearl.vulkan.allowcpudevice", "true" }
+loom.runs.named("clientGameTest") {
+	property "renderpearl.vulkan.allowcpudevice", "true"
+	// ./gradlew runClientGameTest -Ponly=art
+	property "phyce.only", project.findProperty("only") ?: ""
+}
 
 dependencies {
 	// To change the versions see the gradle.properties file

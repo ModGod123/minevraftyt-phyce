@@ -34,12 +34,14 @@ public final class Trip {
 	private static float haze, wantHaze;
 	/** N: see things as they are. */
 	static boolean normal;
+	/** What the strongest thing taken is called. */
+	static String name = "";
 	private static long last = System.nanoTime();
 
-	static void clear() { Arrays.fill(want, 0); Arrays.fill(now, 0); wantHaze = haze = 0; normal = false; }
+	static void clear() { Arrays.fill(want, 0); Arrays.fill(now, 0); wantHaze = haze = 0; normal = false; name = ""; }
 
 	static void hear(JsonObject o) {
-		Arrays.fill(want, 0); JsonObject fx = o.getAsJsonObject("fx"); wantHaze = o.get("haze").getAsFloat();
+		Arrays.fill(want, 0); JsonObject fx = o.getAsJsonObject("fx"); wantHaze = o.get("haze").getAsFloat(); name = o.has("name") ? o.get("name").getAsString() : "";
 		for (String id : fx.keySet()) {
 			int i = IDS.indexOf(id); JsonObject f = fx.getAsJsonObject(id);
 			if (i < 0) continue;
@@ -61,7 +63,7 @@ public final class Trip {
 	/** Called by the mixin with Minecraft's own values already in place. */
 	public static Std140Builder write(Std140Builder b) {
 		ease(); Matrix4f forward = Minecraft.getInstance().gameRenderer.mainCamera().getViewRotationProjectionMatrix(new Matrix4f());
-		b.putMat4f(forward.invert(new Matrix4f())).putMat4f(forward).putVec4(haze, 0, 0, PhyceClient.here() && strength() > 0 ? 1 : 0);
+		b.putMat4f(forward.invert(new Matrix4f())).putMat4f(forward).putVec4(haze, 0, 0, strength() > 0 ? 1 : 0);
 		for (int i = 0; i < now.length; i++) b.putVec4(now[i], clock[i], 1, 1);
 		for (int i = 0; i < now.length; i++) b.putVec4(0, 0, 0, i * 37 % 1000);
 		for (int i = 0; i < now.length; i++) for (float[] c : PALETTES.getOrDefault(palette[i], PALETTES.get("spectrum"))) b.putVec4(c[0], c[1], c[2], 1);

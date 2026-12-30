@@ -1,0 +1,6 @@
+{
+	"gui_light": "side",
+	"textures": {
+		"particle": "phyce:item/street/cone"
+	}
+}

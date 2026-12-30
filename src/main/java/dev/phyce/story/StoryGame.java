@@ -71,9 +71,7 @@ final class StoryGame extends Game {
 		if (player.distanceTo(mirrow) < 14) mirrow.face(player.position());
 		body.tick(dt); haze = Math.max(0, haze - dt / 400);
 		if (seat != null && player.getVehicle() != seat) { if (stage != null && stage.locked != null) player.startRiding(seat, true, true); else up(); }
-		Map<String, Body.Fx> mix = body.mix(); JsonObject o = new JsonObject(), fx = new JsonObject();
-		mix.forEach((id, f) -> { JsonObject one = json("s", Math.round(f.strength() * 100) / 100.0, "v", f.speed()); if (f.palette() != null) one.addProperty("p", f.palette()); fx.add(id, one); });
-		o.add("fx", fx); o.addProperty("haze", Home.inside(player.position()) ? Math.round(haze * 50) / 50.0 : 0);
+		JsonObject o = dev.phyce.play.Highs.picture(body, Home.inside(player.position()) ? Math.round(haze * 50) / 50.0 : 0);
 		if (!o.toString().equals(seen)) { seen = o.toString(); tell("trip", o); }
 	}
 

@@ -19,7 +19,10 @@ abstract class Hands implements FabricClientGameTest {
 	abstract Mode mode();
 	abstract void play();
 
-	@Override public void runTest(ClientGameTestContext context) { c = context; in = c.getInput(); play(); }
+	/** -Dphyce.only=story, dealer, art or tabs runs that one test. */
+	static boolean skipped(String name) { String only = System.getProperty("phyce.only", ""); return !only.isEmpty() && !only.equals(name); }
+
+	@Override public void runTest(ClientGameTestContext context) { if (skipped(mode().name().toLowerCase(java.util.Locale.ROOT))) return; c = context; in = c.getInput(); play(); }
 
 	/** From the title screen to the list of chapters. */
 	void open() {

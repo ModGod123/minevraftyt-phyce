@@ -3,6 +3,8 @@ package dev.phyce.client;
 import com.google.gson.JsonObject;
 import com.mojang.blaze3d.platform.InputConstants;
 import dev.phyce.*;
+import dev.phyce.client.mesh.*;
+import dev.phyce.play.Kit;
 import dev.phyce.world.Things;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -28,12 +30,18 @@ public class PhyceClient implements ClientModInitializer {
 	/** The line being spoken, or null. Kept here so that pausing doesn't lose it. */
 	static JsonObject line;
 
-	public static void postEffects(java.util.List<net.minecraft.resources.Identifier> wanted) { wanted.remove(Trip.CHAIN); if (here() && Trip.strength() > 0) wanted.add(Trip.CHAIN); }
+	public static void postEffects(java.util.List<net.minecraft.resources.Identifier> wanted) { wanted.remove(Trip.CHAIN); if (Trip.strength() > 0) wanted.add(Trip.CHAIN); }
 
 	@Override
 	public void onInitializeClient() {
 		ModelLayerRegistry.registerModelLayer(PersonModel.PERSON, PersonModel::person); ModelLayerRegistry.registerModelLayer(PersonModel.WIZARD, PersonModel::wizard);
 		EntityRenderers.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, Things.PERSON, PersonRenderer::new);
+		Meshes.register(); Trigger.register();
+		net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, Phyce.id("mesh"), ItemMesh.Unbaked.CODEC);
+		EntityRenderers.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, Kit.CAR, CarRenderer::new);
+		EntityRenderers.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, Kit.THROWN, net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
+		EntityRenderers.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, Kit.SEAT, net.minecraft.client.renderer.entity.NoopRenderer::new);
+		net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, Phyce.id("spot"), (net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<dev.phyce.world.ModelBlock.Spot, SpotRenderer.State>) c -> new SpotRenderer());
 		ClientPlayNetworking.registerGlobalReceiver(Msg.TYPE, (msg, context) -> hear(context.client(), msg));
 		ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> { line = null; Hud.clear(); Trip.clear(); });
 		ClientTickEvents.END_CLIENT_TICK.register(PhyceClient::tick);
@@ -59,10 +67,10 @@ public class PhyceClient implements ClientModInitializer {
 	}
 
 	private static void tick(Minecraft m) {
+		if (m.player != null) while (NORMAL.consumeClick()) Trip.normal = !Trip.normal;
 		if (!here() || m.player == null) return;
 		Hud.tick();
 		if (wanted > -2) { if (wanted < 0) say("resume"); else say("start", "act", wanted); wanted = -2; }
-		while (NORMAL.consumeClick()) Trip.normal = !Trip.normal;
 		while (USE.consumeClick()) if (m.gui.screen() == null) say("use");
 		if (line != null && m.gui.screen() == null) m.gui.setScreen(new TalkScreen());
 	}

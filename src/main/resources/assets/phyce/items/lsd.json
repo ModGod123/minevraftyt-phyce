@@ -1,6 +1,23 @@
 {
 	"model": {
-		"type": "minecraft:model",
-		"model": "phyce:item/lsd"
-	}
+		"type": "minecraft:select",
+		"property": "minecraft:display_context",
+		"cases": [
+			{
+				"when": "gui",
+				"model": {
+					"type": "minecraft:model",
+					"model": "phyce:item/item/lsd"
+				}
+			}
+		],
+		"fallback": {
+			"type": "minecraft:special",
+			"base": "phyce:item/mesh",
+			"model": {
+				"type": "phyce:mesh"
+			}
+		}
+	},
+	"hand_animation_on_swap": true
 }

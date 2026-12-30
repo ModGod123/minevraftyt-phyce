@@ -7,9 +7,11 @@
 	"block.phyce.laptop": "Laptop",
 	"key.phyce.normal": "Normal vision on / off",
 	"generator.phyce.city": "PHYCE city",
-	"item.phyce.lsd": "LSD tab",
-	"item.phyce.joint": "Joint",
 	"entity.phyce.person": "Somebody",
 	"block.phyce.television": "Television",
-	"block.phyce.eye": "Eye"
+	"block.phyce.eye": "Eye",
+	"key.phyce.reload": "Reload",
+	"entity.phyce.car": "Vehicle",
+	"entity.phyce.thrown": "Something thrown",
+	"entity.phyce.seat": "Seat"
 }

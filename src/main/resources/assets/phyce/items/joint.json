@@ -1,6 +1,156 @@
 {
 	"model": {
-		"type": "minecraft:model",
-		"model": "phyce:item/joint"
-	}
+		"type": "minecraft:select",
+		"property": "minecraft:display_context",
+		"cases": [
+			{
+				"when": "gui",
+				"model": {
+					"type": "minecraft:select",
+					"property": "minecraft:component",
+					"component": "phyce:variant",
+					"cases": [
+						{
+							"when": "static",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/joint/static"
+							}
+						},
+						{
+							"when": "lemon",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/joint/lemon"
+							}
+						},
+						{
+							"when": "couch",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/joint/couch"
+							}
+						},
+						{
+							"when": "ogkush",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/joint/ogkush"
+							}
+						},
+						{
+							"when": "bluedream",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/joint/bluedream"
+							}
+						},
+						{
+							"when": "sour",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/joint/sour"
+							}
+						},
+						{
+							"when": "northern",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/joint/northern"
+							}
+						},
+						{
+							"when": "widow",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/joint/widow"
+							}
+						},
+						{
+							"when": "granddaddy",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/joint/granddaddy"
+							}
+						},
+						{
+							"when": "durban",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/joint/durban"
+							}
+						},
+						{
+							"when": "gold",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/joint/gold"
+							}
+						},
+						{
+							"when": "pineapple",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/joint/pineapple"
+							}
+						},
+						{
+							"when": "train",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/joint/train"
+							}
+						},
+						{
+							"when": "maui",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/joint/maui"
+							}
+						},
+						{
+							"when": "haze",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/joint/haze"
+							}
+						},
+						{
+							"when": "cheese",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/joint/cheese"
+							}
+						},
+						{
+							"when": "glasseye",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/joint/glasseye"
+							}
+						},
+						{
+							"when": "tuesday",
+							"model": {
+								"type": "minecraft:model",
+								"model": "phyce:item/joint/tuesday"
+							}
+						}
+					],
+					"fallback": {
+						"type": "minecraft:model",
+						"model": "phyce:item/item/joint"
+					}
+				}
+			}
+		],
+		"fallback": {
+			"type": "minecraft:special",
+			"base": "phyce:item/mesh",
+			"model": {
+				"type": "phyce:mesh"
+			}
+		}
+	},
+	"hand_animation_on_swap": true
 }

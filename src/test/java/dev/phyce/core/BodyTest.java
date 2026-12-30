@@ -37,4 +37,28 @@ public class BodyTest {
 	@Test public void clearingEndsEverything() { b.take("lsd", 1); pass(40); b.pin = "dmt"; b.clear(); assertTrue(b.mix().isEmpty()); }
 
 	@Test public void unknownThingsDoNothing() { b.take("water", 1); assertTrue(b.mix().isEmpty()); }
+
+	/** The original: a flower with a name speaks over the ordinary high. */
+	@Test public void aStrainShowsItsOwnPictureOverAFaintJoint() {
+		Body b = new Body(); b.take("joint", "bluedream", 1); b.tick(20);
+		for (String fx : Body.STRAINS.get("bluedream").fx().keySet()) assertTrue(fx, b.mix().containsKey(fx));
+		assertEquals("Blue Dream", b.name()); Body plain = new Body(); plain.take("joint", 1); plain.tick(20); assertEquals("Stoned", plain.name());
+		String only = Body.ALL.get("joint").fx().keySet().stream().filter(f -> !Body.STRAINS.get("bluedream").fx().containsKey(f)).findFirst().orElseThrow();
+		assertEquals(plain.mix().get(only).strength() * 0.25, b.mix().get(only).strength(), 1e-9);
+	}
+
+	@Test public void aStrainChangesWhatTheBodyCanDo() {
+		Body b = new Body(); assertEquals(1, b.feel("run"), 0); b.take("joint", "lemon", 1); b.tick(20);
+		assertEquals(1.3, b.feel("run"), 0.01); assertEquals(1.7, b.feel("leap"), 0.01);
+	}
+
+	@Test public void naloxoneTakesOnlyTheOpioidsAway() {
+		Body b = new Body(); b.take("down", 1); b.take("lsd", 1); b.reverse(); b.tick(1);
+		assertEquals(0, b.level("down"), 0); assertTrue(b.level("lsd") > 0);
+	}
+
+	@Test public void whatIsTakenSurvivesSavingAndLoading() {
+		Body b = new Body(); b.take("joint", "gold", 0.5); b.tick(30); Body c = new Body(); c.load(b.save());
+		assertEquals(b.mix(), c.mix()); assertEquals(b.name(), c.name());
+	}
 }
