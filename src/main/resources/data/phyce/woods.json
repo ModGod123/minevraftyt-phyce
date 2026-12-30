@@ -1,0 +1,522 @@
+{
+	"woods": [
+		{
+			"name": "The Green Church",
+			"plants": {
+				"oak": 5,
+				"birch": 3
+			},
+			"ribs": false,
+			"dense": 7,
+			"hour": 17.1,
+			"tint": "#ffd9a0",
+			"sky": 0.25,
+			"fog": 0.3,
+			"ground": "#8fae62",
+			"glow": "#ffe08a",
+			"line": "Somebody planted all of this in one afternoon."
+		},
+		{
+			"name": "Cap Country",
+			"plants": {
+				"shroomA": 3,
+				"shroomB": 3,
+				"shroomC": 3,
+				"curl": 1
+			},
+			"ribs": false,
+			"dense": 6,
+			"hour": 18.7,
+			"tint": "#a26bff",
+			"sky": 0.5,
+			"fog": 0.4,
+			"ground": "#6a5a9a",
+			"glow": "#ff7ad9",
+			"line": "They lean in when you stop talking."
+		},
+		{
+			"name": "The Black Pines",
+			"plants": {
+				"pine": 9,
+				"lamp": 1
+			},
+			"ribs": false,
+			"dense": 8,
+			"hour": 22.5,
+			"tint": "#5fffc0",
+			"sky": 0.45,
+			"fog": 0.45,
+			"ground": "#3f6a5a",
+			"glow": "#7fffe0",
+			"line": "The lamps grew here first."
+		},
+		{
+			"name": "Glass Grove",
+			"plants": {
+				"crystal": 5,
+				"birch": 3
+			},
+			"ribs": false,
+			"dense": 6,
+			"hour": 6.7,
+			"tint": "#ff7aa8",
+			"sky": 0.45,
+			"fog": 0.3,
+			"ground": "#c0a0c8",
+			"glow": "#9fe8ff",
+			"line": "Every one of these is a word you nearly said."
+		},
+		{
+			"name": "The Watchers",
+			"plants": {
+				"eye": 4,
+				"curl": 3,
+				"birch": 1
+			},
+			"ribs": false,
+			"dense": 6,
+			"hour": 18.3,
+			"tint": "#ffb46a",
+			"sky": 0.55,
+			"fog": 0.35,
+			"ground": "#b07a4a",
+			"glow": "#ffd23a",
+			"line": "They are only looking because you are."
+		},
+		{
+			"name": "The Ribs",
+			"plants": {
+				"curl": 3,
+				"crystal": 1,
+				"pine": 2
+			},
+			"ribs": true,
+			"dense": 5,
+			"hour": 19.4,
+			"tint": "#ff5a5a",
+			"sky": 0.5,
+			"fog": 0.5,
+			"ground": "#8a4a4a",
+			"glow": "#ff8a5a",
+			"line": "You are walking down its throat, and it is purring."
+		},
+		{
+			"name": "Door Orchard",
+			"plants": {
+				"door": 4,
+				"oak": 3,
+				"birch": 2
+			},
+			"ribs": false,
+			"dense": 6,
+			"hour": 8.6,
+			"tint": "#bfe8ff",
+			"sky": 0.3,
+			"fog": 0.3,
+			"ground": "#9ac06a",
+			"glow": "#ffffff",
+			"line": "Count them if you like."
+		},
+		{
+			"name": "Slow Lightning",
+			"plants": {
+				"curl": 5,
+				"shroomB": 2,
+				"crystal": 2
+			},
+			"ribs": false,
+			"dense": 7,
+			"hour": 0.5,
+			"tint": "#6a8aff",
+			"sky": 0.6,
+			"fog": 0.35,
+			"ground": "#4a5aa0",
+			"glow": "#8affff",
+			"line": "Your hands left a while ago. They’re up ahead."
+		},
+		{
+			"name": "Low Moons",
+			"plants": {
+				"moon": 5,
+				"birch": 2,
+				"pine": 1
+			},
+			"ribs": false,
+			"dense": 6,
+			"hour": 23.4,
+			"tint": "#ffe6a8",
+			"sky": 0.35,
+			"fog": 0.4,
+			"ground": "#5a6a8a",
+			"glow": "#fff0c0",
+			"line": "They were let down on strings so you could reach."
+		},
+		{
+			"name": "The Drowned Garden",
+			"plants": {
+				"coral": 6,
+				"curl": 2,
+				"shroomB": 1
+			},
+			"ribs": false,
+			"dense": 7,
+			"hour": 10.2,
+			"tint": "#3ad0e0",
+			"sky": 0.6,
+			"fog": 0.5,
+			"ground": "#4aa0a0",
+			"glow": "#8affff",
+			"line": "You have been breathing water for a mile. It suits you."
+		},
+		{
+			"name": "The Lending Wood",
+			"plants": {
+				"book": 6,
+				"oak": 2,
+				"lamp": 1
+			},
+			"ribs": false,
+			"dense": 6,
+			"hour": 16.4,
+			"tint": "#ffca7a",
+			"sky": 0.4,
+			"fog": 0.3,
+			"ground": "#a08a5a",
+			"glow": "#ffe08a",
+			"line": "All of these are overdue. Nobody minds."
+		},
+		{
+			"name": "Applause",
+			"plants": {
+				"hand": 6,
+				"birch": 1,
+				"curl": 1
+			},
+			"ribs": false,
+			"dense": 6,
+			"hour": 19.1,
+			"tint": "#ff8a9a",
+			"sky": 0.5,
+			"fog": 0.4,
+			"ground": "#a86a6a",
+			"glow": "#ffb0c0",
+			"line": "They only want to know if you’d like a hand."
+		},
+		{
+			"name": "Paper Season",
+			"plants": {
+				"paper": 7,
+				"door": 1
+			},
+			"ribs": false,
+			"dense": 8,
+			"hour": 7.6,
+			"tint": "#ffffff",
+			"sky": 0.3,
+			"fog": 0.35,
+			"ground": "#d8d0c8",
+			"glow": "#ff9ad0",
+			"line": "Fold along the dotted line. The dotted line is the horizon."
+		},
+		{
+			"name": "Half Past",
+			"plants": {
+				"clock": 5,
+				"pine": 1,
+				"curl": 1
+			},
+			"ribs": false,
+			"dense": 6,
+			"hour": 18,
+			"tint": "#ffb87a",
+			"sky": 0.45,
+			"fog": 0.4,
+			"ground": "#8a7a52",
+			"glow": "#ffe6a0",
+			"line": "They all tell the right time. It’s just not always the same day."
+		},
+		{
+			"name": "Candle Hill",
+			"plants": {
+				"candle": 6,
+				"birch": 2
+			},
+			"ribs": false,
+			"dense": 6,
+			"hour": 21.6,
+			"tint": "#ff9a5a",
+			"sky": 0.5,
+			"fog": 0.4,
+			"ground": "#6a4a4a",
+			"glow": "#ffb84a",
+			"line": "One for every night you stayed up. Don’t blow."
+		},
+		{
+			"name": "The Hum",
+			"plants": {
+				"hive": 5,
+				"oak": 2
+			},
+			"ribs": false,
+			"dense": 6,
+			"hour": 16.9,
+			"tint": "#ffc83a",
+			"sky": 0.55,
+			"fog": 0.35,
+			"ground": "#a8923a",
+			"glow": "#ffd23a",
+			"line": "The bees are in a meeting. It’s about you, and it’s going well."
+		},
+		{
+			"name": "Umbrella Weather",
+			"plants": {
+				"brolly": 7,
+				"lamp": 1
+			},
+			"ribs": false,
+			"dense": 7,
+			"hour": 14.2,
+			"tint": "#9ac8ff",
+			"sky": 0.45,
+			"fog": 0.5,
+			"ground": "#6a9a8a",
+			"glow": "#bfe8ff",
+			"line": "It has never once rained here. They live in hope."
+		},
+		{
+			"name": "The Pipes",
+			"plants": {
+				"organ": 5,
+				"crystal": 1,
+				"pine": 1
+			},
+			"ribs": false,
+			"dense": 5,
+			"hour": 5.8,
+			"tint": "#c8a0ff",
+			"sky": 0.5,
+			"fog": 0.45,
+			"ground": "#7a6a9a",
+			"glow": "#ffd98a",
+			"line": "If you breathe in time with it, it plays your side of the conversation."
+		},
+		{
+			"name": "Sweet Tooth",
+			"plants": {
+				"lolly": 5,
+				"cane": 3,
+				"shroomA": 1
+			},
+			"ribs": false,
+			"dense": 7,
+			"hour": 9.8,
+			"tint": "#ffb0e0",
+			"sky": 0.5,
+			"fog": 0.3,
+			"ground": "#c89ac0",
+			"glow": "#ff9ad0",
+			"line": "Everything here tastes of the colour it is."
+		}
+	],
+	"lines": [
+		"The path was here before the ground was.",
+		"A tree remembers your name and gets it slightly wrong.",
+		"You have been walking for as long as there has been walking.",
+		"Breathe out. The leaves were waiting for it.",
+		"Somewhere behind you, the same trees are practising.",
+		"It isn’t far. It has never been far.",
+		"The moss is thinking about you, kindly.",
+		"You could stop. The path wouldn’t.",
+		"Everything here is waving. Wave back.",
+		"This is the good part. So was that.",
+		"The path has stopped pretending to go somewhere.",
+		"You left a version of yourself at the last bend. He’s fine.",
+		"The birds here only know one song, and it’s about you.",
+		"There’s nothing in your pockets but warm.",
+		"If you listen, the ground is counting your steps, and rounding up."
+	],
+	"voices": [
+		[
+			{
+				"id": "fractal",
+				"strength": 0.7
+			},
+			{
+				"id": "mandala",
+				"strength": 0.75
+			},
+			{
+				"id": "sacred",
+				"strength": 0.6
+			},
+			{
+				"id": "spirals",
+				"strength": 0.65
+			},
+			{
+				"id": "tessellate",
+				"strength": 0.55
+			},
+			{
+				"id": "weave",
+				"strength": 0.5
+			},
+			{
+				"id": "lattice",
+				"strength": 0.45
+			},
+			{
+				"id": "impossible",
+				"strength": 0.45
+			},
+			{
+				"id": "recursion",
+				"strength": 0.5
+			}
+		],
+		[
+			{
+				"id": "breathetex",
+				"strength": 0.9
+			},
+			{
+				"id": "flow",
+				"strength": 0.8
+			},
+			{
+				"id": "cells",
+				"strength": 0.6
+			},
+			{
+				"id": "veins",
+				"strength": 1
+			},
+			{
+				"id": "biolum",
+				"strength": 1
+			},
+			{
+				"id": "pulse",
+				"strength": 0.7
+			}
+		],
+		[
+			{
+				"id": "breathe",
+				"strength": 0.7
+			},
+			{
+				"id": "ripple",
+				"strength": 0.4
+			},
+			{
+				"id": "liquid",
+				"strength": 0.5
+			},
+			{
+				"id": "morph",
+				"strength": 0.55
+			},
+			{
+				"id": "melt",
+				"strength": 0.35
+			},
+			{
+				"id": "twist",
+				"strength": 0.35
+			},
+			{
+				"id": "floating",
+				"strength": 0.45
+			},
+			{
+				"id": "wallpulse",
+				"strength": 0.5
+			}
+		],
+		[
+			{
+				"id": "huecycle",
+				"strength": 0.55
+			},
+			{
+				"id": "rainbow",
+				"strength": 0.45
+			},
+			{
+				"id": "halo",
+				"strength": 0.7
+			},
+			{
+				"id": "gradientmap",
+				"strength": 0.35
+			},
+			{
+				"id": "outline",
+				"strength": 0.5
+			},
+			{
+				"id": "zones",
+				"strength": 0.35
+			},
+			{
+				"id": "saturation",
+				"strength": 0.5
+			},
+			{
+				"id": "vibrance",
+				"strength": 0.8
+			}
+		],
+		[
+			{
+				"id": "trails",
+				"strength": 0.4
+			},
+			{
+				"id": "ghost",
+				"strength": 0.35
+			},
+			{
+				"id": "echoes",
+				"strength": 0.22
+			},
+			{
+				"id": "afterimage",
+				"strength": 0.35
+			},
+			{
+				"id": "ooze",
+				"strength": 0.2
+			},
+			{
+				"id": "depthpulse",
+				"strength": 0.35
+			},
+			{
+				"id": "swirl",
+				"strength": 0.2
+			},
+			{
+				"id": "kaleido",
+				"strength": 0.24
+			},
+			{
+				"id": "feedback",
+				"strength": 0.22
+			},
+			{
+				"id": "droste",
+				"strength": 0.1
+			},
+			{
+				"id": "horizon",
+				"strength": 0.35
+			},
+			{
+				"id": "impshadow",
+				"strength": 0.5
+			}
+		]
+	]
+}

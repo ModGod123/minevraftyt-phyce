@@ -2,7 +2,7 @@
 import math, random
 from PIL import Image
 
-OUT = 'src/main/resources/assets/phyce_dealer/textures/block/'
+OUT = 'src/main/resources/assets/phyce/textures/block/'
 LEAF = {'': [(20, 58, 50), (28, 82, 66), (40, 110, 86)], '_dry': [(74, 74, 44), (98, 96, 56), (122, 114, 66)]}
 FLOWER = [(79, 208, 160), (150, 240, 205), (232, 255, 246)]
 

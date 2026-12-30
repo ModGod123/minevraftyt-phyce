@@ -1,0 +1,61 @@
+{
+	"heat": [
+		{
+			"name": "Low",
+			"dose": 0.2,
+			"oil": 0.033,
+			"cloud": 1,
+			"volts": 2.8
+		},
+		{
+			"name": "Medium",
+			"dose": 0.32,
+			"oil": 0.05,
+			"cloud": 1.5,
+			"volts": 3.2
+		},
+		{
+			"name": "High",
+			"dose": 0.5,
+			"oil": 0.083,
+			"cloud": 2.3,
+			"volts": 3.7
+		}
+	],
+	"shells": [
+		"Black",
+		"White",
+		"Chrome",
+		"Rainbow",
+		"Red",
+		"Teal",
+		"Violet"
+	],
+	"mouthpieces": [
+		"White ceramic",
+		"Clear glass",
+		"Flared metal",
+		"Black",
+		"Gold"
+	],
+	"papers": [
+		{
+			"name": "Classic",
+			"text": "A short paper, quick to roll",
+			"gives": "joint",
+			"puffs": 5
+		},
+		{
+			"name": "King size",
+			"text": "Long and slim, for sharing",
+			"gives": "joint",
+			"puffs": 8
+		},
+		{
+			"name": "Blunt wrap",
+			"text": "Thick brown leaf that burns slowly",
+			"gives": "blunt",
+			"puffs": 9
+		}
+	]
+}

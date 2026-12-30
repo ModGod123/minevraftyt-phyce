@@ -1,0 +1,971 @@
+{
+	"effects": [
+		{
+			"id": "fractal",
+			"name": "Fractal bloom",
+			"group": "Geometry",
+			"stage": "surface",
+			"text": "Nested glowing fractals on every surface"
+		},
+		{
+			"id": "mandala",
+			"name": "Mandalas",
+			"group": "Geometry",
+			"stage": "surface",
+			"text": "Turning rosettes tiled over walls and roads"
+		},
+		{
+			"id": "sacred",
+			"name": "Sacred geometry",
+			"group": "Geometry",
+			"stage": "surface",
+			"text": "Interlocking circle lattice"
+		},
+		{
+			"id": "spirals",
+			"name": "Spirals",
+			"group": "Geometry",
+			"stage": "surface",
+			"text": "Logarithmic spirals winding forever"
+		},
+		{
+			"id": "tessellate",
+			"name": "Tessellation",
+			"group": "Geometry",
+			"stage": "surface",
+			"text": "Hexagon tiles that shift and light up"
+		},
+		{
+			"id": "recursion",
+			"name": "Infinite squares",
+			"group": "Geometry",
+			"stage": "surface",
+			"text": "Frames within frames, falling inward"
+		},
+		{
+			"id": "impossible",
+			"name": "Impossible cubes",
+			"group": "Geometry",
+			"stage": "surface",
+			"text": "Stacked cubes that flip inside out"
+		},
+		{
+			"id": "weave",
+			"name": "Woven lines",
+			"group": "Geometry",
+			"stage": "surface",
+			"text": "Truchet ribbons threading through each other"
+		},
+		{
+			"id": "lattice",
+			"name": "Hyper lattice",
+			"group": "Geometry",
+			"stage": "surface",
+			"text": "A 3D grid that slices through the whole city"
+		},
+		{
+			"id": "kaleido",
+			"name": "Kaleidoscope",
+			"group": "Geometry",
+			"stage": "screen",
+			"text": "Mirrors your whole view into wedges"
+		},
+		{
+			"id": "breathe",
+			"name": "Breathing buildings",
+			"group": "World bending",
+			"stage": "world",
+			"text": "Blocks swell and contract around you"
+		},
+		{
+			"id": "wallpulse",
+			"name": "Bulging walls",
+			"group": "World bending",
+			"stage": "world",
+			"text": "Walls push out and pull back in waves"
+		},
+		{
+			"id": "ripple",
+			"name": "Rippling roads",
+			"group": "World bending",
+			"stage": "world",
+			"text": "Rings roll outward under the streets"
+		},
+		{
+			"id": "liquid",
+			"name": "Liquid ground",
+			"group": "World bending",
+			"stage": "world",
+			"text": "The street moves like open water"
+		},
+		{
+			"id": "stretch",
+			"name": "Stretching",
+			"group": "World bending",
+			"stage": "world",
+			"text": "Buildings and objects grow and squash"
+		},
+		{
+			"id": "twist",
+			"name": "Twisted towers",
+			"group": "World bending",
+			"stage": "world",
+			"text": "Towers corkscrew into impossible shapes"
+		},
+		{
+			"id": "melt",
+			"name": "Melting",
+			"group": "World bending",
+			"stage": "world",
+			"text": "Everything sags and drips toward the street"
+		},
+		{
+			"id": "fold",
+			"name": "Folding city",
+			"group": "World bending",
+			"stage": "world",
+			"text": "The city curls up and over your head"
+		},
+		{
+			"id": "morph",
+			"name": "Morphing matter",
+			"group": "World bending",
+			"stage": "world",
+			"text": "Slow, lumpy deformation of all geometry"
+		},
+		{
+			"id": "lean",
+			"name": "Leaning streets",
+			"group": "World bending",
+			"stage": "world",
+			"text": "Perspective tips over sideways"
+		},
+		{
+			"id": "corridor",
+			"name": "Infinite corridor",
+			"group": "World bending",
+			"stage": "screen",
+			"text": "Your view becomes an endless hallway"
+		},
+		{
+			"id": "vibrance",
+			"name": "Vivid color",
+			"group": "Color",
+			"stage": "screen",
+			"text": "Pushes color far past normal"
+		},
+		{
+			"id": "huecycle",
+			"name": "Color cycling",
+			"group": "Color",
+			"stage": "screen",
+			"text": "Every hue rotates over time"
+		},
+		{
+			"id": "rgbsplit",
+			"name": "RGB split",
+			"group": "Color",
+			"stage": "screen",
+			"text": "Red, green and blue drift apart"
+		},
+		{
+			"id": "aberration",
+			"name": "Chromatic aberration",
+			"group": "Color",
+			"stage": "screen",
+			"text": "Lens fringes that grow toward the edges"
+		},
+		{
+			"id": "rainbow",
+			"name": "Rainbow gradient",
+			"group": "Color",
+			"stage": "surface",
+			"text": "Bands of color sweep through the streets"
+		},
+		{
+			"id": "gradientmap",
+			"name": "Palette remap",
+			"group": "Color",
+			"stage": "screen",
+			"text": "Rebuilds the picture from your palette"
+		},
+		{
+			"id": "invert",
+			"name": "Inversion",
+			"group": "Color",
+			"stage": "screen",
+			"text": "Flips light and dark in drifting regions"
+		},
+		{
+			"id": "saturation",
+			"name": "Saturation tide",
+			"group": "Color",
+			"stage": "screen",
+			"text": "Color drains away and floods back"
+		},
+		{
+			"id": "zones",
+			"name": "Random color zones",
+			"group": "Color",
+			"stage": "surface",
+			"text": "Pieces of the city pick their own colors"
+		},
+		{
+			"id": "outline",
+			"name": "Neon outlines",
+			"group": "Color",
+			"stage": "surface",
+			"text": "Glowing tube light on every edge"
+		},
+		{
+			"id": "posterize",
+			"name": "Poster bands",
+			"group": "Color",
+			"stage": "screen",
+			"text": "Smooth shading breaks into flat steps"
+		},
+		{
+			"id": "halo",
+			"name": "Dream haze",
+			"group": "Color",
+			"stage": "screen",
+			"text": "Light spills softly out of bright places"
+		},
+		{
+			"id": "solarize",
+			"name": "Solarize",
+			"group": "Color",
+			"stage": "screen",
+			"text": "Bright tones fold back on themselves"
+		},
+		{
+			"id": "trails",
+			"name": "Light trails",
+			"group": "Motion",
+			"stage": "time",
+			"text": "Moving things leave streaks behind"
+		},
+		{
+			"id": "ghost",
+			"name": "Ghosting",
+			"group": "Motion",
+			"stage": "time",
+			"text": "A faint double floats beside the world"
+		},
+		{
+			"id": "afterimage",
+			"name": "Afterimages",
+			"group": "Motion",
+			"stage": "time",
+			"text": "Opposite colors linger where you looked"
+		},
+		{
+			"id": "echoes",
+			"name": "Motion echoes",
+			"group": "Motion",
+			"stage": "time",
+			"text": "Tinted copies of the last second"
+		},
+		{
+			"id": "stutter",
+			"name": "Frame shards",
+			"group": "Motion",
+			"stage": "time",
+			"text": "Tiles of the view replay earlier frames"
+		},
+		{
+			"id": "slowmo",
+			"name": "Slow motion",
+			"group": "Motion",
+			"stage": "time",
+			"text": "City time slows and smears together"
+		},
+		{
+			"id": "motionwarp",
+			"name": "Motion warp",
+			"group": "Motion",
+			"stage": "screen",
+			"text": "Moving fast bends the edges of the world"
+		},
+		{
+			"id": "radial",
+			"name": "Radial distortion",
+			"group": "Motion",
+			"stage": "screen",
+			"text": "The view bulges and pinches like a lens"
+		},
+		{
+			"id": "feedback",
+			"name": "Camera feedback",
+			"group": "Motion",
+			"stage": "time",
+			"text": "The picture films itself into a spiral"
+		},
+		{
+			"id": "breathetex",
+			"name": "Breathing textures",
+			"group": "Organic",
+			"stage": "surface",
+			"text": "Surface detail inhales and exhales"
+		},
+		{
+			"id": "flow",
+			"name": "Flowing surfaces",
+			"group": "Organic",
+			"stage": "surface",
+			"text": "Materials stream across walls and roads"
+		},
+		{
+			"id": "cells",
+			"name": "Living cells",
+			"group": "Organic",
+			"stage": "surface",
+			"text": "Membranes and nuclei crawl over surfaces"
+		},
+		{
+			"id": "veins",
+			"name": "Growing veins",
+			"group": "Organic",
+			"stage": "surface",
+			"text": "Root-like threads pulse through the city"
+		},
+		{
+			"id": "pulse",
+			"name": "Pulse waves",
+			"group": "Organic",
+			"stage": "surface",
+			"text": "Rings of light race out from where you stand"
+		},
+		{
+			"id": "biolum",
+			"name": "Bioluminescence",
+			"group": "Organic",
+			"stage": "surface",
+			"text": "Glowing spores and moss, strongest at night"
+		},
+		{
+			"id": "ooze",
+			"name": "Liquid lens",
+			"group": "Organic",
+			"stage": "screen",
+			"text": "As if looking through moving water"
+		},
+		{
+			"id": "morphobj",
+			"name": "Morphing objects",
+			"group": "Organic",
+			"stage": "world",
+			"text": "Cars, trees and people swell and shrink"
+		},
+		{
+			"id": "depthpulse",
+			"name": "Depth breathing",
+			"group": "Space",
+			"stage": "engine",
+			"text": "Distance itself stretches, like a dolly zoom"
+		},
+		{
+			"id": "impshadow",
+			"name": "Impossible shadows",
+			"group": "Space",
+			"stage": "world",
+			"text": "Shadows drift away from what casts them"
+		},
+		{
+			"id": "floating",
+			"name": "Floating objects",
+			"group": "Space",
+			"stage": "world",
+			"text": "Loose things lift off and tumble"
+		},
+		{
+			"id": "horizon",
+			"name": "Warped horizon",
+			"group": "Space",
+			"stage": "world",
+			"text": "The far city rises and falls like a wave"
+		},
+		{
+			"id": "scale",
+			"name": "Giant and tiny",
+			"group": "Space",
+			"stage": "world",
+			"text": "You grow to a giant, then shrink to an ant"
+		},
+		{
+			"id": "tiles",
+			"name": "Infinite repetition",
+			"group": "Space",
+			"stage": "screen",
+			"text": "The view repeats in a mirrored grid"
+		},
+		{
+			"id": "droste",
+			"name": "World inside world",
+			"group": "Space",
+			"stage": "screen",
+			"text": "Falls endlessly into its own picture"
+		},
+		{
+			"id": "swirl",
+			"name": "Swirl",
+			"group": "Space",
+			"stage": "screen",
+			"text": "Space winds around the point you look at"
+		},
+		{
+			"id": "layers",
+			"name": "Depth contours",
+			"group": "Space",
+			"stage": "surface",
+			"text": "Distance shown as drifting contour lines"
+		},
+		{
+			"id": "pixel",
+			"name": "Pixel art",
+			"group": "Filters",
+			"stage": "screen",
+			"text": "Chunky pixels, like an old console"
+		},
+		{
+			"id": "vhs",
+			"name": "VHS tape",
+			"group": "Filters",
+			"stage": "screen",
+			"text": "Tracking lines, bleed and wobble"
+		},
+		{
+			"id": "nightvis",
+			"name": "Night vision",
+			"group": "Filters",
+			"stage": "screen",
+			"text": "Green light amplification"
+		},
+		{
+			"id": "thermal",
+			"name": "Thermal",
+			"group": "Filters",
+			"stage": "screen",
+			"text": "Cold blues to white heat"
+		},
+		{
+			"id": "comic",
+			"name": "Comic ink",
+			"group": "Filters",
+			"stage": "screen",
+			"text": "Black outlines and printed dots"
+		},
+		{
+			"id": "noir",
+			"name": "Film noir",
+			"group": "Filters",
+			"stage": "screen",
+			"text": "Hard black and white with grain"
+		}
+	],
+	"styles": [
+		"Steady",
+		"Breathe",
+		"Pulse",
+		"Drift",
+		"Heartbeat",
+		"Music"
+	],
+	"blends": [
+		"Normal",
+		"Add",
+		"Screen",
+		"Multiply",
+		"Overlay",
+		"Difference",
+		"Soft light",
+		"Hue only"
+	],
+	"palettes": [
+		{
+			"id": "spectrum",
+			"name": "Spectrum",
+			"colors": [
+				"#ff2a4d",
+				"#ffb300",
+				"#3dff6e",
+				"#00c8ff",
+				"#8a3dff"
+			]
+		},
+		{
+			"id": "mycelium",
+			"name": "Mycelium",
+			"colors": [
+				"#3b1f12",
+				"#c9833a",
+				"#f0d9a6",
+				"#6f9a52",
+				"#1f4a3a"
+			]
+		},
+		{
+			"id": "blotter",
+			"name": "Blotter",
+			"colors": [
+				"#ff006e",
+				"#ffbe0b",
+				"#06d6a0",
+				"#118ab2",
+				"#f72585"
+			]
+		},
+		{
+			"id": "reef",
+			"name": "Reef",
+			"colors": [
+				"#003f5c",
+				"#00a6a6",
+				"#7fffd4",
+				"#ff7f6b",
+				"#ffd6a5"
+			]
+		},
+		{
+			"id": "aurora",
+			"name": "Aurora",
+			"colors": [
+				"#04122e",
+				"#00ff9d",
+				"#00b3ff",
+				"#b14dff",
+				"#0a2a4a"
+			]
+		},
+		{
+			"id": "neon",
+			"name": "Neon tube",
+			"colors": [
+				"#ff00c8",
+				"#00f0ff",
+				"#fff200",
+				"#00ff66",
+				"#ff3b00"
+			]
+		},
+		{
+			"id": "molten",
+			"name": "Molten",
+			"colors": [
+				"#1a0000",
+				"#b31200",
+				"#ff6a00",
+				"#ffe14d",
+				"#ff2e00"
+			]
+		},
+		{
+			"id": "temple",
+			"name": "Temple",
+			"colors": [
+				"#ffd23f",
+				"#ee4266",
+				"#540d6e",
+				"#0ead69",
+				"#3bceac"
+			]
+		},
+		{
+			"id": "pastel",
+			"name": "Soft focus",
+			"colors": [
+				"#ffc8dd",
+				"#bde0fe",
+				"#caffbf",
+				"#fdffb6",
+				"#cdb4db"
+			]
+		},
+		{
+			"id": "abyss",
+			"name": "Abyss",
+			"colors": [
+				"#000814",
+				"#001d6e",
+				"#0096c7",
+				"#00f5d4",
+				"#3a0ca3"
+			]
+		},
+		{
+			"id": "oilslick",
+			"name": "Oil slick",
+			"colors": [
+				"#0b0c2a",
+				"#5b2a86",
+				"#00a19d",
+				"#d9a441",
+				"#c2185b"
+			]
+		},
+		{
+			"id": "xray",
+			"name": "X-ray",
+			"colors": [
+				"#000000",
+				"#5f7a8a",
+				"#ffffff",
+				"#9fd3e6",
+				"#1b2b34"
+			]
+		},
+		{
+			"id": "violet",
+			"name": "Violet hour",
+			"colors": [
+				"#1a0830",
+				"#5a1fa8",
+				"#a04cff",
+				"#e6b0ff",
+				"#3a1470"
+			]
+		},
+		{
+			"id": "lemon",
+			"name": "Lemon light",
+			"colors": [
+				"#4a5a00",
+				"#c8d800",
+				"#fff23a",
+				"#fffbc0",
+				"#a8e000"
+			]
+		}
+	],
+	"presets": [
+		{
+			"name": "Mushroom dream",
+			"text": "Slow organic breathing, flowing surfaces, earthy color",
+			"fx": [
+				{
+					"id": "breathe",
+					"strength": 0.55
+				},
+				{
+					"id": "ripple",
+					"strength": 0.22
+				},
+				{
+					"id": "morph",
+					"strength": 0.6
+				},
+				{
+					"id": "vibrance",
+					"strength": 0.45
+				},
+				{
+					"id": "saturation",
+					"strength": 0.25
+				},
+				{
+					"id": "breathetex",
+					"strength": 0.7
+				},
+				{
+					"id": "flow",
+					"strength": 0.45
+				},
+				{
+					"id": "cells",
+					"strength": 0.45
+				},
+				{
+					"id": "veins",
+					"strength": 1.1
+				},
+				{
+					"id": "biolum",
+					"strength": 0.7
+				},
+				{
+					"id": "ooze",
+					"strength": 0.12
+				}
+			]
+		},
+		{
+			"name": "LSD trip",
+			"text": "Electric color, recursive patterns, mirrors and trails",
+			"fx": [
+				{
+					"id": "fractal",
+					"strength": 0.65
+				},
+				{
+					"id": "mandala",
+					"strength": 0.7
+				},
+				{
+					"id": "sacred",
+					"strength": 0.45
+				},
+				{
+					"id": "kaleido",
+					"strength": 0.22
+				},
+				{
+					"id": "breathe",
+					"strength": 0.5
+				},
+				{
+					"id": "wallpulse",
+					"strength": 0.6
+				},
+				{
+					"id": "ripple",
+					"strength": 0.4
+				},
+				{
+					"id": "vibrance",
+					"strength": 0.9
+				},
+				{
+					"id": "huecycle",
+					"strength": 0.5
+				},
+				{
+					"id": "aberration",
+					"strength": 0.5
+				},
+				{
+					"id": "trails",
+					"strength": 0.35
+				},
+				{
+					"id": "echoes",
+					"strength": 0.15
+				},
+				{
+					"id": "breathetex",
+					"strength": 0.8
+				}
+			]
+		},
+		{
+			"name": "DMT dimension",
+			"text": "The city folds into fractal architecture",
+			"fx": [
+				{
+					"id": "fractal",
+					"strength": 1
+				},
+				{
+					"id": "recursion",
+					"strength": 0.75
+				},
+				{
+					"id": "impossible",
+					"strength": 0.7
+				},
+				{
+					"id": "lattice",
+					"strength": 0.5
+				},
+				{
+					"id": "kaleido",
+					"strength": 0.35
+				},
+				{
+					"id": "twist",
+					"strength": 0.8
+				},
+				{
+					"id": "fold",
+					"strength": 0.75
+				},
+				{
+					"id": "vibrance",
+					"strength": 0.8
+				},
+				{
+					"id": "outline",
+					"strength": 0.45
+				},
+				{
+					"id": "feedback",
+					"strength": 0.3
+				},
+				{
+					"id": "impshadow",
+					"strength": 0.7
+				},
+				{
+					"id": "droste",
+					"strength": 0.12
+				}
+			]
+		},
+		{
+			"name": "Liquid city",
+			"text": "Buildings, roads and cars melt and run together",
+			"fx": [
+				{
+					"id": "ripple",
+					"strength": 0.4
+				},
+				{
+					"id": "liquid",
+					"strength": 0.8
+				},
+				{
+					"id": "melt",
+					"strength": 0.8
+				},
+				{
+					"id": "morph",
+					"strength": 0.4
+				},
+				{
+					"id": "vibrance",
+					"strength": 0.5
+				},
+				{
+					"id": "rainbow",
+					"strength": 0.4
+				},
+				{
+					"id": "slowmo",
+					"strength": 0.35
+				},
+				{
+					"id": "breathetex",
+					"strength": 0.9
+				},
+				{
+					"id": "flow",
+					"strength": 1
+				},
+				{
+					"id": "ooze",
+					"strength": 0.5
+				},
+				{
+					"id": "morphobj",
+					"strength": 0.7
+				}
+			]
+		},
+		{
+			"name": "Neon nightmare",
+			"text": "Glowing edges, split color, a hostile future",
+			"fx": [
+				{
+					"id": "weave",
+					"strength": 0.5
+				},
+				{
+					"id": "wallpulse",
+					"strength": 0.8
+				},
+				{
+					"id": "lean",
+					"strength": 0.35
+				},
+				{
+					"id": "vibrance",
+					"strength": 1
+				},
+				{
+					"id": "rgbsplit",
+					"strength": 0.6
+				},
+				{
+					"id": "aberration",
+					"strength": 0.8
+				},
+				{
+					"id": "invert",
+					"strength": 0.12
+				},
+				{
+					"id": "outline",
+					"strength": 1.1
+				},
+				{
+					"id": "trails",
+					"strength": 0.7
+				},
+				{
+					"id": "radial",
+					"strength": 0.2
+				},
+				{
+					"id": "pulse",
+					"strength": 0.9
+				},
+				{
+					"id": "layers",
+					"strength": 0.4
+				}
+			]
+		},
+		{
+			"name": "Dream state",
+			"text": "Soft focus, floating things, wrong distances",
+			"fx": [
+				{
+					"id": "lean",
+					"strength": 0.25
+				},
+				{
+					"id": "gradientmap",
+					"strength": 0.32
+				},
+				{
+					"id": "halo",
+					"strength": 1
+				},
+				{
+					"id": "ghost",
+					"strength": 0.5
+				},
+				{
+					"id": "slowmo",
+					"strength": 0.5
+				},
+				{
+					"id": "flow",
+					"strength": 0.35
+				},
+				{
+					"id": "biolum",
+					"strength": 0.8
+				},
+				{
+					"id": "ooze",
+					"strength": 0.15
+				},
+				{
+					"id": "depthpulse",
+					"strength": 0.5
+				},
+				{
+					"id": "impshadow",
+					"strength": 0.5
+				},
+				{
+					"id": "floating",
+					"strength": 0.8
+				},
+				{
+					"id": "horizon",
+					"strength": 0.5
+				},
+				{
+					"id": "scale",
+					"strength": 0.25
+				}
+			]
+		},
+		{
+			"name": "Custom",
+			"text": "Your own mix, starting from clear sight",
+			"fx": []
+		}
+	]
+}

@@ -1,0 +1,425 @@
+{
+	"keys": [
+		{
+			"name": "Move forward / accelerate",
+			"key": "KeyW"
+		},
+		{
+			"name": "Move back / brake and reverse",
+			"key": "KeyS"
+		},
+		{
+			"name": "Move left / steer left",
+			"key": "KeyA"
+		},
+		{
+			"name": "Move right / steer right",
+			"key": "KeyD"
+		},
+		{
+			"name": "Sprint / hold breath / nitro",
+			"key": "ShiftLeft"
+		},
+		{
+			"name": "Jump / handbrake",
+			"key": "Space"
+		},
+		{
+			"name": "Walk slowly",
+			"key": "ControlLeft"
+		},
+		{
+			"name": "Get in or out, talk, pick up, use lifts",
+			"key": "KeyF"
+		},
+		{
+			"name": "Map and waypoints",
+			"key": "KeyM"
+		},
+		{
+			"name": "Switch camera",
+			"key": "KeyV"
+		},
+		{
+			"name": "Look behind",
+			"key": "KeyC"
+		},
+		{
+			"name": "Headlights",
+			"key": "KeyL"
+		},
+		{
+			"name": "Horn",
+			"key": "KeyH"
+		},
+		{
+			"name": "Lean right / shift up",
+			"key": "KeyE"
+		},
+		{
+			"name": "Lean left / shift down",
+			"key": "KeyQ"
+		},
+		{
+			"name": "Automatic / manual gearbox",
+			"key": "KeyG"
+		},
+		{
+			"name": "Reload / flip car upright",
+			"key": "KeyR"
+		},
+		{
+			"name": "Garage",
+			"key": "KeyB"
+		},
+		{
+			"name": "Inventory",
+			"key": "KeyI"
+		},
+		{
+			"name": "Fire mode",
+			"key": "KeyY"
+		},
+		{
+			"name": "Next slot",
+			"key": "KeyZ"
+		},
+		{
+			"name": "Drop what you hold",
+			"key": "KeyJ"
+		},
+		{
+			"name": "Inventory and dev menu",
+			"key": "Tab"
+		},
+		{
+			"name": "Hack menu",
+			"key": "Numpad0"
+		},
+		{
+			"name": "Laptop, in Dealer Mode",
+			"key": "KeyK"
+		},
+		{
+			"name": "Hallucination editor",
+			"key": "Backquote"
+		},
+		{
+			"name": "Normal vision on / off",
+			"key": "KeyN"
+		},
+		{
+			"name": "Randomize effects",
+			"key": "KeyX"
+		},
+		{
+			"name": "Next preset",
+			"key": "Period"
+		},
+		{
+			"name": "Previous preset",
+			"key": "Comma"
+		},
+		{
+			"name": "Stronger",
+			"key": "BracketRight"
+		},
+		{
+			"name": "Weaker",
+			"key": "BracketLeft"
+		},
+		{
+			"name": "Quick effect bar",
+			"key": "KeyT"
+		},
+		{
+			"name": "Hide interface",
+			"key": "KeyU"
+		},
+		{
+			"name": "Play / pause music",
+			"key": "KeyP"
+		}
+	],
+	"hacks": {
+		"esp": false,
+		"boxes": true,
+		"bones": false,
+		"names": true,
+		"health": true,
+		"cars": false,
+		"lines": false,
+		"items": false,
+		"range": 150,
+		"aim": false,
+		"aimWhen": "aim",
+		"cone": 14,
+		"smooth": 0.55,
+		"part": "head",
+		"who": "all",
+		"sight": true,
+		"circle": true,
+		"trigger": false,
+		"delay": 0.05,
+		"noRecoil": false,
+		"noSpread": false,
+		"silent": false,
+		"radar": false,
+		"places": false,
+		"blink": false,
+		"aura": false,
+		"reach": 6,
+		"loot": false,
+		"drip": false,
+		"spin": false,
+		"tag": false
+	},
+	"hackRanges": {
+		"range": [
+			30,
+			300
+		],
+		"cone": [
+			2,
+			90
+		],
+		"smooth": [
+			0.05,
+			1
+		],
+		"delay": [
+			0,
+			0.5
+		],
+		"reach": [
+			2,
+			25
+		]
+	},
+	"dev": {
+		"god": false,
+		"fly": false,
+		"ammo": false,
+		"noReload": false,
+		"explosive": false,
+		"superPunch": false,
+		"speed": 1,
+		"jump": 1,
+		"gravity": 1,
+		"time": 1,
+		"freezePeople": false,
+		"freezeTraffic": false,
+		"riot": false,
+		"ceasefire": false,
+		"neverWanted": false,
+		"ragdollCalm": false,
+		"heads": 1,
+		"boost": 1,
+		"grip": 1,
+		"carProof": false,
+		"wire": false,
+		"rainbow": false,
+		"oneHit": false,
+		"rapid": false,
+		"vampire": false,
+		"hover": false,
+		"field": false,
+		"rush": false,
+		"nitro": false
+	},
+	"gunFeel": {
+		"recoil": 1,
+		"kick": 1,
+		"spread": 1,
+		"sway": 1,
+		"settle": 1
+	},
+	"gunFeelRanges": {
+		"recoil": [
+			0,
+			3
+		],
+		"kick": [
+			0,
+			2.5
+		],
+		"spread": [
+			0,
+			3
+		],
+		"sway": [
+			0,
+			3
+		],
+		"settle": [
+			0,
+			1.08
+		]
+	},
+	"gore": {
+		"on": true,
+		"blood": 1,
+		"spray": 1,
+		"size": 1,
+		"limbs": true,
+		"ease": 0.5,
+		"chunks": true,
+		"wounds": true,
+		"pools": true,
+		"walls": true,
+		"lens": true,
+		"last": 90,
+		"style": "real",
+		"color": "#420303",
+		"liquid": true,
+		"flow": 1,
+		"dry": 75,
+		"bleed": 1,
+		"prints": true
+	},
+	"goreRanges": {
+		"blood": [
+			0.1,
+			3
+		],
+		"spray": [
+			0.3,
+			3
+		],
+		"size": [
+			0.4,
+			2.5
+		],
+		"ease": [
+			0,
+			1
+		],
+		"last": [
+			10,
+			300
+		],
+		"flow": [
+			0.2,
+			4
+		],
+		"dry": [
+			8,
+			300
+		],
+		"bleed": [
+			0,
+			4
+		]
+	},
+	"gorePresets": {
+		"None": {
+			"on": false
+		},
+		"Light": {
+			"blood": 0.4,
+			"spray": 0.7,
+			"size": 0.7,
+			"limbs": false,
+			"chunks": false,
+			"pools": false,
+			"lens": false
+		},
+		"Realistic": {},
+		"Brutal": {
+			"bleed": 1.8,
+			"blood": 1.9,
+			"spray": 1.5,
+			"size": 1.4,
+			"ease": 0.8,
+			"last": 200
+		},
+		"Ridiculous": {
+			"flow": 2.5,
+			"bleed": 3,
+			"blood": 3,
+			"spray": 3,
+			"size": 2.2,
+			"ease": 1,
+			"last": 300
+		},
+		"Paint": {
+			"flow": 1.6,
+			"dry": 30,
+			"blood": 1.8,
+			"spray": 1.7,
+			"size": 1.6,
+			"style": "paint"
+		}
+	},
+	"graphics": [
+		"Potato",
+		"Low",
+		"Medium",
+		"High",
+		"Ultra",
+		"Cinematic",
+		"Custom"
+	],
+	"high": {
+		"scale": 1,
+		"aa": "max",
+		"fx": 2,
+		"shadow": true,
+		"shadowQ": 2,
+		"soft": true,
+		"golden": true,
+		"sunMove": true,
+		"ao": true,
+		"ssr": true,
+		"ssrQ": 1,
+		"sss": true,
+		"fog": true,
+		"shafts": true,
+		"atmo": true,
+		"vclouds": true,
+		"bloom": true,
+		"blur": true,
+		"dof": false,
+		"dofAmt": 1,
+		"aces": true,
+		"grade": true,
+		"look": "natural",
+		"autoExp": true,
+		"vignette": true,
+		"ca": false,
+		"grain": false,
+		"tex": 2,
+		"parts": 2,
+		"smokeQ": 2,
+		"view": 900,
+		"detail": 1,
+		"crowd": 1,
+		"trip": 2
+	},
+	"sounds": [
+		{
+			"name": "Reverb",
+			"text": "everything rings in a huge space"
+		},
+		{
+			"name": "Echo",
+			"text": "sounds repeat and fade"
+		},
+		{
+			"name": "Pitch drift",
+			"text": "pitch slides slowly up and down"
+		},
+		{
+			"name": "Filter sweep",
+			"text": "muffles and opens like breathing"
+		},
+		{
+			"name": "Flanger",
+			"text": "a hollow, jet-like shimmer"
+		},
+		{
+			"name": "Stereo swirl",
+			"text": "sound circles around your head"
+		}
+	]
+}

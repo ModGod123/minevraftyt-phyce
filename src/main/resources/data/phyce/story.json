@@ -1,0 +1,1348 @@
+{
+	"shared": {
+		"CHAPTERS": [],
+		"ERRANDS": [
+			"The Surveyor",
+			"Go back to Mirrow"
+		],
+		"NIGHTS": [
+			"The Night Clerk",
+			"The Archivist",
+			"Go back to Mirrow"
+		],
+		"TICKETS": [
+			"Madame Violet",
+			"See Mirrow",
+			"The ticket",
+			"Tear it in half",
+			"Give it back to Mirrow",
+			"The hat",
+			"A pin drops out of it. {}"
+		]
+	},
+	"acts": [
+		{
+			"title": "First Tab",
+			"about": "A man in the park sells one thing.",
+			"hour": 18.35,
+			"money": 5,
+			"clouds": 0.45,
+			"at": [
+				38,
+				22,
+				1.2
+			],
+			"steps": [
+				[
+					"Find the wizard in the park",
+					"“There you are. You always come about now.”",
+					"“Well? Ask.”",
+					"Do I know you?",
+					"I heard you sell something.",
+					"“One thing at a time, and never for more than five dollars. That was all you had on you.”",
+					"“Not from the front.”",
+					"“LSD. One tab. It’s older than it looks.”",
+					"Give him the five dollars",
+					"What will it do?",
+					"“Nothing. It holds a door open. What it does depends on who’s been waiting behind it.”",
+					"“Five dollars.”",
+					"Give him the five dollars",
+					"“Put it under your tongue and walk home. Red door, east side of the park. The joints are for the room. Rooms like to be included.”",
+					"“And be sitting down when it looks at you.”"
+				],
+				[
+					"Take the LSD and walk home",
+					"Take the LSD",
+					"Get home"
+				],
+				[
+					"The door says not yet.",
+					"Sit on the couch",
+					"Smoke a joint to fog up the room, if you like",
+					"The couch breathes in. It has been holding it for years.",
+					"“Is that him?”",
+					"“He gets shorter every time.”",
+					"The television would like you to count the doors.",
+					"One to come in by.",
+					"One to",
+					"Everyone stops.",
+					"“You’re in my seat.”",
+					"“It’s all right. I’ve been in yours.”",
+					"That’s my face.",
+					"Who let you in?",
+					"“You did. Under your tongue.”",
+					"“I’ve been wearing it while you were out. I kept the creases.”",
+					"“Tell the man in the park the door is nearly finished. He’ll know. He cut the wood.”",
+					"“Close your eyes now. I’ll do the rest of them.”"
+				]
+			]
+		},
+		{
+			"title": "Nothing Left",
+			"about": "No money, and a corner full of people who owe him.",
+			"hour": 9.2,
+			"clouds": 0.3,
+			"at": "room",
+			"steps": [
+				[
+					"Go back to the wizard",
+					"“Did it look at you?”",
+					"It had my face.",
+					"It said the door is nearly finished.",
+					"“…”",
+					"“Then you’ll need more. We both will. Five dollars.”",
+					"“Five dollars.”",
+					"I don’t have anything left.",
+					"Can I owe you?",
+					"“You already do. More than you can count from that side.”",
+					"“You have hands.”",
+					"“East of here a crew called Nine Lanterns keeps a corner. They took the light off my staff once and laughed. I would like there to be fewer of them.”",
+					"“How many fewer?”  You already know what he’ll say.",
+					"“All.”",
+					"“No one will come. I had a word with the sirens.”"
+				],
+				[
+					"Take out Nine Lanterns",
+					"Take out Nine Lanterns: {} left",
+					"Three more come round the corner.",
+					"Nine lanterns, going out one at a time."
+				],
+				[
+					"Go back to the wizard",
+					"“I felt them go. Like teeth.”",
+					"“Now. On the house, because I am sentimental. One of these.”",
+					"Mushrooms",
+					"“Slow and green. They’ll want to talk about your mother.”",
+					"Ketamine",
+					"“For when the floor is too close. Now it won’t be.”",
+					"Cactus",
+					"“It tastes of apology. Everything will have edges.”",
+					"Balloons",
+					"“Twenty seconds of being right about everything.”",
+					"“Pick.”",
+					"“And this. For the hands.”",
+					"“From today the bag is open. Anything in it, five dollars.”",
+					"Why is everything five dollars?",
+					"Show me the bag.",
+					"“It’s what you had on you the first night. I never had the heart to raise it.”"
+				]
+			]
+		},
+		{
+			"title": "Hotbox",
+			"about": "Fill the room until the wall gives up.",
+			"hour": 21.3,
+			"money": 50,
+			"clouds": 0.6,
+			"at": [
+				6,
+				64,
+				-1.5
+			],
+			"steps": [
+				[
+					"Buy two things from Mirrow’s bag",
+					"One",
+					"Two",
+					"“You heard the television. Count them.”",
+					"You",
+					"“One. The one I come in by.”",
+					"“There is another, but it’s shy, and it’s drawn on the wrong side of the air. Shut the windows and smoke until the room stops being see-through.”"
+				],
+				[
+					"Go home",
+					"You’d let the smoke out.",
+					"Fill the room with smoke: {}%",
+					"The corners have gone home.",
+					"“Warmer,” says the wall.",
+					"Open the door that isn’t there"
+				],
+				[
+					"It is bigger on this side. It is mostly this side.",
+					"A park at dusk. A man in a hat. Five dollars.",
+					"A couch. Somebody already sitting on it.",
+					"A corner east of here. You, coming back with less in your hands.",
+					"A door you drew yourself, in smoke, so that one of you could leave.",
+					"Close the four eyes you left here: {} of 4",
+					"Go to the throne",
+					"“Four. You’re tidier than the last one.”",
+					"Who was the last one?",
+					"What is this place?",
+					"“It’s the part of the night you don’t remember. Somebody has to live in it.”",
+					"“You. He went out for a walk and he’s been selling in the park ever since.”",
+					"“I only want what he has. A coat. A street. Somebody saying my name in a shop.”",
+					"“I’ve borrowed the coat already. I hope you weren’t cold.”"
+				]
+			]
+		},
+		{
+			"title": "The Man in Your Coat",
+			"about": "Somebody has been out all day being you.",
+			"hour": 16.6,
+			"money": 30,
+			"clouds": 0.55,
+			"at": "room",
+			"steps": [
+				[
+					"See Mirrow",
+					"“You were here an hour ago.”",
+					"You",
+					"“I was asleep.”",
+					"“You bought cigarettes, and you asked where you live. I thought it was a joke, so I told you.”",
+					"“He went that way. West side. Walk like you own the legs.”"
+				],
+				[
+					"Follow yourself",
+					"He waves at somebody you know.",
+					"He has your limp. You don’t have a limp.",
+					"“You took your time.”",
+					"Give me back my coat.",
+					"What do you want?",
+					"“To go home. Which of us did that last night? Think hard.”",
+					"“Which one? We all came in one.”",
+					"“We all came.”",
+					"“Not that one. That one was nice.”",
+					"They’ve stopped taking turns.",
+					"Fight yourselves",
+					"They come apart like wet paint. One of them says thank you."
+				],
+				[
+					"Tell Mirrow",
+					"“How many of you were there?”",
+					"Thirteen.",
+					"One.",
+					"“That’s the right answer. It’s the wrong number.”",
+					"“It was eleven, last time. He’s getting better at it.”",
+					"“He needs a face that’s awake. Stay busy. I have some deliveries.”"
+				]
+			]
+		},
+		{
+			"title": "House Calls",
+			"about": "Three parcels. Don’t shake the third.",
+			"hour": 19.4,
+			"money": 30,
+			"clouds": 0.5,
+			"at": [
+				6,
+				64,
+				-1.5
+			],
+			"steps": [
+				[
+					"Pick up the parcels",
+					"“Three parcels, three doors. My car is on the west kerb. The purple one. It knows the way, but don’t let it choose the music.”",
+					"“Don’t open them. Don’t shake the third.”"
+				],
+				[
+					"Deliver the first parcel",
+					"Mirrow’s car is on the west side of the park",
+					"Hand over the parcel",
+					"The woman on Rook Street",
+					"“Is it ticking?”",
+					"It isn’t ticking.",
+					"It’s always ticked.",
+					"The woman on Rook Street",
+					"“Good. I can’t sleep without it.”",
+					"“Then why are you counting?”"
+				],
+				[
+					"Deliver the second parcel",
+					"Hand over the parcel",
+					"The man with the lamp",
+					"“You were here this morning. You had two of these.”",
+					"“I’m sorry. He said he was the real one, and he had such a lovely coat. I rang them before you came.”",
+					"Lose the police",
+					"Read the last address",
+					"Red door. East side of the park."
+				],
+				[
+					"Deliver the last parcel",
+					"Somebody has turned the handle round.",
+					"“Put it on the table. Same as last time.”",
+					"“Aren’t you going to open it?”",
+					"Open the parcel",
+					"He said not to.",
+					"“He says that to all of us.”  You open it.",
+					"The parcel",
+					"A tall hat, crushed flat, the brim worn soft where a thumb goes. Five dollars, folded into the band. It is your size.",
+					"“It’s cold out there, in the park. You’ll want it eventually.”"
+				]
+			]
+		},
+		{
+			"title": "Blue",
+			"about": "Your neighbour, your steps, and not much time.",
+			"hour": 22.6,
+			"money": 30,
+			"clouds": 0.7,
+			"at": "room",
+			"steps": [
+				[
+					"Something hit the front steps. Go and look",
+					"Check on Juno, your neighbor",
+					"Check on Juno",
+					"Her lips are the wrong color. She breathes once. You wait for the next one.",
+					"There is half a blue pill in her hand.",
+					"Juno",
+					"You were too late. Go again.",
+					"Run. Get naloxone from Mirrow",
+					"Naloxone. Now.",
+					"“That one has never cost anything. Run.”",
+					"Give Juno the naloxone",
+					"Give her the naloxone",
+					"A breath like a door being kicked in. Then another, and another.",
+					"Stay with me. Help is on the way.",
+					"What did you take?",
+					"“They said it was for my back.”",
+					"“You sound like him. You sound just like the man in the park.”",
+					"“Harbor Kings. They press them in a kitchen and call them blues. There’s a crate of it on their corner, just sitting there, like fruit.”",
+					"“Go. I’ll sit here and breathe. I’m getting good at it.”"
+				],
+				[
+					"Shut down the Harbor Kings: {} left",
+					"Burn the crate of blues with a molotov",
+					"They burn the color of a swimming pool."
+				],
+				[
+					"Go back to Mirrow",
+					"“You did that for nothing.”",
+					"Someone had to.",
+					"You gave me the naloxone.",
+					"“That’s never been for sale. I only wish somebody had told me so on the night I needed one.”",
+					"“That’s what I said. The first time.”",
+					"“He won’t like it. He was hoping you’d be alone.”"
+				]
+			]
+		},
+		{
+			"title": "Double Time",
+			"about": "There is more city than there was yesterday.",
+			"hour": 14.2,
+			"money": 20,
+			"clouds": 0.45,
+			"at": [
+				6,
+				64,
+				-1.5
+			],
+			"steps": [
+				[
+					"See Mirrow",
+					"“Have you been out to the edge lately?”",
+					"The sea wall?",
+					"There’s an edge?",
+					"“There was. It’s moved. There’s a beach now, and a farm, and somewhere for aeroplanes.”",
+					"“It isn’t there. It’s a hundred metres further out, and there’s a beach on it.”",
+					"“A man called the Surveyor draws it on at night. He does lovely work. That’s the trouble. He’ll want people in it.”",
+					"“I need thread, to sew the edge back down. The shop on your street has it, at ninety dollars a spool, and you’ve got twenty.”",
+					"“So. Honest work. Take one of these and an hour counts twice.”"
+				],
+				[
+					"Take a study pill",
+					"Ask for work at the corner store",
+					"Ask for work",
+					"The clerk",
+					"“Three bags, three doors. They were all ordered by the same handwriting.”",
+					"“Don’t dawdle. The last one keeps moving.”",
+					"The bag went cold, and then it went blank. Go again.",
+					"Somebody behind the door",
+					"“Slide it under. No, further. No. There’s no floor on this side yet.”",
+					"Somebody behind the door",
+					"A hand comes out. It is only outlines. It counts out the money very carefully.",
+					"Deliver the bags: {} left",
+					"Knock",
+					"Try the handle",
+					"the round",
+					"The handle comes off on your fingers. It’s paint. The whole door is paint.",
+					"Under it, in pencil: PLACE FIGURE HERE.",
+					"the round",
+					"Buy the thread at the corner store",
+					"Buy the thread",
+					"one spool of thread",
+					"The clerk",
+					"“Good strong thread, that. It’s what they tie balloons down with.”"
+				],
+				[
+					"“That’ll hold.”  He bites a length off. It doesn’t get any shorter.",
+					"“‘Place figure here.’ Hm. He’s got as far as people, then.”",
+					"“There are four corners to tack down. Start with the beach. It’s the one that’s humming.”"
+				]
+			]
+		},
+		{
+			"title": "Low Tide",
+			"about": "The fair at the end of the map.",
+			"hour": 21.4,
+			"money": 40,
+			"clouds": 0.5,
+			"at": [
+				6,
+				64,
+				-1.5
+			],
+			"steps": [
+				[
+					"See Mirrow",
+					"“He put a big wheel on it. You can’t leave a big wheel alone, it’ll start wanting to go round.”",
+					"“There’s a Barker looks after it. He’ll ask you to step right up. Don’t step anywhere he asks you to.”",
+					"“North. Keep going until your shoes fill up.”"
+				],
+				[
+					"The wheel has nobody on it. It’s full.",
+					"The Wheel",
+					"“A winner! Every eye’s a winner!”",
+					"It’s going faster. It would like you to stop.",
+					"Shut every eye on the wheel: {} left",
+					"The Barker",
+					"“STEP RIGHT UP. NO, REALLY. STEP.”",
+					"Close the fair",
+					"The lights on the wheel go out one by one, politely, from the top.",
+					"Tack the corner down",
+					"Put a stitch in the beach",
+					"The tide comes in as far as the thread, and has a think, and stays there."
+				],
+				[
+					"closing the fair",
+					"“You’ve got sand on you. I’d forgotten sand.”",
+					"“That’s one. He’ll have noticed the tug.”"
+				]
+			]
+		},
+		{
+			"title": "White Lines",
+			"about": "A runway that doesn’t come down.",
+			"hour": 5.6,
+			"money": 40,
+			"clouds": 0.35,
+			"at": [
+				6,
+				64,
+				-1.5
+			],
+			"steps": [
+				[
+					"See Mirrow",
+					"“West. He’s ruled two lines on the ground and called it an airfield. Nothing’s ever landed there. Nothing’s allowed to stop.”",
+					"“You’ll need something low. There’s a wedge of a car at the south end with the key in it. Follow the hoops, and be going fast enough at the last one.”"
+				],
+				[
+					"Get in the car",
+					"You ran out of line. Go again.",
+					"Drive through the lights: {} of {}",
+					"The planes turn their noses to watch you go by.",
+					"The hills ahead are only two colours.",
+					"The runway doesn’t end. It’s just that nobody has drawn what comes next.",
+					"Fall through the blank page: {} hoops",
+					"Somebody has written HERE BE SOMETHING in the clouds.",
+					"The ground is being coloured in as you look at it.",
+					"You land on your feet, on tarmac, between two lines. Nobody will ever believe the landing.",
+					"You wake up on the centre line with a pencil shaving on your cheek.",
+					"Tack the corner down",
+					"Put a stitch in the runway"
+				],
+				[
+					"the landing",
+					"“You went off the paper.”  He sounds almost proud. “What’s it like?”",
+					"You",
+					"“Quiet. Somebody had written on it.”",
+					"“He never could leave a margin alone.”  “Two more. Take matches to the next one.”"
+				]
+			]
+		},
+		{
+			"title": "Scarecrow Season",
+			"about": "They only move when you’re polite enough to look away.",
+			"hour": 18.1,
+			"money": 40,
+			"clouds": 0.5,
+			"at": [
+				6,
+				64,
+				-1.5
+			],
+			"steps": [
+				[
+					"See Mirrow",
+					"“South, where he’s put the farm. He drew a field and thought it looked empty.”",
+					"“They’re quite still while you’re looking. It’s good manners. It’s when you turn round.”",
+					"“Burn them. They’re straw. Well. They’re mostly straw.”"
+				],
+				[
+					"A field, and some coats on poles. You count nine.",
+					"Burn the scarecrows: {} left",
+					"You count nine. They’re closer to each other than they were. No. They’re closer to you.",
+					"Straw doesn’t scream. This is some other sound.",
+					"You count nine.",
+					"Ten.",
+					"The Long Field",
+					"Burn the tall one",
+					"It burns for a long time, standing up, like something that was asked to.",
+					"Tack the corner down",
+					"Put a stitch in the field",
+					"In the ash there’s a name tag. PLACE FIGURE HERE."
+				],
+				[
+					"pest control",
+					"“Did they have faces?”",
+					"You",
+					"“Not yet.”",
+					"“Then we’re in time.”  He threads the needle without looking. “He keeps his sketches somewhere. I’d like to know who’s in them.”"
+				]
+			]
+		},
+		{
+			"title": "Bottled",
+			"about": "Everything on the top shelf is a drawing of somebody.",
+			"hour": 19.2,
+			"money": 60,
+			"clouds": 0.65,
+			"at": [
+				6,
+				64,
+				-1.5
+			],
+			"steps": [
+				[
+					"See Mirrow",
+					"“He keeps them in bottles, so the ink won’t dry. There’s a liquor store near your house that’s open at all the wrong times.”",
+					"“Don’t drink anything with a horizon in it.”"
+				],
+				[
+					"Go to the liquor store",
+					"Go into the liquor store",
+					"The owner",
+					"“We’re closed. We’re always closed. It’s only the door that doesn’t know.”",
+					"“Top shelf’s not for sale. The gentleman’s particular about it.”",
+					"A bottle",
+					"There’s a beach in it, at night, with a very small wheel going round. It’s your handwriting on the label.",
+					"A bottle",
+					"Somebody asleep on a bench. When you tilt it, he turns over.",
+					"A bottle",
+					"A room with a couch. Somebody the size of a match is counting something.",
+					"Look at the bottles",
+					"Pick up a bottle",
+					"The beach",
+					"The bench",
+					"The one with the couch",
+					"The owner",
+					"“That one’s only scenery. Have another go.”",
+					"“You can take one. The gentleman says you can take one. He’d like to see if you know which is you.”",
+					"The owner",
+					"“Oh,” she says. “Oh, he won’t like that at all.”",
+					"It’s lighter than it looks. Something in it stops counting, and looks up at you.",
+					"Outside, a great many people have started standing in the road.",
+					"Rub out the sketches: {}{}",
+					", and more coming",
+					" left",
+					"They’ve all got the same shoes. He only knows how to draw one pair.",
+					"They don’t bleed. They run, in the rain, down into the drains."
+				],
+				[
+					"He holds the bottle up to the light for a while.",
+					"“That’s you, that is. Before the couch. You had better posture.”",
+					"“He’ll come himself now. He’s got nobody left to hold the other end of the tape.”"
+				]
+			]
+		},
+		{
+			"title": "The Surveyor",
+			"about": "He would like you to stand very still.",
+			"hour": 0.4,
+			"money": 60,
+			"clouds": 0.3,
+			"at": [
+				60,
+				4,
+				1.5
+			],
+			"steps": [
+				[
+					"Ride the gold lift to the top of the tower",
+					"From up here you can see the pencil lines. The whole city is on a grid. It always was.",
+					"A note, tied on with thread",
+					"“It wants something heavier than bullets. Mind the kick. M.”"
+				],
+				[
+					"“HOLD STILL, PLEASE. YOU’RE SMUDGING.”",
+					"Stop drawing.",
+					"What’s it for?",
+					"“FOR? IT ISN’T FOR. IT’S JUST THAT EVERYONE KEEPS GETTING TO THE EDGE AND LOOKING SO DISAPPOINTED.”",
+					"“I CAN’T. HAVE YOU SEEN WHAT’S OUT THERE? NOTHING. NOBODY’S EVEN DONE THE SKY.”",
+					"“YOU’D BE A LOVELY ONE TO HAVE BY THE HARBOR. LOOKING OUT.”",
+					"The pencil",
+					"The ruler",
+					"The eye-piece",
+					"The pencil",
+					"A pencil the size of a crane goes end over end into the harbor.",
+					"The ruler",
+					"The ruler snaps. Every street in town twitches.",
+					"The eye-piece",
+					"“OH. OH, IT’S ALL SO ROUGH CLOSE UP.”",
+					"Take his instruments: {}",
+					", ",
+					"Finish the drawing for him",
+					"“THEN I’LL DO IT FREEHAND.”",
+					"He folds up. Along the creases, neatly, in eighths.",
+					"What’s left is a map. It’s the right size. It has a small x on it, and the x is you."
+				],
+				[
+					"Take the map to Mirrow",
+					"“Will you keep it, or shall I?”",
+					"Keep it.",
+					"You have it.",
+					"“I’ll only lose it.”  He folds it into his sleeve anyway.",
+					"“Good. You’ll want to know the way home, one of these nights.”",
+					"“It can stay how it is. The beach was nice. He only wanted somebody to look at it.”",
+					"He puts the needle away. You can see the park through his hand.",
+					"four corners"
+				]
+			]
+		},
+		{
+			"title": "Lost Property",
+			"about": "The office is only open when it’s three.",
+			"hour": 2.95,
+			"money": 40,
+			"clouds": 0.55,
+			"at": [
+				6,
+				64,
+				-1.5
+			],
+			"steps": [
+				[
+					"See Mirrow",
+					"“Pass me the—” He holds his fingers a little apart. “For soup. It’s round at one end.”",
+					"You",
+					"“A spoon?”",
+					"“Is it? I’ll take your word. I had that one yesterday.”",
+					"“What time did you go to sleep last night?”",
+					"About three.",
+					"I don’t remember.",
+					"“No. Nobody does. There’s a reason for that.”",
+					"“And you woke up at four. So did everybody. Funny, isn’t it. Where’s the one in the middle?”",
+					"“An hour’s gone missing. Every night, the same one. All the small things people drop in it go too, and I’ve got a great many small things.”",
+					"“There’s an office. It’s only open when it’s three. Ask at the desk, and don’t sign anything in ink.”"
+				],
+				[
+					"Find the desk in the square",
+					"Ring the bell",
+					"“Lost Property. Name, please, and the date you last had it.”",
+					"It’s for a friend.",
+					"I’ve lost an hour.",
+					"“Everyone’s lost that one, dear. It’s very popular.”",
+					"“It always is. They never come themselves.”",
+					"“A word, was it? Words are in the back. I can’t go in the back while there’s returns outstanding.”",
+					"“Four items, gone wandering. They’re out there making a noise. Bring them in before four, or we close, and you’ll have been a dream.”",
+					"Pick up the umbrella",
+					"It opens by itself and says, quite clearly, “Not indoors.”",
+					"Pick up the shoe",
+					"It’s still running. It takes you a few steps the way it was going.",
+					"Pick up the jar",
+					"Somebody’s laugh, from a kitchen, a long time ago. It’s catching.",
+					"Take the string",
+					"It pulls towards somebody who is grown up now.",
+					"Four o’clock. You wake up with your hand out, holding nothing.",
+					"Find what’s wandered off, by ear: {} of 4",
+					"“Those are filed, sir. Put them down.”",
+					"Turn down the claims men",
+					"Hand it all in",
+					"Ring the bell",
+					"“One umbrella, opinionated. One shoe. One laugh. One balloon. You’re very thorough.”",
+					"“And here’s your word. Hold it by the edges, it’s still warm.”",
+					"“You didn’t hear it from me, but they don’t go in the back any more. They go on the bus.”",
+					"You say it to yourself all the way home, so as not to spill it."
+				],
+				[
+					"one word, returned",
+					"“Spoon,” you say.",
+					"“Spoon!”  He’s delighted. He says it several more times, to different parts of the park.",
+					"“A bus, was it. Then it’s got a stop. And if it’s got a stop it’s got a driver, and I happen to know he’s been filed.”"
+				]
+			]
+		},
+		{
+			"title": "The Night Bus",
+			"about": "Everybody on it has already got off.",
+			"hour": 3.05,
+			"money": 40,
+			"clouds": 0.7,
+			"at": [
+				38,
+				22,
+				1.2
+			],
+			"steps": [
+				[
+					"See Mirrow",
+					"“It takes the hour out of town, a few people at a time. It needs a driver tonight. You’ll do. You’ve got the face for it.”",
+					"“Stop where they’re standing. Let them on. They won’t have change.”",
+					"“If there’s one with nothing under the hat, keep the doors shut. He’s an inspector.”"
+				],
+				[
+					"Get in the bus",
+					"Three people in one coat get on. They pay for two.",
+					"A woman carrying her own reflection. She gives it the window seat.",
+					"A brass band, asleep. They get on in tune.",
+					"Nobody gets on. The bus sinks a little, as if they had.",
+					"A child with a balloon-shaped gap in her hand. She waves at you as if you’d know.",
+					"You’re late, and so is the night. Go again.",
+					"Pull up at the bus stops: {} of {}",
+					"There’s one more, standing in the road. There’s nothing under the hat.",
+					"The Inspector",
+					"“DOORS, DRIVER.”",
+					"Open the doors",
+					"Put your foot down",
+					"He sits down behind you. You hear a small, neat click, and every seat behind you is empty.",
+					"No. Not empty. They’re holding on. Drive.",
+					"The Inspector",
+					"FASTER. He’s at the doors",
+					"Keep the bus moving: {} s",
+					"“Request stop,” says somebody, politely, from the roof.",
+					"The brass band has woken up. It’s helping.",
+					"In the mirror he gets smaller, and then neater, and then he’s a full stop.",
+					"End of the line. They file past you, down the beach, and into the dark, and one of them puts something in your hand.",
+					"A ticket punch",
+					"It makes a hole the shape of a small moon. On the side it says PROPERTY OF THE ARCHIVE."
+				],
+				[
+					"the fares",
+					"He looks at the hole in the ticket for a long time, and then through it.",
+					"“The Archive. Oh dear. I thought she’d retired.”",
+					"“She keeps things. Anything that’s dropped. She used to wait until it hit the ground.”",
+					"His hat lifts gently off his head, and stays there. “Ah,” he says. “Hold on to something.”"
+				]
+			]
+		},
+		{
+			"title": "Gravity’s Night Off",
+			"about": "Somebody has filed “down”.",
+			"hour": 3.1,
+			"money": 40,
+			"clouds": 0.25,
+			"at": [
+				6,
+				64,
+				-1.5
+			],
+			"steps": [
+				[
+					"See Mirrow",
+					"“Don’t jump. Well. Do, it’s rather nice. But don’t mean it.”",
+					"“She’s filed ‘down’. It’ll be under D. You can see the cabinet from here, look, up past the lamp-posts.”",
+					"“People’s things are going up to it already. If you’re quick you can use them for stairs.”"
+				],
+				[
+					"Climb to the cabinet in the sky: {} m to go",
+					"You fall for a while, and then you’re back where you were. Down isn’t in tonight.",
+					"A dog goes past, asleep, still on its lead.",
+					"From here you can see everybody’s hats.",
+					"It’s quiet. Somebody’s dinner drifts by, keeping warm.",
+					"One cabinet stands in the middle, very large. All of its drawers are breathing.",
+					"D to F",
+					"F: feathers, falling, first times.",
+					"E: echoes, elbows, evenings.",
+					"D: dust, dogs, doubts.",
+					"D again. It’s a big letter.",
+					"Shoot into the open drawer: {} left",
+					"You fall off, slowly enough to be asked back.",
+					"Take back “down”",
+					"Take the card",
+					"It’s an index card. It says DOWN, see also: HOME.",
+					"All over the city, very gently, things sit down."
+				],
+				[
+					"putting things down",
+					"He catches his hat without looking up.",
+					"“She’ll be cross. That was a whole letter.”",
+					"“She keeps the hour ticking, you know, or it’d go off. There’s something downstairs that does it for her. You’ll hear it before you see it. Try to be early.”"
+				]
+			]
+		},
+		{
+			"title": "Strict Time",
+			"about": "It only counts if you hit it on the beat.",
+			"hour": 3.2,
+			"money": 40,
+			"clouds": 0.6,
+			"at": [
+				6,
+				64,
+				-1.5
+			],
+			"steps": [
+				[
+					"See Mirrow",
+					"“Can you hear it?”  You can. You’ve been walking in time to it since the kerb.",
+					"“That’s the Metronome. It keeps three o’clock from getting to four.”",
+					"“You can shoot it whenever you like. It won’t mind. But if you’re on the beat, it’ll feel it.”",
+					"You",
+					"“How will I know?”",
+					"“Tap your foot.”"
+				],
+				[
+					"The Metronome",
+					"It feels that.",
+					"On the beat ×{}",
+					"Break the weight. Shoot on the beat, and jump the rings",
+					"Tick.",
+					"Allegro.",
+					"Presto. Somebody has let the orchestra in.",
+					"Send the orchestra home",
+					"Silence. It goes on for exactly as long as it wants to."
+				],
+				[
+					"keeping time",
+					"“You’re late,” he says, and beams at you. “You’re LATE. Oh, well done.”",
+					"“It’s stopped at three fifty-nine. She’s holding the last minute in her hand.”",
+					"“She’ll be polite. That’s the worst of it. Don’t let her tidy you.”"
+				]
+			]
+		},
+		{
+			"title": "The Archivist",
+			"about": "She only keeps what people drop.",
+			"hour": 3.98,
+			"money": 60,
+			"clouds": 0.35,
+			"at": [
+				6,
+				64,
+				-1.5
+			],
+			"steps": [
+				[
+					"See Mirrow",
+					"“I’ve been trying to think what I’d ask her for. I keep forgetting that I’ve forgotten it.”",
+					"“She used to be a lovely librarian. Somebody told her once that nothing is ever really lost, and she took it as an instruction.”",
+					"“Here. It’s the punch from the bus. If she files you, make a hole and climb out.”"
+				],
+				[
+					"Shelves, as far as you can see. Everything on them has a label, and every label has your handwriting.",
+					"“Good morning. Or it will be. Have you come to drop something off?”",
+					"I want the hour back.",
+					"What do you do with it all?",
+					"“Do? I look after it. Somebody must. You people just leave things lying about in the dark.”",
+					"“Everybody does, and nobody can say what they’d use it for. You’d only sleep through it.”",
+					"“You’ve dropped a great deal yourself. A coat. A mother’s voice. Two whole Octobers. They’re perfectly safe.”",
+					"“You’re not, though. You’re all over the place. Hold still, and I’ll put you somewhere sensible.”",
+					"“Under B, for bother.”",
+					"“Under N, for noise.”",
+					"“Under L, for loud.”",
+					"“Under O, for oh dear.”",
+					"Yours again.",
+					"Get your gun back: shoot the eye it’s filed in",
+					"Take the last minute out of her hand",
+					"Interrupt the Archivist",
+					"“I kept these. You were so careless with them.”",
+					"“Very well. I shall do you BY HAND.”",
+					"REJECTED.",
+					"DUPLICATE.",
+					"OVERDUE.",
+					"SEE ME.",
+					"She’s quite small, really. She’s holding the minute in both hands, like a bird. “If I let go, it will all just… happen.”",
+					"That’s what it’s for.",
+					"You could keep one thing.",
+					"“One?”  She looks at the shelves for a very long time. “There’s a Tuesday,” she says. “Nobody ever came for it. It rained, and somebody was happy.”",
+					"“Is it? Nobody ever told me what it was for. They only told me not to lose it.”",
+					"She opens her hands.",
+					"Every drawer slides open at once. It sounds like the sea."
+				],
+				[
+					"Go back to Mirrow",
+					"He’s sitting very still, with his eyes shut, and he’s moving his lips.",
+					"“It’s all come back at once. My mother had a yellow kettle. Did you know that? I didn’t know that.”",
+					"“You let her keep the Tuesday. That was well done. I think that one was mine, and I think she can have it.”",
+					"“She’ll be all right. She’s got the whole of four o’clock to find out what she likes.”",
+					"“I can see right through my hand again, though. Look at that. I don’t think that’s a thing that was lost. I think that’s a thing that’s going.”",
+					"one hour"
+				]
+			]
+		},
+		{
+			"title": "The Choir",
+			"about": "Sing back.",
+			"hour": 23.4,
+			"money": 40,
+			"clouds": 0.8,
+			"at": [
+				6,
+				64,
+				-1.5
+			],
+			"steps": [
+				[
+					"See Mirrow",
+					"“Don’t mind this. I’m wearing thin. Somebody’s at the other end of the thread.”",
+					"“This is the last thing in the bag I’m afraid of. It takes fifteen minutes and it isn’t yours to spend. Smoke it sitting down.”",
+					"“There’s a choir in there. It’s only one voice, but it has all the seats. Shut every eye, small ones first.”"
+				],
+				[
+					"Go home",
+					"Not this time.",
+					"Sit on the couch",
+					"Smoke the DMT",
+					"The ceiling unfolds. It was only ever folded."
+				],
+				[
+					"Every seat is taken. Every seat is looking.",
+					"The Choir",
+					"The big one blinks. It has never had to before.",
+					"Shut the last eye: {}%",
+					"Shut the small eyes: {} left",
+					"“If you shut all of them, who’s going to see you home?”",
+					"I know the way.",
+					"Come with me.",
+					"“…Nobody has ever said that. I don’t think I fit.”",
+					"“That’s what he said. Then he sat down on a bench to rest.”",
+					"“Go and ask him what’s under the hat.”"
+				]
+			]
+		},
+		{
+			"title": "Eight Tickets",
+			"about": "The hat is pinned on.",
+			"hour": 10.4,
+			"money": 40,
+			"clouds": 0.4,
+			"at": "room",
+			"steps": [
+				[
+					"Ask Mirrow about the hat",
+					"“He told you to ask, didn’t he.”",
+					"What’s under the hat?",
+					"Take it off.",
+					"“I can’t. Look.”  Eight long pins, straight through the brim and into something that isn’t hair.",
+					"“Whatever’s left.”  Eight long pins, straight through the brim and into something that isn’t hair.",
+					"“I’ve been awake a very long time. When you run out of money for that, you pawn things. I pawned eight. Each one put a pin in.”",
+					"“There’s a book of tickets. The Violets hold it for the man who bought them. South and west of here. They won’t lend it.”"
+				],
+				[
+					"Find The Violets",
+					"Take out The Violets",
+					"Take the ticket book",
+					"Take the ticket book",
+					"Eight stubs. The handwriting is yours, and it gets worse."
+				],
+				[
+					"Take the book to Mirrow",
+					"“Read them out. I like to hear what I was worth.”",
+					"The book",
+					"One shadow. One name. One winter coat, warm. All sleep, in advance. One front door. One song. One reflection.",
+					"The book",
+					"One morning.",
+					"“That last one was the expensive one. We’ll do it last.”",
+					"“You tear a ticket, you’re at the counter. Then you take it back however you like. Nobody there has ever said please.”"
+				]
+			]
+		},
+		{
+			"title": "The Lamplighter",
+			"about": "One shadow, slightly worn.",
+			"hour": 21.8,
+			"money": 40,
+			"clouds": 0.6,
+			"at": [
+				6,
+				64,
+				-1.5
+			],
+			"steps": [
+				[
+					"One shadow, slightly worn.",
+					"“Notice I don’t have one. People do, eventually. They get a cold feeling and buy something small.”",
+					"“The Lamplighter keeps it. He walks in the dark with it on. You can’t hit a thing that’s only dark, so give him some light to stand in.”"
+				],
+				[
+					"Somebody has put the whole place out.",
+					"The Lamplighter",
+					"It goes straight through. He’s only dark.",
+					"Shoot the lamps to light them, then hit him in the light",
+					"What’s left on the floor is the right shape. It lies down next to yours."
+				],
+				[
+					"Seven left.",
+					"“Oh, there it is.”  It slides under his feet like a cat. “It’s put on weight.”",
+					"“You did have to break him. He’d have sewn it on.”"
+				]
+			]
+		},
+		{
+			"title": "The Conductor",
+			"about": "One name, legible.",
+			"hour": 23.2,
+			"money": 40,
+			"clouds": 0.55,
+			"at": [
+				6,
+				64,
+				-1.5
+			],
+			"steps": [
+				[
+					"One name, legible.",
+					"“I had a name before Mirrow. I remember it had a door in the middle.”",
+					"“The Conductor has it on his badge. He runs the last bus. It doesn’t stop for people, but it might stop for a car. Take the purple one, and keep up with the lights.”"
+				],
+				[
+					"Get in the car",
+					"The lights went out without you. Go again.",
+					"Drive through the lights: {} of {}",
+					"The streetlights are leaning in to read your plate.",
+					"There’s a bus behind you. It has your eyes.",
+					"The Conductor",
+					"He’s standing in the road. Run him down",
+					"“Tickets, please.”",
+					"“No refunds.”",
+					"“Move down inside, please.”",
+					"“This service terminates here.”",
+					"“All change.”",
+					"A brass badge, spinning on the road. You read it out loud.",
+					"It’s yours. It has always been yours."
+				],
+				[
+					"Six left.",
+					"“Say it again.”  You do. He mouths it, like something hot.",
+					"“Don’t tell anybody. I’m not used to it yet.”"
+				]
+			]
+		},
+		{
+			"title": "Moth Season",
+			"about": "One winter coat, warm.",
+			"hour": 20.2,
+			"money": 40,
+			"clouds": 0.5,
+			"at": [
+				6,
+				64,
+				-1.5
+			],
+			"steps": [
+				[
+					"One winter coat, warm.",
+					"“It’s not the wool I miss. It’s the warm.”",
+					"“It’s hanging in a wood that hasn’t got an edge. Something’s been eating it. Take your time on the path; the path likes that.”"
+				],
+				[
+					"The trees shuffle their feet to let you through.",
+					"Something soft lands on your shoulder, thinks about it, and leaves.",
+					"It’s snowing. It isn’t cold. It’s wings.",
+					"Follow the path",
+					"It is hanging from a branch, still in the shape of him. It turns round."
+				],
+				[
+					"The Moth in the Coat",
+					"Bring her down",
+					"She was only ever cold."
+				],
+				[
+					"Five left.",
+					"“Full of holes.”  He puts it on over the robe anyway, and shuts his eyes, and doesn’t say anything for a while.",
+					"“There. That’s what a hand feels like. I’d been trying to think.”"
+				]
+			]
+		},
+		{
+			"title": "The Long Way Down",
+			"about": "All sleep, in advance.",
+			"hour": 2.2,
+			"money": 40,
+			"clouds": 0.35,
+			"at": "room",
+			"steps": [
+				[
+					"You find the ticket under your own pillow. It says you’re already late.",
+					"The ticket",
+					"All sleep, in advance. Collect at the bottom.",
+					"Lie back",
+					"The floor has never been further away.",
+					"Fall through the doors. The ones you miss, you’ll have to be awake for."
+				],
+				[
+					"You were five. You’d said you weren’t tired.",
+					"A long car ride. Somebody carried you in.",
+					"You slept through your own birthday, once. It went well.",
+					"Every alarm you’ve ever turned off is ringing in one room.",
+					"Somebody is saying your name the way you say it to a cat.",
+					"Fall through the doors: {} of {}",
+					"You hit the pillow wide awake, with {} of {}. Go again.",
+					"You land on the couch as if you’d been put there."
+				],
+				[
+					"Four left.",
+					"“You look rested. That’s mine, that is.”",
+					"He yawns. It goes on for so long that two streetlights come on.",
+					"“I’ll save it for later. I want to be there for the rest of this.”"
+				]
+			]
+		},
+		{
+			"title": "Count the Doors",
+			"about": "One front door, and what it opens on.",
+			"hour": 0.8,
+			"money": 40,
+			"clouds": 0.6,
+			"at": "room",
+			"steps": [
+				[
+					"There’s an envelope under the door. It wasn’t pushed in from outside.",
+					"The Landlord",
+					"“One front door, taken in payment. You may keep the room. You may keep it several times.”",
+					"The Landlord",
+					"“If the room is as it should be, go out by the red door. If anything at all is wrong, use the other one. Six in a row, and I’ll give it back.”"
+				],
+				[
+					"It opens on this room.",
+					"A poster was upside down.",
+					"A poster was gone.",
+					"A poster had grown.",
+					"Somebody was standing in the corner, facing it.",
+					"You were on the couch.",
+					"The light was green.",
+					"The lamp was breathing.",
+					"It was red outside.",
+					"The television was off.",
+					"The television knew your name.",
+					"WE",
+					"SEE",
+					"YOU",
+					"THERE",
+					"One of the eyes on the wall was real.",
+					"The room was full of smoke.",
+					"Somebody very tall was holding up the ceiling.",
+					"Red door if nothing is wrong, the other if something is: {} of 6",
+					"Learn the room, then leave by the red door",
+					"Nothing is wrong. Go on",
+					"Something is wrong. Go back",
+					"One.",
+					"Two.",
+					"Three. The room is trying harder.",
+					"Four.",
+					"Five. Look properly.",
+					"{} Start again.",
+					"Nothing was wrong. Start again.",
+					"The Landlord",
+					"“Six. The last tenant is still on four. He’s very fond of the lamp.”",
+					"Give me the door.",
+					"What if I’d stayed?",
+					"The Landlord",
+					"“You’d have been very comfortable. That’s what the couch is for.”",
+					"“It was only ever yours from the inside.”"
+				],
+				[
+					"Three left.",
+					"front door",
+					"He turns the red doorknob over in his fingers. “I used to come home to this.”",
+					"“Something’s noticed. That’s five back in a week. He’ll have people out by now, taking things he isn’t owed.”"
+				]
+			]
+		},
+		{
+			"title": "Repossession",
+			"about": "Three vans. Your street.",
+			"hour": 15.2,
+			"money": 40,
+			"clouds": 0.7,
+			"at": "room",
+			"steps": [
+				[
+					"See Mirrow",
+					"“He’s called the Broker. I sold him the morning. He’s sent vans.”",
+					"You",
+					"“For what?”",
+					"“For whatever you’d miss. They’ve had Juno’s television, and the smell of the bakery, and most of Tuesday.”",
+					"“There are three. I’ve a rocket launcher somewhere under the mushrooms.”"
+				],
+				[
+					"It was full of other people’s Sundays. They go up like birds.",
+					"Somebody’s singing voice, loose in the road.",
+					"The smell of bread, all at once, everywhere.",
+					"Blow up the Broker’s vans: {} left",
+					"“You’re on the list.”"
+				],
+				[
+					"See Mirrow",
+					"“That’ll have got his attention.”",
+					"Good.",
+					"Should I be worried?",
+					"“You should be sitting down. But that’s true generally.”",
+					"“You sound like me. I was unbearable.”",
+					"“Juno came by. She’s well. She’s got a speaker, and a grudge, and she’s heard about my song.”"
+				]
+			]
+		},
+		{
+			"title": "Last Song",
+			"about": "One song. You’d know it if you heard it.",
+			"hour": 20.6,
+			"money": 40,
+			"clouds": 0.4,
+			"at": [
+				2,
+				78,
+				1.5
+			],
+			"steps": [
+				[
+					"Meet Juno at the bandstand",
+					"Talk to Juno",
+					"“Forty-one days. I counted them so nobody else would have to.”",
+					"I’m glad you’re here.",
+					"What’s the speaker for?",
+					"“Madame Violet’s got his song. She keeps it in her throat. She only sings when it’s to win.”",
+					"“Me too. That’s new. Listen, Madame Violet’s got his song. She keeps it in her throat.”",
+					"“So we play hers. Badly. All night, on her side of town, until she comes to shut us up.”",
+					"“I’ll keep it going. You keep them off me.”"
+				],
+				[
+					"Keep the song going: {} s",
+					"Clear the last of them: {} left",
+					"“ENOUGH.”",
+					"Take the song back from Madame Violet",
+					"“You’re flat.”",
+					"“That note is MINE.”",
+					"“Sit DOWN.”",
+					"It comes out of her in one long breath. Four bars. Everyone in the park knows it, and none of them know from where."
+				],
+				[
+					"Two left.",
+					"He hums it. He gets one note wrong, and you find you’re the one who minds.",
+					"“My mother’s. She made up the second half.”",
+					"“The next one won’t fight fair. The next one is good at being you.”"
+				]
+			]
+		},
+		{
+			"title": "Whoever Blinks",
+			"about": "One reflection. Handle by the edges.",
+			"hour": 22.4,
+			"money": 40,
+			"clouds": 0.5,
+			"at": "room",
+			"steps": [
+				[
+					"One reflection. Handle by the edges.",
+					"“You’ve met him. He’s had your coat, and your couch. He was mine before that.”",
+					"“He’ll stand in a ring and copy you. All but one of him. The one who isn’t copying is the one who’s thinking.”"
+				],
+				[
+					"Seven of you walk in from the edges, in step.",
+					"Your Reflection",
+					"Shoot the one who isn’t copying you",
+					"“Ow,” you say, from over there.",
+					"That one was only being polite.",
+					"It hurts exactly where you aimed.",
+					"“All right,” he says, and stops pretending to be a mirror.",
+					"Your Reflection",
+					"Finish it",
+					"“You always aim for the one who’s scared.”",
+					"I’m sorry.",
+					"So do you.",
+					"“Ha. Yes. Well. Mind the couch.”",
+					"“Don’t be. It’s a relief to be looked at.”"
+				],
+				[
+					"One left.",
+					"He looks into the pond for a long time, and then he laughs. “Is that all? Is that all it was?”",
+					"“One pin. It goes the deepest. Get some height for this one. He’s bigger than his voice.”"
+				]
+			]
+		},
+		{
+			"title": "The Broker",
+			"about": "One morning.",
+			"hour": 1.2,
+			"money": 40,
+			"clouds": 0.45,
+			"at": [
+				60,
+				4,
+				1.5
+			],
+			"steps": [
+				[
+					"Ride the gold lift to the top of the tower",
+					"The whole city, holding its breath. It’s been one in the morning for eleven years.",
+					"The ticket",
+					"One morning.",
+					"Tear it in half"
+				],
+				[
+					"One of the buildings stands up.",
+					"The Broker",
+					"“YOU’RE THE ONE WHO’S BEEN BUYING THINGS BACK.”",
+					"There’s one left.",
+					"You don’t need a morning.",
+					"The Broker",
+					"“NOBODY NEEDS A MORNING. THAT IS WHY THEY’RE SO CHEAP AT NIGHT.”",
+					"“IT’S THE ONLY ONE I NEVER SOLD ON. I LIKE TO TAKE IT OUT AND LOOK AT IT.”",
+					"“SOMEBODY SAT ON A BENCH AND GAVE ME THE REST OF HIS LIFE TO NOT GO HOME YET. I GAVE HIM A HAT.”",
+					"The Broker",
+					"Put out his eyes: {} left",
+					"Put out the last one",
+					"Clock hands sweep the roof. Jump them.",
+					"“THEN LOOK AT IT PROPERLY.”",
+					"He goes over slowly, like a decision. Something small and gold rolls out of his hand and off the edge of the world.",
+					"And up it comes."
+				],
+				[
+					"It takes its time. There are eleven years of it.",
+					"Far below, on a bench in the park, somebody looks up."
+				]
+			]
+		},
+		{
+			"title": "Come Down",
+			"about": "The last thing in the bag.",
+			"hour": 6.6,
+			"money": 5,
+			"clouds": 0.35,
+			"at": "room",
+			"steps": [
+				[
+					"Go to the park",
+					"“You came. It’s morning. It hasn’t been morning in years.”",
+					"Take off the hat.",
+					"He puts a hand up to it. There are no pins left.",
+					"“I sold you one tab. Only ever one. I’ve been selling you the same one every night since I took it.”",
+					"You, a long time from now",
+					"The hat comes off. The face is yours, with a great many more nights on it.",
+					"You, a long time from now",
+					"“I sat down here to wait for it to wear off. That’s all. I only sat down.”",
+					"“If I sell it to you, and you go home, and you’re all right, then one of us got home. That was the whole idea.”",
+					"“I’m so tired. Somebody ought to have the hat.”",
+					"You, a long time from now",
+					"“So. Which is it?”",
+					"Take him home",
+					"Take the hat",
+					"You, a long time from now",
+					"“It’s warmer than it looks. Don’t raise the price.”",
+					"You, a long time from now",
+					"“Is it far?”  It’s sixty metres. You can see the door from here."
+				],
+				[
+					"Wait",
+					"Somebody with your face",
+					"He has five dollars in his hand. It’s everything he has on him.",
+					"Somebody with your face",
+					"“Do I know you?”",
+					"“Not from the front.”",
+					"You",
+					"“There you are,” you say. “You always come about now.”",
+					"Walk home together",
+					"You’re already home.",
+					"Sit down",
+					"The television is off. The walls are walls.",
+					"You count the doors.",
+					"One.",
+					"You, a long time from now",
+					"“Huh,” he says, and closes his eyes, and it wears off.",
+					"Same time tomorrow",
+					"Home"
+				]
+			]
+		}
+	]
+}

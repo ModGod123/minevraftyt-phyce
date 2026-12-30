@@ -1,0 +1,188 @@
+{
+	"landmarks": [
+		{
+			"name": "Your house",
+			"x": 61,
+			"z": 106
+		},
+		{
+			"name": "Central park",
+			"x": 0,
+			"z": 50
+		},
+		{
+			"name": "Sky tower",
+			"x": 66,
+			"z": 0
+		},
+		{
+			"name": "Gallery",
+			"x": -100,
+			"z": 38
+		},
+		{
+			"name": "Car park",
+			"x": 58,
+			"z": -100
+		},
+		{
+			"name": "Fountain plaza",
+			"x": 0,
+			"z": -76
+		},
+		{
+			"name": "The yards",
+			"x": -340,
+			"z": 240
+		},
+		{
+			"name": "Neon Strip",
+			"x": 55,
+			"z": -545
+		},
+		{
+			"name": "Marrow Hills",
+			"x": -45,
+			"z": 545
+		},
+		{
+			"name": "The harbor",
+			"x": 545,
+			"z": 55
+		},
+		{
+			"name": "Stunt Flats",
+			"x": -545,
+			"z": 155
+		},
+		{
+			"name": "Boardwalk",
+			"x": 45,
+			"z": -745
+		},
+		{
+			"name": "Big wheel",
+			"x": 0,
+			"z": -678
+		},
+		{
+			"name": "Sallow Farms",
+			"x": 45,
+			"z": 745
+		},
+		{
+			"name": "Airfield",
+			"x": -745,
+			"z": 45
+		},
+		{
+			"name": "Outer docks",
+			"x": 745,
+			"z": 145
+		}
+	],
+	"gangs": [
+		{
+			"name": "Moss Street",
+			"color": "#39704a",
+			"x": -200,
+			"z": 100,
+			"carries": [
+				"pistol",
+				"bat",
+				"smg",
+				"pistol",
+				"knife",
+				"sawnoff"
+			]
+		},
+		{
+			"name": "Nine Lanterns",
+			"color": "#96302c",
+			"x": 200,
+			"z": -100,
+			"carries": [
+				"smg",
+				"pistol",
+				"knife",
+				"revolver",
+				"bat",
+				"smg"
+			]
+		},
+		{
+			"name": "Harbor Kings",
+			"color": "#b98a2c",
+			"x": 300,
+			"z": 200,
+			"carries": [
+				"shotgun",
+				"bat",
+				"battle",
+				"pistol",
+				"bat",
+				"revolver"
+			]
+		},
+		{
+			"name": "The Violets",
+			"color": "#64488f",
+			"x": -100,
+			"z": -200,
+			"carries": [
+				"pistol",
+				"smg",
+				"pistol",
+				"knife",
+				"shotgun",
+				"bat"
+			]
+		}
+	],
+	"weather": [
+		"Clear",
+		"Cloudy",
+		"Overcast",
+		"Fog",
+		"Rain",
+		"Downpour"
+	],
+	"skies": [
+		{
+			"id": "natural",
+			"name": "Natural",
+			"color": "#ffffff",
+			"strength": 0
+		},
+		{
+			"id": "amber",
+			"name": "Amber haze",
+			"color": "#ffb46a",
+			"strength": 0.55
+		},
+		{
+			"id": "violet",
+			"name": "Violet dusk",
+			"color": "#a26bff",
+			"strength": 0.55
+		},
+		{
+			"id": "mint",
+			"name": "Mint",
+			"color": "#5fffc0",
+			"strength": 0.5
+		},
+		{
+			"id": "rose",
+			"name": "Rose",
+			"color": "#ff7aa8",
+			"strength": 0.5
+		},
+		{
+			"id": "void",
+			"name": "Black sun",
+			"color": "#1c2230",
+			"strength": 0.88
+		}
+	]
+}

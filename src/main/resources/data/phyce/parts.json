@@ -1,0 +1,171 @@
+[
+	{
+		"slot": "Sight",
+		"name": "Closed red dot",
+		"fits": [
+			"pistol"
+		],
+		"effect": "Pistol: spread 0.006 → 0.0051; zoom 1.2 → 1.32"
+	},
+	{
+		"slot": "Sight",
+		"name": "Holo sight",
+		"fits": [
+			"pistol",
+			"smg",
+			"shotgun",
+			"battle",
+			"lmg",
+			"revolver",
+			"magnum",
+			"drum"
+		],
+		"effect": "Pistol: spread 0.006 → 0.0055; zoom 1.2 → 1.296"
+	},
+	{
+		"slot": "Sight",
+		"name": "3× scope",
+		"fits": [
+			"pistol",
+			"smg",
+			"shotgun",
+			"battle",
+			"lmg",
+			"revolver",
+			"magnum",
+			"drum"
+		],
+		"effect": "Pistol: spread 0.006 → 0.0042; zoom 1.2 → 3"
+	},
+	{
+		"slot": "Muzzle",
+		"name": "Suppressor",
+		"fits": [
+			"pistol",
+			"smg",
+			"rifle",
+			"battle",
+			"lmg",
+			"sniper",
+			"mpistol",
+			"bullpup",
+			"marksman"
+		],
+		"effect": "Pistol: dmg 34 → 31.96; kick 0.017/0.35/0.9 → 0.0153/0.35/0.9; quiet"
+	},
+	{
+		"slot": "Muzzle",
+		"name": "Brake",
+		"fits": [
+			"pistol",
+			"smg",
+			"rifle",
+			"battle",
+			"lmg",
+			"sniper",
+			"mpistol",
+			"bullpup",
+			"marksman"
+		],
+		"effect": "Pistol: kick 0.017/0.35/0.9 → 0.0126/0.28/0.9"
+	},
+	{
+		"slot": "Muzzle",
+		"name": "Compensator",
+		"fits": [
+			"pistol"
+		],
+		"effect": "Pistol: kick 0.017/0.35/0.9 → 0.0116/0.2975/0.9"
+	},
+	{
+		"slot": "Under the barrel",
+		"name": "Foregrip",
+		"fits": [
+			"smg",
+			"rifle",
+			"battle"
+		],
+		"effect": "SMG: kick 0.0078/0.75/0.5 → 0.0066/0.525/0.5"
+	},
+	{
+		"slot": "Side rail",
+		"name": "Laser",
+		"fits": [
+			"pistol",
+			"smg",
+			"shotgun",
+			"rifle",
+			"battle",
+			"lmg",
+			"sniper",
+			"bullpup",
+			"marksman",
+			"drum"
+		],
+		"effect": "Pistol: looks and light only"
+	},
+	{
+		"slot": "Side rail",
+		"name": "Torch",
+		"fits": [
+			"pistol",
+			"smg",
+			"shotgun",
+			"rifle",
+			"battle",
+			"lmg",
+			"sniper",
+			"bullpup",
+			"marksman",
+			"drum"
+		],
+		"effect": "Pistol: looks and light only"
+	},
+	{
+		"slot": "Side rail",
+		"name": "Weapon light",
+		"fits": [
+			"pistol"
+		],
+		"effect": "Pistol: looks and light only"
+	},
+	{
+		"slot": "Magazine",
+		"name": "Extended",
+		"fits": [
+			"pistol",
+			"smg",
+			"rifle",
+			"battle",
+			"sniper",
+			"mpistol",
+			"bullpup",
+			"marksman"
+		],
+		"effect": "Pistol: mag 12 → 18; reload 1.55 → 1.736"
+	},
+	{
+		"slot": "Magazine",
+		"name": "50-round drum",
+		"fits": [
+			"pistol"
+		],
+		"effect": "Pistol: mag 12 → 50; reload 1.55 → 2.0925"
+	},
+	{
+		"slot": "Trigger",
+		"name": "Gold, short pull",
+		"fits": [
+			"pistol"
+		],
+		"effect": "Pistol: rpm 400 → 500; spread 0.006 → 0.0055"
+	},
+	{
+		"slot": "Switch",
+		"name": "Full auto",
+		"fits": [
+			"pistol"
+		],
+		"effect": "Pistol: rpm 400 → 1100; kick 0.017/0.35/0.9 → 0.0136/0.35/0.675; auto"
+	}
+]

@@ -1,0 +1,859 @@
+[
+	{
+		"id": "static",
+		"name": "Purple Static",
+		"wild": false,
+		"text": "Heavy and violet, with a hum in it. Hits hurt you a third less",
+		"body": {
+			"sway": 0.75,
+			"slow": 0.2,
+			"lids": 0.7,
+			"tough": 0.66
+		},
+		"fx": [
+			{
+				"id": "gradientmap",
+				"strength": 0.5,
+				"palette": "violet"
+			},
+			{
+				"id": "vhs",
+				"strength": 0.4,
+				"speed": 0.6
+			},
+			{
+				"id": "ooze",
+				"strength": 0.26,
+				"speed": 0.4
+			},
+			{
+				"id": "trails",
+				"strength": 0.7,
+				"palette": "violet"
+			},
+			{
+				"id": "ghost",
+				"strength": 0.4,
+				"speed": 0.4
+			},
+			{
+				"id": "pulse",
+				"strength": 0.5,
+				"palette": "violet",
+				"speed": 0.6
+			}
+		]
+	},
+	{
+		"id": "lemon",
+		"name": "Lemon Fog",
+		"wild": false,
+		"text": "Bright, giggly and quick. You run faster and jump higher",
+		"body": {
+			"sway": 0.1,
+			"slow": -0.08,
+			"wiggle": 0.25,
+			"heart": 1.35,
+			"run": 1.3,
+			"leap": 1.7
+		},
+		"fx": [
+			{
+				"id": "vibrance",
+				"strength": 1.1
+			},
+			{
+				"id": "gradientmap",
+				"strength": 0.3,
+				"palette": "lemon"
+			},
+			{
+				"id": "rainbow",
+				"strength": 0.5,
+				"palette": "lemon",
+				"speed": 1.4
+			},
+			{
+				"id": "halo",
+				"strength": 1.1,
+				"palette": "lemon"
+			},
+			{
+				"id": "morphobj",
+				"strength": 0.35,
+				"speed": 1.4
+			},
+			{
+				"id": "radial",
+				"strength": 0.14,
+				"speed": 1.3
+			}
+		]
+	},
+	{
+		"id": "couch",
+		"name": "Old Couch",
+		"wild": false,
+		"text": "You will not be going anywhere, but you’ll feel better. Slow, sleepy, and it heals you",
+		"body": {
+			"sway": 0.5,
+			"slow": 0.36,
+			"lids": 1.05,
+			"heart": 0.8,
+			"run": 0.78,
+			"heal": 2
+		},
+		"fx": [
+			{
+				"id": "slowmo",
+				"strength": 0.65
+			},
+			{
+				"id": "breathetex",
+				"strength": 1,
+				"speed": 0.4
+			},
+			{
+				"id": "breathe",
+				"strength": 0.45,
+				"speed": 0.35
+			},
+			{
+				"id": "melt",
+				"strength": 0.22,
+				"speed": 0.4
+			},
+			{
+				"id": "depthpulse",
+				"strength": 0.5,
+				"speed": 0.4
+			},
+			{
+				"id": "veins",
+				"strength": 0.35,
+				"palette": "mycelium",
+				"speed": 0.4
+			}
+		]
+	},
+	{
+		"id": "ogkush",
+		"name": "OG Kush",
+		"wild": false,
+		"text": "Pine, fuel and very still hands. Guns kick and wander half as much",
+		"body": {
+			"sway": 0.05,
+			"slow": 0.12,
+			"lids": 0.45,
+			"heart": 0.9,
+			"steady": 0.45
+		},
+		"fx": [
+			{
+				"id": "sacred",
+				"strength": 0.55,
+				"palette": "temple",
+				"speed": 0.4
+			},
+			{
+				"id": "breathetex",
+				"strength": 0.75,
+				"speed": 0.5
+			},
+			{
+				"id": "halo",
+				"strength": 0.85,
+				"palette": "molten"
+			},
+			{
+				"id": "corridor",
+				"strength": 0.2,
+				"speed": 0.3
+			},
+			{
+				"id": "trails",
+				"strength": 0.4,
+				"palette": "temple"
+			}
+		]
+	},
+	{
+		"id": "bluedream",
+		"name": "Blue Dream",
+		"wild": false,
+		"text": "Berries, then your feet stop mattering. You fall slowly and drift when you jump",
+		"body": {
+			"sway": 0.3,
+			"slow": 0.08,
+			"lids": 0.2,
+			"float": 0.38,
+			"leap": 1.2
+		},
+		"fx": [
+			{
+				"id": "floating",
+				"strength": 0.95,
+				"speed": 0.5
+			},
+			{
+				"id": "gradientmap",
+				"strength": 0.4,
+				"palette": "abyss"
+			},
+			{
+				"id": "flow",
+				"strength": 0.7,
+				"speed": 0.5
+			},
+			{
+				"id": "halo",
+				"strength": 0.9,
+				"palette": "reef"
+			},
+			{
+				"id": "wallpulse",
+				"strength": 0.3,
+				"speed": 0.5
+			}
+		]
+	},
+	{
+		"id": "sour",
+		"name": "Sour Diesel",
+		"wild": false,
+		"text": "Sharp as a gas station. Your hands are quick, and you reload in half the time",
+		"body": {
+			"sway": 0.05,
+			"slow": -0.06,
+			"wiggle": 0.2,
+			"heart": 1.3,
+			"reload": 2
+		},
+		"fx": [
+			{
+				"id": "rgbsplit",
+				"strength": 0.5
+			},
+			{
+				"id": "spirals",
+				"strength": 0.5,
+				"palette": "lemon",
+				"speed": 1.4
+			},
+			{
+				"id": "outline",
+				"strength": 0.38,
+				"palette": "neon",
+				"speed": 1.2
+			},
+			{
+				"id": "vibrance",
+				"strength": 0.8
+			},
+			{
+				"id": "stutter",
+				"strength": 0.1
+			}
+		]
+	},
+	{
+		"id": "northern",
+		"name": "Northern Lights",
+		"wild": false,
+		"text": "Green curtains over everything, and a long warm quiet. It heals you, and people hear you less",
+		"body": {
+			"sway": 0.35,
+			"slow": 0.22,
+			"lids": 0.8,
+			"heart": 0.85,
+			"heal": 1.4,
+			"quiet": 0.6
+		},
+		"fx": [
+			{
+				"id": "rainbow",
+				"strength": 0.75,
+				"palette": "aurora",
+				"speed": 0.5
+			},
+			{
+				"id": "layers",
+				"strength": 0.5,
+				"palette": "aurora",
+				"speed": 0.4
+			},
+			{
+				"id": "biolum",
+				"strength": 0.7,
+				"palette": "aurora"
+			},
+			{
+				"id": "horizon",
+				"strength": 0.35,
+				"speed": 0.3
+			},
+			{
+				"id": "slowmo",
+				"strength": 0.35
+			}
+		]
+	},
+	{
+		"id": "widow",
+		"name": "White Widow",
+		"wild": false,
+		"text": "Frost on the leaf and frost on the clock. The whole world runs slower, and you get to aim",
+		"body": {
+			"sway": 0.1,
+			"slow": 0,
+			"lids": 0.1,
+			"heart": 1.15,
+			"time": 0.62
+		},
+		"fx": [
+			{
+				"id": "veins",
+				"strength": 0.85,
+				"palette": "xray",
+				"speed": 0.4
+			},
+			{
+				"id": "afterimage",
+				"strength": 0.65
+			},
+			{
+				"id": "weave",
+				"strength": 0.5,
+				"palette": "xray",
+				"speed": 0.4
+			},
+			{
+				"id": "gradientmap",
+				"strength": 0.32,
+				"palette": "xray"
+			},
+			{
+				"id": "breathe",
+				"strength": 0.25,
+				"speed": 0.3
+			}
+		]
+	},
+	{
+		"id": "granddaddy",
+		"name": "Granddaddy Purple",
+		"wild": false,
+		"text": "Grapes, and a body like a parked bus. Hits hurt half as much, but you’re slow on your feet",
+		"body": {
+			"sway": 0.55,
+			"slow": 0.24,
+			"lids": 0.9,
+			"heart": 0.8,
+			"tough": 0.5,
+			"run": 0.86
+		},
+		"fx": [
+			{
+				"id": "cells",
+				"strength": 0.7,
+				"palette": "violet"
+			},
+			{
+				"id": "melt",
+				"strength": 0.32,
+				"speed": 0.4
+			},
+			{
+				"id": "breathe",
+				"strength": 0.65,
+				"speed": 0.4
+			},
+			{
+				"id": "gradientmap",
+				"strength": 0.34,
+				"palette": "violet"
+			},
+			{
+				"id": "depthpulse",
+				"strength": 0.4,
+				"speed": 0.3
+			}
+		]
+	},
+	{
+		"id": "durban",
+		"name": "Durban Poison",
+		"wild": false,
+		"text": "Aniseed and no brakes at all. You run 50% faster",
+		"body": {
+			"sway": 0.05,
+			"slow": -0.12,
+			"wiggle": 0.35,
+			"heart": 1.5,
+			"run": 1.55
+		},
+		"fx": [
+			{
+				"id": "motionwarp",
+				"strength": 0.75
+			},
+			{
+				"id": "radial",
+				"strength": 0.24,
+				"speed": 1.6
+			},
+			{
+				"id": "vibrance",
+				"strength": 1
+			},
+			{
+				"id": "echoes",
+				"strength": 0.35
+			},
+			{
+				"id": "saturation",
+				"strength": 0.4,
+				"speed": 1.4
+			}
+		]
+	},
+	{
+		"id": "gold",
+		"name": "Acapulco Gold",
+		"wild": false,
+		"text": "Toffee-colored, and so is the light. You earn 50% more",
+		"body": {
+			"sway": 0.15,
+			"slow": 0,
+			"wiggle": 0.1,
+			"heart": 1.1,
+			"pay": 1.5
+		},
+		"fx": [
+			{
+				"id": "mandala",
+				"strength": 0.65,
+				"palette": "temple",
+				"speed": 0.5
+			},
+			{
+				"id": "halo",
+				"strength": 1.2,
+				"palette": "molten"
+			},
+			{
+				"id": "gradientmap",
+				"strength": 0.42,
+				"palette": "lemon"
+			},
+			{
+				"id": "morphobj",
+				"strength": 0.3,
+				"speed": 0.7
+			},
+			{
+				"id": "solarize",
+				"strength": 0.08,
+				"speed": 0.5
+			}
+		]
+	},
+	{
+		"id": "pineapple",
+		"name": "Pineapple Express",
+		"wild": false,
+		"text": "Fruit salad with a grudge. Your punches land three times as hard",
+		"body": {
+			"sway": 0.2,
+			"slow": -0.04,
+			"wiggle": 0.3,
+			"heart": 1.25,
+			"fist": 3
+		},
+		"fx": [
+			{
+				"id": "comic",
+				"strength": 0.6
+			},
+			{
+				"id": "ripple",
+				"strength": 0.4,
+				"speed": 0.9
+			},
+			{
+				"id": "vibrance",
+				"strength": 0.9
+			},
+			{
+				"id": "kaleido",
+				"strength": 0.12,
+				"speed": 0.4
+			},
+			{
+				"id": "huecycle",
+				"strength": 0.18,
+				"speed": 0.5
+			}
+		]
+	},
+	{
+		"id": "train",
+		"name": "Trainwreck",
+		"wild": false,
+		"text": "It arrives all at once and takes the bend too fast. Anything you drive pulls much harder",
+		"body": {
+			"sway": 0.8,
+			"slow": 0.04,
+			"wiggle": 0.2,
+			"heart": 1.3,
+			"motor": 1.6
+		},
+		"fx": [
+			{
+				"id": "stretch",
+				"strength": 0.5,
+				"speed": 0.8
+			},
+			{
+				"id": "corridor",
+				"strength": 0.5,
+				"speed": 0.8
+			},
+			{
+				"id": "trails",
+				"strength": 0.85,
+				"palette": "molten"
+			},
+			{
+				"id": "lean",
+				"strength": 0.45,
+				"speed": 0.6
+			},
+			{
+				"id": "depthpulse",
+				"strength": 0.55
+			}
+		]
+	},
+	{
+		"id": "maui",
+		"name": "Maui Wowie",
+		"wild": false,
+		"text": "Pineapple, salt and a long way up. You jump two and a half times as high",
+		"body": {
+			"sway": 0.2,
+			"slow": 0,
+			"heart": 1.1,
+			"leap": 2.5
+		},
+		"fx": [
+			{
+				"id": "liquid",
+				"strength": 0.55,
+				"speed": 0.6
+			},
+			{
+				"id": "flow",
+				"strength": 0.9,
+				"speed": 0.7
+			},
+			{
+				"id": "ripple",
+				"strength": 0.45,
+				"speed": 0.6
+			},
+			{
+				"id": "gradientmap",
+				"strength": 0.42,
+				"palette": "reef"
+			},
+			{
+				"id": "halo",
+				"strength": 1,
+				"palette": "reef"
+			},
+			{
+				"id": "rainbow",
+				"strength": 0.4,
+				"palette": "reef",
+				"speed": 0.6
+			}
+		]
+	},
+	{
+		"id": "haze",
+		"name": "Amnesia Haze",
+		"wild": false,
+		"text": "What were you doing? They’ve forgotten too. Police lose track of you three times as fast",
+		"body": {
+			"sway": 0.4,
+			"slow": 0.1,
+			"lids": 0.3,
+			"calm": 3
+		},
+		"fx": [
+			{
+				"id": "ghost",
+				"strength": 0.9,
+				"speed": 0.4
+			},
+			{
+				"id": "afterimage",
+				"strength": 0.9
+			},
+			{
+				"id": "halo",
+				"strength": 1.05,
+				"palette": "pastel"
+			},
+			{
+				"id": "saturation",
+				"strength": 0.5,
+				"speed": 0.3
+			},
+			{
+				"id": "feedback",
+				"strength": 0.2,
+				"palette": "pastel"
+			}
+		]
+	},
+	{
+		"id": "cheese",
+		"name": "Cheese",
+		"wild": false,
+		"text": "Smells exactly like it. You’re starving, and food heals you three times as much",
+		"body": {
+			"sway": 0.3,
+			"slow": 0.1,
+			"lids": 0.35,
+			"wiggle": 0.15,
+			"food": 3
+		},
+		"fx": [
+			{
+				"id": "scale",
+				"strength": 0.5,
+				"speed": 0.6
+			},
+			{
+				"id": "tessellate",
+				"strength": 0.55,
+				"palette": "lemon"
+			},
+			{
+				"id": "cells",
+				"strength": 0.55,
+				"palette": "lemon"
+			},
+			{
+				"id": "morphobj",
+				"strength": 0.5,
+				"speed": 0.6
+			},
+			{
+				"id": "posterize",
+				"strength": 0.2,
+				"speed": 0.3
+			}
+		]
+	},
+	{
+		"id": "glasseye",
+		"name": "Glass Eye",
+		"wild": false,
+		"text": "You can’t stop looking, and walls don’t help them. You see people through anything",
+		"body": {
+			"sway": 0.15,
+			"slow": 0.05,
+			"heart": 1.2,
+			"sight": 1
+		},
+		"fx": [
+			{
+				"id": "outline",
+				"strength": 0.6,
+				"palette": "xray"
+			},
+			{
+				"id": "lattice",
+				"strength": 0.45,
+				"palette": "xray",
+				"speed": 0.5
+			},
+			{
+				"id": "aberration",
+				"strength": 0.55
+			},
+			{
+				"id": "recursion",
+				"strength": 0.35,
+				"palette": "abyss",
+				"speed": 0.4
+			},
+			{
+				"id": "impshadow",
+				"strength": 0.4,
+				"speed": 0.4
+			}
+		]
+	},
+	{
+		"id": "tuesday",
+		"name": "Red Tuesday",
+		"wild": false,
+		"text": "It’s that kind of day. Your guns hit 50% harder",
+		"body": {
+			"sway": 0.2,
+			"slow": -0.02,
+			"heart": 1.6,
+			"gun": 1.5
+		},
+		"fx": [
+			{
+				"id": "pulse",
+				"strength": 0.7,
+				"palette": "molten",
+				"speed": 1.3
+			},
+			{
+				"id": "zones",
+				"strength": 0.4
+			},
+			{
+				"id": "gradientmap",
+				"strength": 0.42,
+				"palette": "molten"
+			},
+			{
+				"id": "twist",
+				"strength": 0.28,
+				"speed": 0.5
+			},
+			{
+				"id": "impossible",
+				"strength": 0.3,
+				"palette": "molten"
+			}
+		]
+	},
+	{
+		"id": "nightjar",
+		"name": "Nightjar",
+		"wild": true,
+		"text": "It only opens in the dark, and then you can see in it",
+		"body": {
+			"sway": 0.25,
+			"slow": 0.12,
+			"lids": 0.15
+		},
+		"fx": [
+			{
+				"id": "nightvis",
+				"strength": 0.3
+			},
+			{
+				"id": "halo",
+				"strength": 0.8,
+				"palette": "aurora"
+			},
+			{
+				"id": "biolum",
+				"strength": 0.8,
+				"palette": "aurora"
+			},
+			{
+				"id": "outline",
+				"strength": 0.22,
+				"palette": "aurora"
+			},
+			{
+				"id": "trails",
+				"strength": 0.45,
+				"palette": "aurora"
+			}
+		]
+	},
+	{
+		"id": "porch",
+		"name": "Porchlight",
+		"wild": true,
+		"text": "Everything has a light on inside it",
+		"body": {
+			"sway": 0.3,
+			"slow": 0.05,
+			"heal": 1
+		},
+		"fx": [
+			{
+				"id": "halo",
+				"strength": 1.3,
+				"palette": "molten"
+			},
+			{
+				"id": "biolum",
+				"strength": 1,
+				"palette": "molten"
+			},
+			{
+				"id": "vibrance",
+				"strength": 0.8
+			},
+			{
+				"id": "breathe",
+				"strength": 0.35,
+				"speed": 0.6
+			},
+			{
+				"id": "cells",
+				"strength": 0.3,
+				"palette": "molten"
+			}
+		]
+	},
+	{
+		"id": "hush",
+		"name": "Hush",
+		"wild": true,
+		"text": "The room turns down. People take less notice of the noise you make",
+		"body": {
+			"sway": 0.2,
+			"slow": 0.22,
+			"lids": 0.3,
+			"heart": 0.85,
+			"quiet": 0.35
+		},
+		"fx": [
+			{
+				"id": "saturation",
+				"strength": 0.6,
+				"speed": 0.3
+			},
+			{
+				"id": "slowmo",
+				"strength": 0.5
+			},
+			{
+				"id": "gradientmap",
+				"strength": 0.5,
+				"palette": "pastel"
+			},
+			{
+				"id": "halo",
+				"strength": 1,
+				"palette": "pastel"
+			},
+			{
+				"id": "breathe",
+				"strength": 0.3,
+				"speed": 0.3
+			},
+			{
+				"id": "layers",
+				"strength": 0.25,
+				"palette": "pastel",
+				"speed": 0.4
+			}
+		]
+	}
+]

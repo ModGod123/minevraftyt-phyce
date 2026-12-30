@@ -1,9 +1,9 @@
 {
 	"schemaVersion": 1,
-	"id": "phyce_dealer",
+	"id": "phyce",
 	"version": "${version}",
-	"name": "PHYCE: Dealer",
-	"description": "The Dealer Mode story of PHYCE, told in Minecraft.",
+	"name": "PHYCE",
+	"description": "PHYCE, told in Minecraft.",
 	"authors": [
 		"ModGod123"
 	],
@@ -14,15 +14,15 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"dev.phyce.dealer.DealerMod"
+			"dev.phyce.Phyce"
 		],
 		"client": [
-			"dev.phyce.dealer.client.DealerClient"
+			"dev.phyce.client.PhyceClient"
 		]
 	},
 	"mixins": [
 		{
-			"config": "phyce_dealer.client.mixins.json",
+			"config": "phyce.client.mixins.json",
 			"environment": "client"
 		}
 	],

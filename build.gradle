@@ -6,7 +6,7 @@ loom {
 	splitEnvironmentSourceSets()
 
 	mods {
-		"phyce_dealer" {
+		"phyce" {
 			sourceSet sourceSets.main
 			sourceSet sourceSets.client
 		}
@@ -17,7 +17,7 @@ loom {
 fabricApi {
 	configureTests {
 		createSourceSet = true
-		modId = "phyce_dealer_test"
+		modId = "phyce_test"
 		enableGameTests = false
 	}
 }

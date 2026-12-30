@@ -1,0 +1,373 @@
+[
+	{
+		"id": "bat",
+		"name": "Baseball bat",
+		"kind": "melee",
+		"details": "blunt 26, pace 0.62",
+		"text": "Knocks people off their feet"
+	},
+	{
+		"id": "knife",
+		"name": "Knife",
+		"kind": "melee",
+		"details": "blade 38, pace 0.4",
+		"text": "Fast and quiet"
+	},
+	{
+		"id": "machete",
+		"name": "Machete",
+		"kind": "melee",
+		"details": "blade 62, pace 0.55",
+		"text": "Takes more than a slice"
+	},
+	{
+		"id": "grenade",
+		"name": "Grenade",
+		"kind": "throw",
+		"details": "",
+		"text": ""
+	},
+	{
+		"id": "molotov",
+		"name": "Molotov",
+		"kind": "throw",
+		"details": "fire",
+		"text": "Sets the ground alight for a while"
+	},
+	{
+		"id": "cigarette",
+		"name": "Cigarette",
+		"kind": "smoke",
+		"details": "puffs 6",
+		"text": ""
+	},
+	{
+		"id": "joint",
+		"name": "Joint",
+		"kind": "smoke",
+		"details": "puffs 5",
+		"text": ""
+	},
+	{
+		"id": "blunt",
+		"name": "Blunt",
+		"kind": "smoke",
+		"details": "puffs 6",
+		"text": ""
+	},
+	{
+		"id": "cigar",
+		"name": "Cigar",
+		"kind": "smoke",
+		"details": "puffs 9, gain 1.6, acts as cigarette",
+		"text": "A long, slow smoke"
+	},
+	{
+		"id": "vape",
+		"name": "Vape",
+		"kind": "smoke",
+		"details": "puffs 1, gain 0.8, cloud 2.4, forever, acts as cigarette",
+		"text": "Huge sweet clouds"
+	},
+	{
+		"id": "yart",
+		"name": "Yart, box battery",
+		"kind": "smoke",
+		"details": "puffs 1, forever, yart, acts as joint",
+		"text": "A slim block with a fire button, a screen and a key each way for the heat. Screw a weed cart into the top"
+	},
+	{
+		"id": "yartpen",
+		"name": "Yart, pen battery",
+		"kind": "smoke",
+		"details": "puffs 1, forever, yart, acts as joint",
+		"text": "A slim tube with one button. Screw a weed cart into the top and click for a pull"
+	},
+	{
+		"id": "cart",
+		"name": "Weed cart",
+		"kind": "cart",
+		"details": "",
+		"text": "A glass cart of oil. It has the effects of the strain it was made from"
+	},
+	{
+		"id": "pipe",
+		"name": "Glass pipe",
+		"kind": "smoke",
+		"details": "puffs 1, gain 0.4, forever, acts as joint",
+		"text": "One small bowl at a time"
+	},
+	{
+		"id": "papers",
+		"name": "Rolling kit",
+		"kind": "roll",
+		"details": "",
+		"text": "Papers, tray and enough for a joint each time"
+	},
+	{
+		"id": "bong",
+		"name": "Bong",
+		"kind": "bong",
+		"details": "dose 0.42, acts as joint",
+		"text": "Never runs out"
+	},
+	{
+		"id": "brownie",
+		"name": "Brownie",
+		"kind": "eat",
+		"details": "slow 1.8, acts as blunt",
+		"text": "Slow to arrive, long to leave"
+	},
+	{
+		"id": "tea",
+		"name": "Shroom tea",
+		"kind": "eat",
+		"details": "slow 0.6, acts as shrooms",
+		"text": "Shrooms, but faster and gentler"
+	},
+	{
+		"id": "pill",
+		"name": "Pill",
+		"kind": "eat",
+		"details": "",
+		"text": ""
+	},
+	{
+		"id": "lsd",
+		"name": "LSD tab",
+		"kind": "eat",
+		"details": "",
+		"text": ""
+	},
+	{
+		"id": "shrooms",
+		"name": "Shrooms",
+		"kind": "eat",
+		"details": "",
+		"text": ""
+	},
+	{
+		"id": "dmt",
+		"name": "DMT",
+		"kind": "smoke",
+		"details": "puffs 2, gain 1, glass",
+		"text": "Ten minutes that feel like a year somewhere else"
+	},
+	{
+		"id": "meth",
+		"name": "Crystal",
+		"kind": "smoke",
+		"details": "puffs 4, glass",
+		"text": "Fast, bright and jagged. The crash is not kind."
+	},
+	{
+		"id": "coke",
+		"name": "Cocaine",
+		"kind": "eat",
+		"details": "snort",
+		"text": "Loud confidence that keeps its hand out for more"
+	},
+	{
+		"id": "ketamine",
+		"name": "Ketamine",
+		"kind": "eat",
+		"details": "snort",
+		"text": "The room walks away from you"
+	},
+	{
+		"id": "down",
+		"name": "Down",
+		"kind": "eat",
+		"details": "snort",
+		"text": "Heavy, warm and very easy to not wake up from"
+	},
+	{
+		"id": "fent",
+		"name": "Fentanyl",
+		"kind": "eat",
+		"details": "",
+		"text": "A pressed blue pill. One can stop your breathing."
+	},
+	{
+		"id": "bars",
+		"name": "Bars",
+		"kind": "eat",
+		"details": "",
+		"text": "Smooths everything flat, memory included"
+	},
+	{
+		"id": "lean",
+		"name": "Lean",
+		"kind": "eat",
+		"details": "",
+		"text": "Slow purple syrup"
+	},
+	{
+		"id": "nitrous",
+		"name": "Nitrous balloon",
+		"kind": "eat",
+		"details": "snort",
+		"text": "Thirty seconds of wah-wah-wah"
+	},
+	{
+		"id": "mescaline",
+		"name": "Cactus",
+		"kind": "eat",
+		"details": "",
+		"text": "Bitter, long and full of light"
+	},
+	{
+		"id": "study",
+		"name": "Study pills",
+		"kind": "eat",
+		"details": "",
+		"text": "Locked in. Everything you earn is doubled until they wear off."
+	},
+	{
+		"id": "twocb",
+		"name": "2C-B",
+		"kind": "eat",
+		"details": "",
+		"text": "Neon edges, giggles and very deep carpets"
+	},
+	{
+		"id": "opium",
+		"name": "Opium",
+		"kind": "smoke",
+		"details": "puffs 3, gain 1, glass",
+		"text": "Old, sweet and in no hurry at all"
+	},
+	{
+		"id": "crack",
+		"name": "Crack",
+		"kind": "smoke",
+		"details": "puffs 2, gain 1, glass",
+		"text": "Ninety seconds of being the most important person alive"
+	},
+	{
+		"id": "pcp",
+		"name": "PCP",
+		"kind": "eat",
+		"details": "",
+		"text": "You stop feeling hits. You also stop making good decisions."
+	},
+	{
+		"id": "salvia",
+		"name": "Salvia",
+		"kind": "smoke",
+		"details": "puffs 1, gain 1, glass",
+		"text": "You may briefly become a piece of furniture"
+	},
+	{
+		"id": "gummies",
+		"name": "Weed gummies",
+		"kind": "eat",
+		"details": "slow 1.5, acts as joint",
+		"text": "Fruit flavored, and stronger than the bag says"
+	},
+	{
+		"id": "beer",
+		"name": "Beer",
+		"kind": "eat",
+		"details": "amount 0.42, acts as booze",
+		"text": "Cold. One is fine. Six is a story."
+	},
+	{
+		"id": "wine",
+		"name": "Red wine",
+		"kind": "eat",
+		"details": "amount 0.7, acts as booze",
+		"text": "With a screw cap, and proud of it"
+	},
+	{
+		"id": "whiskey",
+		"name": "Whiskey",
+		"kind": "eat",
+		"details": "amount 1, acts as booze",
+		"text": "Warm all the way down"
+	},
+	{
+		"id": "energy",
+		"name": "Energy drink",
+		"kind": "eat",
+		"details": "",
+		"text": "You run a little faster and blink a little less"
+	},
+	{
+		"id": "soda",
+		"name": "Soda",
+		"kind": "eat",
+		"details": "heal 15",
+		"text": "Fizzy. Gives back a little health."
+	},
+	{
+		"id": "nightjar",
+		"name": "Nightjar",
+		"kind": "eat",
+		"details": "amount 0.55, snort, acts as joint, strain nightjar",
+		"text": "A bag of black-green leaf. Open it and breathe in, or roll it up"
+	},
+	{
+		"id": "nightroll",
+		"name": "Night roll",
+		"kind": "smoke",
+		"details": "puffs 7, gain 1.15, acts as joint, strain nightjar",
+		"text": "Nightjar, rolled in its own leaf. Worth more than the bag it came from"
+	},
+	{
+		"id": "porch",
+		"name": "Porchlight",
+		"kind": "eat",
+		"details": "amount 0.9, acts as shrooms, strain porch",
+		"text": "A small orange cap that is still switched on"
+	},
+	{
+		"id": "hush",
+		"name": "Hush",
+		"kind": "eat",
+		"details": "amount 0.9, acts as joint, strain hush",
+		"text": "A boiled sweet. One, and the room turns down"
+	},
+	{
+		"id": "chips",
+		"name": "Chips",
+		"kind": "eat",
+		"details": "heal 20",
+		"text": "Mostly air. Gives back some health."
+	},
+	{
+		"id": "sandwich",
+		"name": "Sandwich",
+		"kind": "eat",
+		"details": "heal 45",
+		"text": "From the back of the fridge. Gives back plenty of health."
+	},
+	{
+		"id": "lomein",
+		"name": "Lo mein",
+		"kind": "meal",
+		"details": "heal 70",
+		"text": "Noodles in a folded box, with chopsticks. Five bites."
+	},
+	{
+		"id": "orange",
+		"name": "Orange chicken",
+		"kind": "meal",
+		"details": "heal 80",
+		"text": "Sticky, crisp and very orange. Five bites."
+	},
+	{
+		"id": "friedrice",
+		"name": "Fried rice",
+		"kind": "meal",
+		"details": "heal 60",
+		"text": "Egg, peas and three good shrimp. Five bites."
+	},
+	{
+		"id": "naloxone",
+		"name": "Naloxone",
+		"kind": "eat",
+		"details": "cure",
+		"text": "A nose spray that reverses an opioid overdose"
+	}
+]

@@ -1,0 +1,573 @@
+{
+	"shops": [
+		{
+			"id": "corner",
+			"signs": [
+				"CORNER STORE",
+				"24 HR MARKET"
+			],
+			"color": "#1f8a5b",
+			"shelves": [
+				{
+					"name": "From the shelves",
+					"goods": [
+						{
+							"name": "Soda",
+							"price": 2,
+							"n": 1
+						},
+						{
+							"name": "Energy drink",
+							"price": 4,
+							"n": 1
+						},
+						{
+							"name": "Chips",
+							"price": 3,
+							"n": 1
+						},
+						{
+							"name": "Sandwich",
+							"price": 7,
+							"n": 1
+						},
+						{
+							"name": "Beer",
+							"price": 4,
+							"n": 1
+						}
+					]
+				},
+				{
+					"name": "Behind the counter",
+					"goods": [
+						{
+							"name": "Cigarette",
+							"price": 9,
+							"n": 10
+						},
+						{
+							"name": "Cigar",
+							"price": 8,
+							"n": 1
+						},
+						{
+							"name": "Rolling kit",
+							"price": 6,
+							"n": 1
+						},
+						{
+							"name": "Vape",
+							"price": 25,
+							"n": 1
+						},
+						{
+							"name": "Weed gummies",
+							"price": 12,
+							"n": 2
+						}
+					]
+				},
+				{
+					"name": "Under the counter",
+					"goods": [
+						{
+							"name": "Study pills",
+							"price": 20,
+							"n": 2
+						},
+						{
+							"name": "Naloxone",
+							"price": 15,
+							"n": 1
+						},
+						{
+							"name": "Baseball bat",
+							"price": 20,
+							"n": 1
+						},
+						{
+							"name": "Knife",
+							"price": 18,
+							"n": 1
+						}
+					]
+				},
+				{
+					"name": "Yarts",
+					"goods": [
+						{
+							"name": "Yart, box battery",
+							"price": 45,
+							"n": 1
+						},
+						{
+							"name": "Yart, pen battery",
+							"price": 20,
+							"n": 1
+						},
+						{
+							"name": "Blue Dream cart",
+							"price": 25,
+							"n": 1
+						},
+						{
+							"name": "OG Kush cart",
+							"price": 25,
+							"n": 1
+						},
+						{
+							"name": "Lemon Fog cart",
+							"price": 25,
+							"n": 1
+						},
+						{
+							"name": "Sour Diesel cart",
+							"price": 25,
+							"n": 1
+						},
+						{
+							"name": "Pineapple Express cart",
+							"price": 25,
+							"n": 1
+						},
+						{
+							"name": "Cheese cart",
+							"price": 25,
+							"n": 1
+						}
+					]
+				}
+			],
+			"doors": [
+				[
+					-66,
+					71
+				],
+				[
+					109,
+					68
+				],
+				[
+					-65,
+					-118
+				],
+				[
+					34,
+					229
+				],
+				[
+					164,
+					-116
+				],
+				[
+					-219,
+					-34
+				],
+				[
+					-164,
+					216
+				],
+				[
+					284,
+					36
+				],
+				[
+					206,
+					236
+				],
+				[
+					32,
+					-264
+				],
+				[
+					-192,
+					-236
+				],
+				[
+					-36,
+					384
+				]
+			]
+		},
+		{
+			"id": "liquor",
+			"signs": [
+				"LIQUOR",
+				"BOTTLE SHOP"
+			],
+			"color": "#a3202c",
+			"shelves": [
+				{
+					"name": "Bottles",
+					"goods": [
+						{
+							"name": "Beer",
+							"price": 4,
+							"n": 1
+						},
+						{
+							"name": "Red wine",
+							"price": 12,
+							"n": 1
+						},
+						{
+							"name": "Whiskey",
+							"price": 22,
+							"n": 1
+						},
+						{
+							"name": "Energy drink",
+							"price": 4,
+							"n": 1
+						}
+					]
+				},
+				{
+					"name": "Smokes",
+					"goods": [
+						{
+							"name": "Cigarette",
+							"price": 9,
+							"n": 10
+						},
+						{
+							"name": "Cigar",
+							"price": 8,
+							"n": 1
+						},
+						{
+							"name": "Blunt",
+							"price": 10,
+							"n": 1
+						},
+						{
+							"name": "Glass pipe",
+							"price": 14,
+							"n": 1
+						},
+						{
+							"name": "Yart, pen battery",
+							"price": 20,
+							"n": 1
+						}
+					]
+				},
+				{
+					"name": "Carts",
+					"goods": [
+						{
+							"name": "Northern Lights cart",
+							"price": 25,
+							"n": 1
+						},
+						{
+							"name": "Granddaddy Purple cart",
+							"price": 25,
+							"n": 1
+						},
+						{
+							"name": "White Widow cart",
+							"price": 25,
+							"n": 1
+						},
+						{
+							"name": "Old Couch cart",
+							"price": 25,
+							"n": 1
+						},
+						{
+							"name": "Maui Wowie cart",
+							"price": 25,
+							"n": 1
+						},
+						{
+							"name": "Acapulco Gold cart",
+							"price": 25,
+							"n": 1
+						}
+					]
+				},
+				{
+					"name": "Ask quietly",
+					"goods": [
+						{
+							"name": "Nitrous balloon",
+							"price": 6,
+							"n": 3
+						},
+						{
+							"name": "Molotov",
+							"price": 15,
+							"n": 1
+						},
+						{
+							"name": "Stun gun",
+							"price": 60,
+							"n": 1
+						},
+						{
+							"name": "Sawn-off",
+							"price": 120,
+							"n": 1
+						}
+					]
+				}
+			],
+			"doors": [
+				[
+					-66,
+					119
+				],
+				[
+					-65,
+					-73
+				],
+				[
+					166,
+					71
+				],
+				[
+					105,
+					-164
+				],
+				[
+					-234,
+					29
+				],
+				[
+					92,
+					264
+				],
+				[
+					-219,
+					236
+				],
+				[
+					-234,
+					-168
+				],
+				[
+					300,
+					-64
+				]
+			]
+		},
+		{
+			"id": "wok",
+			"signs": [
+				"LUCKY CARTON",
+				"NIGHT NOODLES"
+			],
+			"color": "#b3121f",
+			"shelves": [
+				{
+					"name": "From the wok, boxed to go",
+					"goods": [
+						{
+							"name": "Lo mein",
+							"price": 11,
+							"n": 1
+						},
+						{
+							"name": "Orange chicken",
+							"price": 13,
+							"n": 1
+						},
+						{
+							"name": "Fried rice",
+							"price": 9,
+							"n": 1
+						}
+					]
+				},
+				{
+					"name": "Cold drinks",
+					"goods": [
+						{
+							"name": "Soda",
+							"price": 2,
+							"n": 1
+						},
+						{
+							"name": "Beer",
+							"price": 4,
+							"n": 1
+						},
+						{
+							"name": "Energy drink",
+							"price": 4,
+							"n": 1
+						}
+					]
+				}
+			],
+			"doors": [
+				[
+					-119,
+					66
+				],
+				[
+					109,
+					132
+				],
+				[
+					164,
+					-68
+				],
+				[
+					-16,
+					-164
+				],
+				[
+					-68,
+					264
+				],
+				[
+					-236,
+					-108
+				],
+				[
+					329,
+					64
+				],
+				[
+					164,
+					332
+				]
+			]
+		}
+	],
+	"dealers": {
+		"names": [
+			"Half-Moon",
+			"Teeth",
+			"Uncle Static",
+			"Slim",
+			"The Dentist",
+			"Quarters",
+			"Mothman",
+			"Lefty",
+			"Cousin Ray",
+			"Nine Lives",
+			"Wet Paul",
+			"Sundial"
+		],
+		"nineOf": [
+			{
+				"name": "Cocaine",
+				"price": 30,
+				"n": 1
+			},
+			{
+				"name": "Crack",
+				"price": 20,
+				"n": 1
+			},
+			{
+				"name": "Crystal",
+				"price": 25,
+				"n": 1
+			},
+			{
+				"name": "Down",
+				"price": 25,
+				"n": 1
+			},
+			{
+				"name": "Fentanyl",
+				"price": 15,
+				"n": 1
+			},
+			{
+				"name": "PCP",
+				"price": 25,
+				"n": 1
+			},
+			{
+				"name": "Opium",
+				"price": 30,
+				"n": 1
+			},
+			{
+				"name": "Ketamine",
+				"price": 25,
+				"n": 1
+			},
+			{
+				"name": "DMT",
+				"price": 35,
+				"n": 1
+			},
+			{
+				"name": "Bars",
+				"price": 12,
+				"n": 2
+			},
+			{
+				"name": "Lean",
+				"price": 15,
+				"n": 1
+			},
+			{
+				"name": "Study pills",
+				"price": 18,
+				"n": 2
+			},
+			{
+				"name": "2C-B",
+				"price": 15,
+				"n": 1
+			},
+			{
+				"name": "Salvia",
+				"price": 14,
+				"n": 1
+			},
+			{
+				"name": "LSD tab",
+				"price": 12,
+				"n": 2
+			},
+			{
+				"name": "Pill",
+				"price": 10,
+				"n": 2
+			}
+		],
+		"threeOf": [
+			{
+				"name": "Pistol",
+				"price": 90,
+				"n": 1
+			},
+			{
+				"name": "SMG",
+				"price": 220,
+				"n": 1
+			},
+			{
+				"name": "Revolver",
+				"price": 160,
+				"n": 1
+			},
+			{
+				"name": "Machete",
+				"price": 35,
+				"n": 1
+			},
+			{
+				"name": "Grenade",
+				"price": 40,
+				"n": 2
+			},
+			{
+				"name": "Naloxone",
+				"price": 10,
+				"n": 1
+			}
+		],
+		"carts": 5,
+		"cartPrice": 14
+	}
+}

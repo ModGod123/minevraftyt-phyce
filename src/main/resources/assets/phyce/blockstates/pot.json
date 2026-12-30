@@ -1,0 +1,46 @@
+{
+	"variants": {
+		"dry=false,stage=0": {
+			"model": "phyce:block/pot_0"
+		},
+		"dry=true,stage=0": {
+			"model": "phyce:block/pot_0"
+		},
+		"dry=false,stage=1": {
+			"model": "phyce:block/pot_1"
+		},
+		"dry=true,stage=1": {
+			"model": "phyce:block/pot_1_dry"
+		},
+		"dry=false,stage=2": {
+			"model": "phyce:block/pot_2"
+		},
+		"dry=true,stage=2": {
+			"model": "phyce:block/pot_2_dry"
+		},
+		"dry=false,stage=3": {
+			"model": "phyce:block/pot_3"
+		},
+		"dry=true,stage=3": {
+			"model": "phyce:block/pot_3_dry"
+		},
+		"dry=false,stage=4": {
+			"model": "phyce:block/pot_4"
+		},
+		"dry=true,stage=4": {
+			"model": "phyce:block/pot_4_dry"
+		},
+		"dry=false,stage=5": {
+			"model": "phyce:block/pot_5"
+		},
+		"dry=true,stage=5": {
+			"model": "phyce:block/pot_5_dry"
+		},
+		"dry=false,stage=6": {
+			"model": "phyce:block/pot_6"
+		},
+		"dry=true,stage=6": {
+			"model": "phyce:block/pot_6_dry"
+		}
+	}
+}

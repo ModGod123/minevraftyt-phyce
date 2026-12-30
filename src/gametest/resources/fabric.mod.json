@@ -1,8 +1,8 @@
 {
 	"schemaVersion": 1,
-	"id": "phyce_dealer_test",
+	"id": "phyce_test",
 	"version": "1.0.0",
-	"name": "PHYCE: Dealer tests",
+	"name": "PHYCE tests",
 	"environment": "*",
-	"entrypoints": { "fabric-client-gametest": ["dev.phyce.dealer.client.Playthrough"] }
+	"entrypoints": { "fabric-client-gametest": ["dev.phyce.client.Playthrough"] }
 }
