@@ -42,7 +42,7 @@ void main() {
     vec3 w = pos + vec3(CameraBlockPos) - CameraOffset;
     pos += vec3(sin(t * 1.3 + w.x * 0.7 + w.y), 0.4 * sin(t * 1.9 + w.z), cos(t * 1.1 + w.z * 0.8 + w.y)) * 0.025;
 #endif
-    pos = phyce_bend(pos);
+    if (ProjMat[3][3] < 0.5) pos = phyce_bend(pos, vec3(PlaceX.w, PlaceY.w, PlaceZ.w), 1.0);
     gl_Position = ProjMat * ModelViewMat * vec4(pos, 1.0);
     toEye = -pos;
     color = vec4(mix(Color.rgb, Color.rgb * Paint.rgb, Material.a), Color.a);

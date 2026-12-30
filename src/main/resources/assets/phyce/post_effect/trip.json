@@ -1,15 +1,32 @@
 {
 	"targets": {
+		"painted": {},
 		"bent": {},
 		"out": {},
+		"slower": {},
 		"before": {
+			"persistent": true
+		},
+		"slow": {
+			"persistent": true
+		},
+		"e0": {
+			"persistent": true
+		},
+		"e1": {
+			"persistent": true
+		},
+		"e2": {
+			"persistent": true
+		},
+		"e3": {
 			"persistent": true
 		}
 	},
 	"passes": [
 		{
 			"vertex_shader": "minecraft:core/screentriangle",
-			"fragment_shader": "phyce:post/trip",
+			"fragment_shader": "phyce:post/surface",
 			"inputs": [
 				{
 					"sampler_name": "In",
@@ -22,11 +39,28 @@
 					"use_depth_buffer": true
 				}
 			],
+			"output": "painted"
+		},
+		{
+			"vertex_shader": "minecraft:core/screentriangle",
+			"fragment_shader": "phyce:post/screen",
+			"inputs": [
+				{
+					"sampler_name": "In",
+					"target": "painted",
+					"bilinear": true
+				},
+				{
+					"sampler_name": "Depth",
+					"target": "minecraft:main",
+					"use_depth_buffer": true
+				}
+			],
 			"output": "bent"
 		},
 		{
 			"vertex_shader": "minecraft:core/screentriangle",
-			"fragment_shader": "phyce:post/trails",
+			"fragment_shader": "phyce:post/time",
 			"inputs": [
 				{
 					"sampler_name": "In",
@@ -34,7 +68,33 @@
 				},
 				{
 					"sampler_name": "Before",
-					"target": "before"
+					"target": "before",
+					"bilinear": true
+				},
+				{
+					"sampler_name": "Slow",
+					"target": "slow",
+					"bilinear": true
+				},
+				{
+					"sampler_name": "E0",
+					"target": "e0",
+					"bilinear": true
+				},
+				{
+					"sampler_name": "E1",
+					"target": "e1",
+					"bilinear": true
+				},
+				{
+					"sampler_name": "E2",
+					"target": "e2",
+					"bilinear": true
+				},
+				{
+					"sampler_name": "E3",
+					"target": "e3",
+					"bilinear": true
 				}
 			],
 			"output": "out"
@@ -49,6 +109,76 @@
 				}
 			],
 			"output": "before"
+		},
+		{
+			"vertex_shader": "minecraft:core/screentriangle",
+			"fragment_shader": "phyce:post/echo0",
+			"inputs": [
+				{
+					"sampler_name": "In",
+					"target": "bent"
+				}
+			],
+			"output": "e0"
+		},
+		{
+			"vertex_shader": "minecraft:core/screentriangle",
+			"fragment_shader": "phyce:post/echo1",
+			"inputs": [
+				{
+					"sampler_name": "In",
+					"target": "bent"
+				}
+			],
+			"output": "e1"
+		},
+		{
+			"vertex_shader": "minecraft:core/screentriangle",
+			"fragment_shader": "phyce:post/echo2",
+			"inputs": [
+				{
+					"sampler_name": "In",
+					"target": "bent"
+				}
+			],
+			"output": "e2"
+		},
+		{
+			"vertex_shader": "minecraft:core/screentriangle",
+			"fragment_shader": "phyce:post/echo3",
+			"inputs": [
+				{
+					"sampler_name": "In",
+					"target": "bent"
+				}
+			],
+			"output": "e3"
+		},
+		{
+			"vertex_shader": "minecraft:core/screentriangle",
+			"fragment_shader": "phyce:post/slow",
+			"inputs": [
+				{
+					"sampler_name": "In",
+					"target": "bent"
+				},
+				{
+					"sampler_name": "Slow",
+					"target": "slow"
+				}
+			],
+			"output": "slower"
+		},
+		{
+			"vertex_shader": "minecraft:core/screentriangle",
+			"fragment_shader": "phyce:post/copy",
+			"inputs": [
+				{
+					"sampler_name": "In",
+					"target": "slower"
+				}
+			],
+			"output": "slow"
 		},
 		{
 			"vertex_shader": "minecraft:core/screentriangle",

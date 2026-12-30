@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class CameraMixin {
 	@Inject(method = "calculateFov", at = @At("RETURN"), cancellable = true)
 	private void phyce$zoom(float part, CallbackInfoReturnable<Float> cir) {
-		float z = Trigger.zoom(part);
-		if (z != 1) cir.setReturnValue((float) Math.toDegrees(2 * Math.atan(Math.tan(Math.toRadians(cir.getReturnValueF()) / 2) / z)));
+		float z = Trigger.zoom(part), wide = dev.phyce.client.Trip.fov(cir.getReturnValueF());
+		if (z != 1 || wide != cir.getReturnValueF()) cir.setReturnValue((float) Math.toDegrees(2 * Math.atan(Math.tan(Math.toRadians(wide) / 2) / z)));
 	}
 }

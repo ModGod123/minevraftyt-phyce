@@ -67,7 +67,7 @@ public class PhyceClient implements ClientModInitializer {
 	}
 
 	private static void tick(Minecraft m) {
-		if (m.player != null) while (NORMAL.consumeClick()) Trip.normal = !Trip.normal;
+		if (m.player != null) while (NORMAL.consumeClick()) Trip.MIX.normal(!Trip.MIX.normal());
 		if (!here() || m.player == null) return;
 		Hud.tick();
 		if (wanted > -2) { if (wanted < 0) say("resume"); else say("start", "act", wanted); wanted = -2; }
