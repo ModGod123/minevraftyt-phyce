@@ -1,4 +1,4 @@
-"""The police helicopter, assets/phyce/meshes/vehicle/helicopter.glb: the kit has none. Nose along -z, skids at y = 0. Run: python3 tools/helicopter.py"""
+"""The police helicopter, assets/phyce/meshes/hand/helicopter.glb: the kit has none. Nose along -z, skids at y = 0. Run: python3 tools/helicopter.py"""
 import math, sys
 from pathlib import Path
 sys.argv = [sys.argv[0]]
@@ -70,5 +70,5 @@ rotor.p += [(-z, y, x) for x, y, z in base.p]; rotor.c += base.c; rotor.m += bas
 rod(rotor, (0, -0.06, 0), (0, 0.09, 0), 0.15, STEEL, 14)
 tail = Piece("tail", (0.17, 1.86, 5.0)); blade(tail, 0.05, 0.62, 0.012, DARK, (0.8, 0.12, 0.1), False)
 for p in (body, glass, rotor, tail): p.finish(False)
-write(Path(__file__).parent.parent / "src/main/resources/assets/phyce/meshes/vehicle/helicopter.glb", [body, glass, rotor, tail])
+write(Path(__file__).parent.parent / "src/main/resources/assets/phyce/meshes/hand/helicopter.glb", [body, glass, rotor, tail])
 print(sum(len(p.i) for p in (body, glass, rotor, tail)) // 3, "triangles")

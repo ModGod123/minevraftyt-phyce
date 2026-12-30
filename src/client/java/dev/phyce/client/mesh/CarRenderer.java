@@ -98,7 +98,7 @@ public final class CarRenderer extends EntityRenderer<Car, CarRenderer.State> {
 		@Override public void extractRenderState(Chopper h, State s, float part) { super.extractRenderState(h, s, part); s.yaw = h.getYRot(part); }
 		@Override public void submit(State s, PoseStack at, SubmitNodeCollector to, CameraRenderState camera) {
 			at.pushPose(); at.rotate(Axis.YP.rotationDegrees(180 - s.yaw)); at.rotate(Axis.XP.rotationDegrees(-6));
-			Meshes.draw(to, Shape.of("vehicle/helicopter"), at, 0xffffff, s.lightCoords, (p, m) -> { if (p.name().equals("rotor")) m.rotateY(s.ageInTicks * 1.9f); if (p.name().equals("tail")) m.rotateX(s.ageInTicks * 2.3f); return true; });
+			Meshes.draw(to, Shape.of("hand/helicopter"), at, 0xffffff, s.lightCoords, (p, m) -> { if (p.name().equals("rotor")) m.rotateY(s.ageInTicks * 1.9f); if (p.name().equals("tail")) m.rotateX(s.ageInTicks * 2.3f); return true; });
 			// The searchlight's cone, and the pool of light where it lands.
 			to.submitCustomGeometry(at, RenderTypes.entityTranslucentEmissive(SOFT), (p, v) -> { for (int k = 0; k < 12; k++) { double a = k * Math.PI / 6, b = a + Math.PI / 6; float[][] c = {{0, -0.6f, -1.6f}, {0, -0.6f, -1.6f}, {(float) Math.cos(b) * 3.4f, -23, -20 + (float) Math.sin(b) * 3.4f}, {(float) Math.cos(a) * 3.4f, -23, -20 + (float) Math.sin(a) * 3.4f}}; for (int q = 0; q < 4; q++) v.addVertex(p, c[q][0], c[q][1], c[q][2]).setColor(q < 2 ? 0x50fff6d8 : 0x08fff6d8).setUv(0.5f, 0.5f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(LightCoordsUtil.FULL_BRIGHT).setNormal(p, 0, 1, 0); } });
 			at.popPose(); super.submit(s, at, to, camera);
