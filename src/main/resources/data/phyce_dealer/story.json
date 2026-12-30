@@ -1,0 +1,548 @@
+{
+	"shared": [
+		"Odile",
+		"Mr. Sunday",
+		"Nadia Quill",
+		"Inspector Dell",
+		"Go back to the back room",
+		"{}: {} left",
+		"Go to {}",
+		"Take the corner from {}",
+		"Talk to {}",
+		"Talk to {}"
+	],
+	"acts": [
+		{
+			"title": "Marsh Flowers",
+			"about": "A shop that has been shut since spring, and a telephone.",
+			"hour": 19.4,
+			"steps": [
+				[
+					"Not yet. Answer the telephone.",
+					"Marsh Flowers. Shut since spring. Somebody still changes the water in the buckets.",
+					"Answer the telephone",
+					"Answer the telephone",
+					"“You took your time. Is the roof still on? Good. Don’t sit in the chair, the chair’s only for looking at.”",
+					"“I’m by the sea, with my sister, who snores. I am not coming back. So the shop’s yours, and I’ll tell you what the shop is.”",
+					"“Forty years of flowers paid for the string. What paid for the shop is the pot at the back. We call it nightjar. It opens in the dark and people smoke it for the quiet.”",
+					"“You’re making a face. I can hear it.”",
+					"“You were a dealer?”",
+					"“How much quiet?”",
+					"“Enough to hear yourself. Most people only want the one evening of it.”",
+					"“I was a florist with regulars.”",
+					"“There are seeds in the drawer. One pot, press it in with your thumb. Go on. I’ll wait.”"
+				],
+				[
+					"The plant comes first.",
+					"Plant a seed on the bench",
+					"Water it",
+					"“Now leave it alone. That’s the whole trick. Water it when it droops, and don’t stand over it like a policeman.”",
+					"“That first one’s from my own drawer, so it’ll be up in a minute. The rest take their time. If you’re bored, there’s a cot.”",
+					"Let it grow: {}%",
+					"Cut the plant"
+				],
+				[
+					"Trim it first.",
+					"Trim the leaf at the long table",
+					"“Paper bags. Not plastic. Plastic’s for goldfish.”",
+					"“And they sound neat. I can tell from how you’re breathing.”",
+					"“They sound crooked. You’ll get better, or you’ll get cheaper.”",
+					"“You can’t sell to a room. So: three names. Write them in the laptop. It’s on the desk. My sister’s boy set it up, and it comes with you.”"
+				]
+			]
+		},
+		{
+			"title": "Three Names",
+			"about": "Wren, Mr. Pell, and a tram with nobody driving it.",
+			"steps": [
+				[
+					"Sell to the names Odile gave you"
+				],
+				[
+					"“Well? Did you say hello, or did you just hold it out like a parking ticket?”",
+					"“People pay you for the leaf. They come back for the hello. It’s on the laptop, next to each name, how much they like you. I used to do hearts. You do what you want.”",
+					"“Look behind the third photograph from the left. That’s seed money. That’s a joke. It’s also seeds.”",
+					"from behind a photograph",
+					"Go back and plant something"
+				]
+			]
+		},
+		{
+			"title": "A Fifth",
+			"about": "He always knocks. It’s the worst thing about him.",
+			"steps": [
+				[
+					"Three knocks. Then the door opens anyway.",
+					"“Good evening. I’m so sorry about the hour. I’m Mr. Sunday. I was very fond of your grandmother.”",
+					"“I look after the corners. All of them. People who sell on my corners give me a fifth, and in return nothing happens to them.”",
+					"“You’ve sold a little already. Four, I think. To three people.”",
+					"“A fifth of what?”",
+					"“And if I don’t?”",
+					"“Then something happens. I’m told it’s usually the hands.”  He says it the way you’d mention rain.",
+					"“Of all of it. I’m not greedy. I’m consistent.”",
+					"“Two hundred and fifty, to begin. A welcome. I’ll be outside the piano shop when you have it. Don’t get up.”"
+				],
+				[
+					"Have $250 for Mr. Sunday: ${}",
+					"Take it to Mr. Sunday",
+					"Pay Mr. Sunday",
+					"“That isn’t two hundred and fifty. I’ll wait. I’m very good at it.”",
+					"to Mr. Sunday",
+					"He counts it without looking at it.",
+					"“Thank you. You’d be amazed how many people try to be interesting about this part.”",
+					"“Give her my love, when she rings. Tell her I still have the scissors.”"
+				],
+				[
+					"“He said what?”",
+					"It’s the longest you’ve ever heard her not talk.",
+					"“Pay him for now. Never be late, and never be early, early makes him curious. And don’t tell him anything about the old plant.”",
+					"You",
+					"“What old plant?”",
+					"“The one under the sheet. Don’t lift the sheet. How’s the weather?”"
+				]
+			]
+		},
+		{
+			"title": "Porchlights",
+			"about": "Orange, small, and only there if you go at night.",
+			"steps": [
+				[
+					"Tamsin",
+					"“It’s Tamsin, from the tram. Quick, I’m at a red light.”",
+					"“There’s something growing in the park. Little orange caps, all lit up, like somebody left the porch light on. I ate one on my break and the whole number 9 went very, very kind.”",
+					"“They’re only there at night. If you can get me some more, I know four people who’d never ask where from.”"
+				],
+				[
+					"Wait for dark, or sleep until evening",
+					"Pick porchlights in the park: {} of 4"
+				],
+				[
+					"Go back to the park",
+					"Torches, coming through the trees. Somebody else has been eating these.",
+					"“That’s our patch. We named them.”",
+					"See off the pickers"
+				],
+				[
+					"Sell porchlights"
+				]
+			]
+		},
+		{
+			"title": "Papers",
+			"about": "One bag is one evening. Three rolls is three.",
+			"steps": [
+				[
+					"“How much are you getting for a bag? Don’t tell me. I’ll only have to sit down.”",
+					"“You’re selling flour to people who want bread. Roll it. One bag, three rolls, and nobody has ever haggled over a thing that’s already the right shape.”",
+					"“There’s a tray in the middle of the long table. My papers are on it. They’re leaf, not paper. It burns slower and it looks expensive.”"
+				],
+				[
+					"Roll a bag of nightjar at the long table",
+					"You need a bag of nightjar to roll",
+					"“Read me the ends. Tight? Good. My hands were never that good before noon.”",
+					"“Loose at one end. It’s fine. You’ll sell the first ones to people who love you.”",
+					"“And try one yourself. You can’t describe a thing you’ve only ever counted.”"
+				],
+				[
+					"Take the rolls round: {} of 3",
+					"Roll some more nightjar",
+					"Mr. Pell",
+					"“I smoked one on the bench outside the hall. I heard the whole second movement, and nobody was playing.”",
+					"“Whatever you charged me, you were wrong. Forty, for the pair. I’ve left the difference with the lady at the kiosk.”",
+					"the difference"
+				]
+			]
+		},
+		{
+			"title": "The Hearse",
+			"about": "Nadia Quill delivers. Nobody pulls over a hearse.",
+			"steps": [
+				[
+					"“You can’t run a shop on two pots. Ring Nadia. No, she won’t answer. Go and stand near her car. It’s the long one.”",
+					"Find Nadia Quill",
+					"Talk to Nadia",
+					"“You’re Odile’s. You have the eyebrows.”",
+					"“Soil, seed, lamps, sugar. I move it in the coffin. You know how many times I’ve been stopped? People take their hats off.”",
+					"“I’ve one problem tonight. That car’s been reported stolen. It isn’t. It’s a disagreement with my brother.”",
+					"“I’ll drive it.”",
+					"“What’s in the coffin?”",
+					"“Your lamps. A third pot. And a hundredweight of the best soil in the city. It’s from a very good neighborhood.”",
+					"“Get it to your back door before they work out which road you’re on, and it’s all yours.”"
+				],
+				[
+					"Get in the hearse",
+					"Her brother got to it first. Go again.",
+					"Drive the hearse to the back room",
+					"Purple lamps. A third pot. Six seeds. The coffin was empty when she took it back, and she seemed disappointed.",
+					"“You drive like the bereaved. Good.”",
+					"“From now on you order on the laptop and I leave it by the back door. Cash in the bucket with the lilies.”",
+					"“And there are people out there who don’t know your name yet. Pale marks on your map. Give one of them a taste. Free. It’s the only thing I’ve ever seen work.”"
+				],
+				[
+					"Give a taste to people who don’t know you: {} of 2"
+				]
+			]
+		},
+		{
+			"title": "The 14",
+			"about": "A bus driver without a bus, on a corner that isn’t his.",
+			"steps": [
+				[
+					"Earn money",
+					"A voice you don’t know",
+					"“Is this the flower people? They call me Bus. I drove the 14 for nineteen years. I know everybody on it.”",
+					"“I want to sell for you. Only I’m on the corner of Moss Street and I asked the wrong lads, and now I’m sort of not allowed to leave.”"
+				],
+				[
+					"“You came. Nobody comes. Do you know how many times I’ve waited for somebody running, and held the doors?”",
+					"“Here’s how it goes. You bring me bags. I sell them. I keep a fifth. A real fifth, not his kind.”",
+					"“I’ll be here every day. I’m very good at being in the same place.”"
+				],
+				[
+					"Give Bus some bags to sell",
+					"Collect Bus’s first takings, in dollars",
+					"“You’ve an employee. My goodness. Pay him on time and ask about his mother.”",
+					"“But that was one of Mr. Sunday’s corners. You know that. He’ll know it by breakfast.”"
+				]
+			]
+		},
+		{
+			"title": "Loose Change",
+			"about": "Ten people nobody looks at, who see everything.",
+			"steps": [
+				[
+					"Bus",
+					"“Boss, there’s a fella asleep against the wall round from me. Ferris. He wants to know what he can have for what’s in his pocket.”",
+					"“I told him that’s not how prices work. He said that’s exactly how prices work.”",
+					"“You could say no. They’re out there every night, though. They see who goes in where.”",
+					"Sell or give something to people sleeping out: {} of 3",
+					"Make something to sell first"
+				],
+				[
+					"Moth Eddie",
+					"“It’s Eddie. I borrowed a phone. Don’t ask from who.”",
+					"“There’s men in grey jackets going round with a cart. They’re tidying. That’s the word they’re using. Everybody’s blankets, straight in the cart.”",
+					"“They’re at Nell’s now. She’s ninety pounds and she’s got a spoon.”",
+					"Get to Old Nell",
+					"The ones with the cart have come back for it.",
+					"“Mr. Sunday likes his pavements clear.”",
+					"The rest of the grey jackets",
+					"Stop the grey jackets"
+				],
+				[
+					"Talk to Old Nell",
+					"Talk to Old Nell",
+					"Old Nell",
+					"“Sit down, you’re making the place look official.”",
+					"“Odile brought me soup in this. Every Thursday, eleven years. I kept the jar. I’ve been keeping things in it.”",
+					"“Food for your plants. It’s mostly eggshell and spite. And three seeds that fell out of her coat.”",
+					"“That boy with the scissors used to come with her. Emmett. He never could look at us. Some people think it’s catching.”",
+					"4 scoops of plant food, 3 seeds"
+				]
+			]
+		},
+		{
+			"title": "Hush",
+			"about": "Odile’s recipe, and the machine that used to make mints.",
+			"steps": [
+				[
+					"“Not everybody smokes. Half my best customers were choirs. For them I made Hush.”",
+					"“It’s a boiled sweet. Sugar, color, and a syrup of the leaf. Out in the dark behind the long table there’s a candy press. It made mints for a hotel. The hotel is gone. The mints were terrible.”",
+					"“It’s seized. Nadia’s cousin will want a hundred and twenty for the part.”",
+					"Have $120 for the press: ${}",
+					"Fix the candy press",
+					"Fit the new part. $120",
+					"for the part",
+					"It wakes up smelling of mint."
+				],
+				[
+					"You need two bags of nightjar for a pan",
+					"Press a pan of Hush",
+					"“Read me one. What color did you do? No, don’t tell me. It’s pink. It’s always pink the first time.”"
+				],
+				[
+					"Bea",
+					"“I judge cakes. I’ve had sugar from forty countries and I haven’t slept since the regional finals. Odile used to send me a tin.”",
+					"“There’s a woman at the pool who needs one too. She talks to the water. I don’t think it’s talking back.”",
+					"Take Hush to Bea and Mina: {} of 2"
+				]
+			]
+		},
+		{
+			"title": "Somebody Who Can’t Sleep",
+			"about": "He’s a policeman. He’s also very tired.",
+			"steps": [
+				[
+					"Somebody is standing outside the door, not knocking.",
+					"“Dell. Inspector. I’m not here.”",
+					"“I’ve been awake nineteen days. I found one of your sweets in an evidence bag. I ate the evidence.”",
+					"“I slept for eleven hours. I dreamed about a lake. I don’t know any lakes.”",
+					"“I could close this place with a phone call. I would rather have six more.”",
+					"Sell to him",
+					"Show him the door",
+					"from an inspector",
+					"“This is more than I make in a day. That’s a joke. It’s quite close, though.”",
+					"“You’re out? Then I’ll come back. I’ve nothing but time.”",
+					"“That’s fair. That’s what I’d do.”  He doesn’t move. “I’m going to help you anyway. Then you’ll owe me, and I’ll sleep.”",
+					"“Sunday has a friend at the lock-up in the yards. There’s a crate there with your grandmother’s name on it. From before I was born.”",
+					"“I’d want to know what was in that, if I were you. The lads guarding it can’t aim.”"
+				],
+				[
+					"Find the lock-up in the yards",
+					"Deal with the lock-up’s friends",
+					"Open the crate",
+					"Open the crate",
+					"The crate",
+					"A pair of long black scissors, wrapped in a tea towel. A photograph: Odile, young, and a boy of about fifteen holding a cutting in a jam jar.",
+					"On the back, in her writing: Emmett, first week. Good hands. Don’t let him near the sheet."
+				]
+			]
+		},
+		{
+			"title": "Broken Glass",
+			"about": "The door is open. You didn’t leave it open.",
+			"steps": [
+				[
+					"Keep the business going. Sell",
+					"Bus",
+					"“Boss? I’m looking at your shop. From the bus shelter. There’s a lot of people in it and none of them are buying flowers.”"
+				],
+				[
+					"Get back to the shop",
+					"A second car. Same coats.",
+					"“Mr. Sunday says you’re late.”  You aren’t.",
+					"The rest of them",
+					"Clear them out of the shop",
+					"See what’s left",
+					"Soil everywhere. They cut what they could reach. The thing under the sheet hasn’t been touched. They walked around it."
+				],
+				[
+					"“Is it standing? Is the sheet on?”",
+					"“Good. Then they were told not to. He’s still afraid of it.”",
+					"You",
+					"“Who’s Emmett?”",
+					"The line hums. Somebody is snoring, a long way off.",
+					"“He was my stall boy. He swept up. I’ll tell you when I can see your face.”",
+					"“First, take his corners. All of them. A man like that isn’t a person, he’s a route. Break the route.”"
+				]
+			]
+		},
+		{
+			"title": "Nine Lanterns",
+			"about": "The second corner. They have better shoes.",
+			"steps": [
+				[
+					"“You’re the one! I sold umbrellas on this corner in a drought. Forty in a day. You know what they said about it? Nothing. They were too busy holding umbrellas.”",
+					"“I keep a quarter. I’m worth a third.”"
+				],
+				[
+					"Earn money, from both corners and your own two feet",
+					"“I had a fifth. Now I have rather less than a fifth. I’ve been trying to work out what to call it.”",
+					"“I’d like us to meet somewhere quiet. No? No. Well. I’ve sent a car.”"
+				]
+			]
+		},
+		{
+			"title": "Copycat",
+			"about": "Somebody is selling lettuce with your moth on it.",
+			"steps": [
+				[
+					"Keep the business going. Sell",
+					"Cricket",
+					"“Boss, are you selling something called Dayjar?”",
+					"“Because somebody is. Yellow bags. Your moth, only it’s smiling. I bought one. It’s lettuce. It’s been painted.”",
+					"“People are taking it back to *me*. A man threw a salad at me. I want it to stop.”"
+				],
+				[
+					"Cricket’s bike. Three stalls, all over town, and they close when the paint dries.",
+					"They packed up and moved. Go again.",
+					"Burn the lettuce: {} of 3",
+					"Set light to it",
+					"It smells of salad dressing.",
+					"The moth stops smiling.",
+					"Somewhere, a man in a yellow coat puts down his fork.",
+					"“THAT WAS ORGANIC,” says somebody very large.",
+					"The Dayjar company",
+					"from a yellow bag"
+				],
+				[
+					"Cricket",
+					"“A woman just apologized to me. For the salad.”",
+					"“She said she should have known. She said yours never smiled.”"
+				]
+			]
+		},
+		{
+			"title": "He’s Sent a Car",
+			"about": "Several, in fact.",
+			"steps": [
+				[
+					"Get in your car",
+					"Headlights come on behind you. Then more headlights.",
+					"They caught up. Go again.",
+					"Get home. Don’t stop for the men in the road",
+					"They followed you home"
+				],
+				[
+					"“You never sold me anything, so I’m not repaying anything. I’m just talking.”",
+					"“I heard a noise in the district I’m not in.”",
+					"“Harbor Kings have a van. White. It’s got everything Sunday has taken from people this month, by weight. It never leaves the harbor side.”",
+					"“I’m going to be looking the other way tomorrow. It’s where the lake is.”"
+				]
+			]
+		},
+		{
+			"title": "By Weight",
+			"about": "One white van, everybody’s fifth.",
+			"steps": [
+				[
+					"“I’m cold,” says Two-Coat. “I’m always cold. I’ve got two coats on.”",
+					"“Kings never paid me. Three winters. I keep three in ten and I don’t get searched. Nobody wants to. They say it’s like opening a cupboard.”",
+					"“Van’s round the side. Keys are in it. Who’d steal from him?”"
+				],
+				[
+					"Take the white van",
+					"You lost the van. Go again.",
+					"Bring the van home",
+					"under the spare wheel",
+					"Fourteen bags with other people’s handwriting on them. You keep the bags. You write down the names."
+				]
+			]
+		},
+		{
+			"title": "Lights Out",
+			"about": "He can’t find the plants, so he’s turned off the night.",
+			"steps": [
+				[
+					"Everything stops humming at once.",
+					"“I’m looking at a map of the district. One street is dark. Guess whose.”",
+					"“There’s a switch-house in the yards. Four men and a fuse board. Your lamps have maybe ten minutes in them before the leaf starts to turn.”",
+					"“Somebody wrote the order on the back of my hand. I don’t remember it happening. It says: *green sings, blue lies, red waits.*”"
+				],
+				[
+					"The leaf turned. Go again, faster.",
+					"Find the switch-house in the yards",
+					"Deal with the men at the switch-house",
+					"Throw the switches in the right order: {} of 3",
+					"Green sings. Red waits. Blue lies, so blue goes last.",
+					"Throw the {} switch",
+					"It bites. All three handles drop.",
+					"Far off, one street at a time, the windows come back."
+				],
+				[
+					"Bus",
+					"“Boss, the lights are on, so now they can see the door. They’re coming to the door.”",
+					"Hold the shop",
+					"Go outside and hold the shop",
+					"Hold the shop",
+					"out of grey pockets",
+					"“You got the lamps back on? By yourself?”",
+					"She doesn’t say anything for a while. Somebody has stopped snoring.",
+					"“Right,” says Odile. “Right. What time’s the first train.”"
+				]
+			]
+		},
+		{
+			"title": "Under the Sheet",
+			"about": "She came on the early train, with one bag.",
+			"steps": [
+				[
+					"She’s smaller than her voice.",
+					"“You sat in the chair. I can tell. It doesn’t matter.”",
+					"“He was fifteen. Emmett Sunday. He swept up and he had good hands, and he watched. One night he took a cutting from the old plant, and he took my scissors to do it.”",
+					"“It never took. It grows for him, but it doesn’t open. So he can’t make the quiet. He can only charge for it.”",
+					"“Why didn’t you stop him?”",
+					"“He’s been taxing his own mistake.”",
+					"“Forty years. A fifth of everything, because of one bad cutting.”  She almost laughs.",
+					"“I was embarrassed. You’d be surprised what that costs.”",
+					"“Go on, then. Lift the sheet.”",
+					"Lift the sheet",
+					"Lift the sheet",
+					"It’s taller than you. Every flower on it is open. The room goes so quiet you can hear the street stop.",
+					"“We call her the Old Lady. She was old when I got her. Take one cutting. With my scissors, please, now that you’ve got them back.”"
+				],
+				[
+					"Free up a pot",
+					"Plant the Old Lady’s cutting",
+					"Look after the cutting: {}%",
+					"Cut it",
+					"Trim it",
+					"“It took,” she says, and sits down in the chair. “Forty years, and it took.”",
+					"“I’m staying at the hotel. Not that hotel. There’s one corner left, and it’s The Violets. After that he’ll have to come out and speak to you himself.”"
+				]
+			]
+		},
+		{
+			"title": "The Last Corner",
+			"about": "The Violets, and a dancing teacher.",
+			"steps": [
+				[
+					"“Stand up straight,” says Miss Pilar. “Better. I taught The Violets to waltz. They were better at this.”",
+					"“I’ll keep a quarter, and I’ll be paid on Fridays. I’ve heard a great deal about Sundays.”"
+				],
+				[
+					"Make more to sell",
+					"Stock all four corners: {} of 4",
+					"For one evening nobody in the city pays anybody a fifth of anything.",
+					"“I had a very nice route.”",
+					"“You’ve met the plant. I can hear it in the line. She’s behind you, isn’t she? She used to do that to me when I swept.”",
+					"“I have a glasshouse at Sallow Farms. I’d like you to see it. Bring her scissors.”"
+				]
+			]
+		},
+		{
+			"title": "The Glasshouse",
+			"about": "Four hundred plants, and not one of them open.",
+			"hour": 23,
+			"steps": [
+				[
+					"Drive out to Sallow Farms",
+					"“They’re only here for the deposit,” he calls from inside. “Do be quick.”",
+					"His people",
+					"“I only ever wanted it to open.”",
+					"“You’re holding them wrong. She never let me hold them.”",
+					"“A fifth! It’s such a small number!”",
+					"“Do you know what it’s like, growing something that hates you?”",
+					"End it with Mr. Sunday"
+				],
+				[
+					"Talk to him",
+					"Talk to Mr. Sunday",
+					"He’s sitting in the doorway of the glasshouse with his hands in his lap. They’re good hands. You can see that.",
+					"“Four hundred. I water them myself. Not one has ever opened. I thought if I had enough money it would stop mattering.”",
+					"“You could light a match. Or you could have the lot. The route, the glass, everyone’s fifth. It’s all in one book. It’s very well kept.”",
+					"“I’d only ask that you decide quickly. It’s nearly Monday.”",
+					"Close the book",
+					"Take the book",
+					"You",
+					"You take her scissors out, and put them in his good hands, and show him where to cut.",
+					"“Oh,” says Emmett. “At the joint. I always went above.”",
+					"“Yes,” he says. “I thought so. It fits very well, doesn’t it? You’ll find people prefer it if you knock.”"
+				]
+			]
+		},
+		{
+			"title": "Monday",
+			"about": "The shop opens at nine.",
+			"hour": 8.8,
+			"steps": [
+				[
+					"Tell Odile",
+					"Talk to Odile",
+					"“You taught him? You taught Emmett?”  She has to hold on to the bench.",
+					"“No more fifths. Bus says people were giving him the extra anyway. He’s bought his mother a hat.”",
+					"“I’m going back to the sea. Ring me when something won’t open. And turn the sign round, it’s nine o’clock.”",
+					"She looks at the book under your arm for a long time.",
+					"“That’s his handwriting. And that’s mine, from before. And there’s a blank page.”",
+					"“I’m going back to the sea. I’ll not ring for a while, I think. You’ll be busy. Sundays, mostly.”",
+					"the first fifth",
+					"left in the lily bucket, no name",
+					"Every Sunday",
+					"Open at Nine",
+					"The corners are yours. So is the knock.",
+					"The corners are yours. Nobody pays a fifth."
+				]
+			]
+		}
+	]
+}
