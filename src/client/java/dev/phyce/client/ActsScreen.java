@@ -26,12 +26,12 @@ public final class ActsScreen extends Screen {
 	@Override
 	protected void init() {
 		save = Save.read(Game.file(folder()), mode);
-		int rows = (mode.words.acts() + 1) / 2, row = Math.min(20, (height - 92) / rows), w = Math.min(190, width / 2 - 14);
+		int columns = mode.words.acts() > 20 ? 3 : 2, rows = (mode.words.acts() + columns - 1) / columns, row = Math.min(20, (height - 92) / rows), w = Math.min(190, (width - 20) / columns - 6);
 		boolean begun = !save.progress.done.isEmpty() || save.progress.act + save.progress.step > 0;
 		addRenderableWidget(Button.builder(Component.literal(begun ? "Go on" : "Begin"), b -> enter(-1)).bounds(width / 2 - 100, 28, 200, 20).build());
 		for (int i = 0; i < mode.words.acts(); i++) {
 			int act = i; boolean open = mode.playable(i, save.progress);
-			Button b = Button.builder(Component.literal((i + 1) + ". " + mode.words.title(i) + (save.progress.done.contains(i) ? "  ✔" : "")), x -> enter(act)).bounds(width / 2 + (i < rows ? -w - 4 : 4), 56 + i % rows * row, w, row - 2).build();
+			Button b = Button.builder(Component.literal((i + 1) + ". " + mode.words.title(i) + (save.progress.done.contains(i) ? "  ✔" : "")), x -> enter(act)).bounds(width / 2 - columns * (w + 6) / 2 + i / rows * (w + 6) + 3, 56 + i % rows * row, w, row - 2).build();
 			b.active = open; addRenderableWidget(b);
 		}
 		addRenderableWidget(Button.builder(Component.translatable("gui.back"), b -> onClose()).bounds(width / 2 - 100, height - 28, 200, 20).build());

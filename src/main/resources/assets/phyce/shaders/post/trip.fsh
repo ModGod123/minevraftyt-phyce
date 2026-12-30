@@ -106,7 +106,7 @@ void main() {
     }
 
     vec4 h = Trip[FX_HUECYCLE];
-    if (h.x > 0.001) c = clamp(mix(c, hue(c, h.y * 0.7 + length(world.xz) * 0.03), min(h.x * 1.3, 1.0)), 0.0, 1.0);
+    if (h.x > 0.001) c = clamp(mix(c, hue(c, h.y * 0.7 + (sky ? 0.0 : length(world.xz) * 0.03) + texCoord.y * 0.8), min(h.x * 1.3, 1.0)), 0.0, 1.0);
     vec4 v = Trip[FX_VIBRANCE];
     if (v.x > 0.001) { float g = dot(c, vec3(0.299, 0.587, 0.114)), most = max(c.r, max(c.g, c.b)), least = min(c.r, min(c.g, c.b)); c = clamp(mix(vec3(g), c, 1.0 + v.x * (1.3 - (most - least))), 0.0, 1.0); }
 

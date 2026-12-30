@@ -37,8 +37,10 @@ public class PhyceClient implements ClientModInitializer {
 		ClientPlayNetworking.registerGlobalReceiver(Msg.TYPE, (msg, context) -> hear(context.client(), msg));
 		ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> { line = null; Hud.clear(); Trip.clear(); });
 		ClientTickEvents.END_CLIENT_TICK.register(PhyceClient::tick);
+		// F would also swap hands. In the mod's worlds its own keys win.
+		ClientTickEvents.START_CLIENT_TICK.register(m -> { if (here()) while (m.options.keySwapOffhand.consumeClick()) {} });
 		HudElementRegistry.addLast(Phyce.id("hud"), Hud::draw);
-		for (var id : new net.minecraft.resources.Identifier[] {VanillaHudElements.HEALTH_BAR, VanillaHudElements.FOOD_BAR, VanillaHudElements.ARMOR_BAR, VanillaHudElements.AIR_BAR, VanillaHudElements.INFO_BAR,
+		for (var id : new net.minecraft.resources.Identifier[] {VanillaHudElements.HEALTH_BAR, VanillaHudElements.FOOD_BAR, VanillaHudElements.ARMOR_BAR, VanillaHudElements.AIR_BAR, VanillaHudElements.MOUNT_HEALTH, VanillaHudElements.INFO_BAR,
 			VanillaHudElements.INFO_BAR_FOREGROUND, VanillaHudElements.EXPERIENCE_LEVEL, VanillaHudElements.HELD_ITEM_TOOLTIP})
 			HudElementRegistry.replaceElement(id, old -> graphics -> { if (!here()) old.extractRenderState(graphics); });
 		HudElementRegistry.replaceElement(VanillaHudElements.HOTBAR, old -> graphics -> { if (!here() || Hud.slots()) old.extractRenderState(graphics); });

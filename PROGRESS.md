@@ -1,30 +1,32 @@
 # Progress
 
-## Done
-- Pack found: Modrinth App instance `phyce`, Minecraft 26.4.1, Fabric loader 0.20.1, no mods installed.
-- `core`: goods, formulas, growth, haggling, orders, street, sellers, heat, sleep, supply, minigame scoring, save format. 41 of the unit tests, including all of Appendix C.
-- `story.json`: every visible string of Appendix A, checked in order and to the character.
-- Project shell from the official Fabric template.
+## Milestone 1, set-up: done
+- [x] Modrinth instance `phyce`: Minecraft 26.4.1, Fabric loader 0.20.1, no mods.
+- [x] The mod loads in the real client.
+- [x] `tools/convert.mjs` turns Appendices A, B and D into data files.
+- [x] `core` passes Appendix E. Data test: 21 guns, 74 items, 24 substances, 21 strains, 42 vehicles, 66 effects, 7 presets, 19 woods, 29 shop doors, 12 dealers. Script test: every line of 29 chapters and 20 acts.
 
-- Milestone 1: the mod loads in the real 26.4.1 client with Fabric API.
-- Milestone 2, act 1 from beginning to end: Dealer button, list of acts, the back room, telephone, dialogue, planting, watering, cutting, the trimming minigame, saving at each step.
-- `Playthrough` plays all of that in a real client with keyboard and mouse. It leaves the minigame halfway, and quits and reloads in the middle of the act.
+## Milestone 2, Story chapter 1: done
+- [x] PHYCE title page with a photosensitivity warning on first start; separate worlds and saves for each mode
+- [x] The park, Mirrow, buying the tab, the walk home, your room, couch, eyes, company, the Host
+- [x] Eleven effects: fractal, mandala, sacred, kaleido, breathe, wallpulse, vibrance, huecycle, aberration, trails, breathetex. N for normal vision
+- [x] Dealer act 1, moved over from the earlier plan
+- [x] Both played by `StoryPlaythrough` and `DealerPlaythrough` in a real client, each with a quit and reload halfway
 
-## Known gaps
-- Sound has not been heard: the test machine has no sound device.
-- Frame rate has not been measured on a real graphics card.
-- The trimming minigame has an automatic test for a careful run and for leaving halfway, not yet for a bad run.
-- Plain art. Milestone 8 is for looks.
+## Next: milestone 3, the city
+What stands now is a first version: streets, blocks, eight wall materials, the park, your house. Still to do: district templates, landmarks, shopfronts, signs, alleys, the exact places of section 7, weather, map, round map, waypoints.
 
-## Next
-Milestone 3: the city.
-
-## Where things are
-- `core/Script`: runs a story step on its own thread, in turns with the game. Use `host` for anything that touches the world.
-- `story/Stage`: the script's `s`. `story/Acts`: the steps. `story/Game`: the open world, prompts and messages.
-- `client/Hud`, `TalkScreen`, `TrimScreen`, `ActsScreen`. One message type, `Msg`, carries everything.
+## Unfinished in what is already there
+- Company in the room only comes when the chapter calls for it; section 13 wants it whenever you are high.
+- Smoke past 30% doesn't get you high by itself yet. Smoking has no animation. Sway, eyelids and the other body effects are not applied.
+- People and plants in pots don't bend with the walls: only the terrain shader does.
+- Editor, presets, flash limiter, comfort settings and sound effects (milestones 4 and 5).
+- The trimming minigame has no test for a bad run.
+- Dealer Mode's shop door doesn't open onto the street yet.
+- Not measured: frame rate on a real graphics card. Not heard: any sound. The test machine has neither.
+- Not tried with Sodium or Iris. They replace the terrain shader, so walls would not bend there.
 
 ## Running the tests
-- `tools/test-core.sh`: core and script tests. Needs a JDK 21 or newer and a Gradle install (`GRADLE_HOME`, default `/opt/gradle`), no network.
-- `./gradlew build`: all unit tests and the jar. Needs Java 25 and network access.
-- `./gradlew runClientGameTest`: the playthrough. Pictures land in `build/run/clientGameTest/screenshots`. Without a screen, put `xvfb-run -a -s "-screen 0 1280x960x24"` in front and install `mesa-vulkan-drivers`.
+- `./gradlew build`: unit tests and the jar. Needs Java 25.
+- `./gradlew runClientGameTest`: both playthroughs, about 6 minutes without a graphics card. Pictures land in `build/run/clientGameTest/screenshots`. Without a screen, put `xvfb-run -a -s "-screen 0 1280x960x24"` in front and install `mesa-vulkan-drivers`.
+- `tools/test-core.sh`: only `core`, without a network. Needs a Gradle install (`GRADLE_HOME`, default `/opt/gradle`).

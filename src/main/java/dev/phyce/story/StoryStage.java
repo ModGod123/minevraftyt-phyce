@@ -30,7 +30,7 @@ final class StoryStage extends Stage {
 	void need(String item, int n) { int short_ = n - st().items.getOrDefault(item, 0); if (short_ > 0) gift(item, short_); }
 
 	/** Waits until the player sits on the couch. */
-	void couch(String goal, Check... also) { goal(goal, Home.COUCH.add(0, 1, 0)); checks = List.of(also); use(Home.COUCH, "Sit down", 1.9); host(g::sit); goal(); }
+	void couch(String goal, Check... also) { goal(goal, Home.COUCH.add(0, 1, 0)); checks = List.of(also); use(Home.COUCH, "Sit down", 2.6); host(g::sit); goal(); }
 
 	void walls(int n) { host(() -> Home.eyes(g.level, n, new Random())); }
 

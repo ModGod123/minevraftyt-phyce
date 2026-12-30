@@ -28,9 +28,9 @@ public final class Home {
 		BlockState door = Blocks.MANGROVE_DOOR.defaultBlockState().setValue(DoorBlock.FACING, Direction.WEST);
 		r.set(-5, 0, 0, door); r.set(-5, 1, 0, door.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER));
 		BlockState seat = Blocks.WOOL_STAIRS.purple().defaultBlockState().setValue(StairBlock.FACING, Direction.NORTH);
-		for (int x = -1; x <= 1; x++) r.set(x, 0, -3, seat);
-		for (int x = -2; x <= 1; x++) for (int z = -2; z <= 1; z++) r.set(x, 0, z, (x == -2 || x == 1 || z == -2 || z == 1) ? Blocks.CARPET.magenta() : Blocks.CARPET.orange());
-		r.set(0, 0, -1, Blocks.DARK_OAK_SLAB); r.set(-1, 0, -1, Blocks.DARK_OAK_SLAB);
+		for (int x = -1; x <= 1; x++) { r.set(x, 0, -2, seat); r.set(x, 0, -3, Blocks.BOOKSHELF); }
+		for (int x = -2; x <= 1; x++) for (int z = -1; z <= 1; z++) r.set(x, 0, z, (x == -2 || x == 1 || z != 0) ? Blocks.CARPET.magenta() : Blocks.CARPET.orange());
+		r.set(0, 0, 0, Blocks.DARK_OAK_SLAB); r.set(-1, 0, 0, Blocks.DARK_OAK_SLAB);
 		r.set(0, 0, 2, Blocks.BARREL); r.set(0, 1, 2, Things.TELEVISION);
 		r.set(3, 0, 2, Blocks.JUKEBOX); r.set(-3, 0, 2, Blocks.NOTE_BLOCK); r.set(2, 0, 2, Blocks.NOTE_BLOCK);
 		r.set(3, 0, -3, Blocks.BOOKSHELF); r.set(3, 1, -3, Blocks.CHISELED_BOOKSHELF.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.WEST)); r.set(3, 0, -2, Blocks.BARREL); r.set(3, 1, -2, Blocks.OCHRE_FROGLIGHT);

@@ -66,7 +66,7 @@ abstract class Hands implements FabricClientGameTest {
 
 	void walk(double x, double z) {
 		in.holdKey(o -> o.keyUp);
-		for (int i = 0; i < 200; i++) {
+		for (int i = 0; i < 700; i++) {
 			if (c.computeOnClient(m -> Math.hypot(m.player.getX() - x, m.player.getZ() - z) < 0.35)) { in.releaseKey(o -> o.keyUp); c.waitTicks(4); return; }
 			c.runOnClient(m -> { m.player.setYRot((float) Math.toDegrees(Math.atan2(-(x - m.player.getX()), z - m.player.getZ()))); m.player.setXRot(0); }); c.waitTick();
 		}
