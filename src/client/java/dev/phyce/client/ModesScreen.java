@@ -31,7 +31,8 @@ final class ModesScreen extends Screen {
 			Button b = Button.builder(Component.literal(s), x -> { if (mode.words != null) minecraft.gui.setScreen(new ActsScreen(this, mode)); else if (mode == Mode.WALK) minecraft.gui.setScreen(new WoodsScreen(this)); else { PhyceClient.wanted = -1; ActsScreen.world(minecraft, mode, this); } }).bounds(width / 2 - 100, y, 200, 20).build();
 			addRenderableWidget(b); y += 24;
 		}
-		addRenderableWidget(Button.builder(Component.translatable("gui.back"), b -> onClose()).bounds(width / 2 - 100, y + 8, 200, 20).build());
+		addRenderableWidget(Button.builder(Component.literal("Dev menu"), b -> minecraft.gui.setScreen(new TitleDevScreen(this))).bounds(width / 2 - 100, y + 8, 98, 20).build());
+		addRenderableWidget(Button.builder(Component.translatable("gui.back"), b -> onClose()).bounds(width / 2 + 2, y + 8, 98, 20).build());
 	}
 
 	@Override public void onClose() { minecraft.gui.setScreen(back); }

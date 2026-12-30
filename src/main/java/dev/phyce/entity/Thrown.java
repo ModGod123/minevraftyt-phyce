@@ -1,6 +1,6 @@
 package dev.phyce.entity;
 
-import dev.phyce.play.Kit;
+import dev.phyce.play.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -31,7 +31,7 @@ public class Thrown extends ThrowableItemProjectile {
 		}
 	}
 
-	private void bang(ServerLevel world, float size) { world.explode(this, getX(), getY() + 0.1, getZ(), size, Level.ExplosionInteraction.NONE); discard(); }
+	private void bang(ServerLevel world, float size) { discard(); Boom.at(world, getOwner(), position().add(0, 0.1, 0), size); }
 
 	@Override protected void onHit(HitResult hit) {
 		if (!(level() instanceof ServerLevel world) || isRemoved()) return;

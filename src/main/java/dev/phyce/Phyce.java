@@ -31,16 +31,17 @@ public class Phyce implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		Things.register(); Kit.register();
+		Things.register(); Kit.register(); Cheats.register();
 		PayloadTypeRegistry.clientboundPlay().register(Msg.TYPE, Msg.CODEC);
 		PayloadTypeRegistry.serverboundPlay().register(Msg.TYPE, Msg.CODEC);
 		ServerLifecycleEvents.SERVER_STARTED.register(Game::open);
 		ServerLifecycleEvents.SERVER_STOPPING.register(server -> { Game.close(); Highs.clear(); Gun.clear(); });
 		ServerPlayerEvents.JOIN.register(player -> { if (Game.now != null) Game.now.join(player); });
 		ServerPlayerEvents.LEAVE.register(player -> { if (Game.now != null) Game.now.leave(player); Highs.forget(player); });
-		ServerTickEvents.END_SERVER_TICK.register(server -> { if (Game.now != null) Game.now.tick(); Highs.tick(server); });
+		ServerTickEvents.END_SERVER_TICK.register(server -> { if (Game.now != null) Game.now.tick(); Highs.tick(server); Cheats.tick(server); });
+		ServerPlayerEvents.AFTER_RESPAWN.register((old, player, alive) -> { if (Game.now != null) Game.now.again(player); });
 		ServerPlayNetworking.registerGlobalReceiver(Msg.TYPE, (msg, context) -> { if (!hand(context.player(), msg) && Game.now != null) Game.now.hear(context.player(), msg); });
-		UseBlockCallback.EVENT.register((player, level, hand, hit) -> isCity(level) && !player.isCreative() ? InteractionResult.FAIL : InteractionResult.PASS);
+		UseBlockCallback.EVENT.register((player, level, hand, hit) -> isCity(level) && Game.telling && !player.isCreative() ? InteractionResult.FAIL : InteractionResult.PASS);
 	}
 
 	/** What the keys of the thing in hand do, in every world. */

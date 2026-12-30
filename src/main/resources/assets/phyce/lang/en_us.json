@@ -19,5 +19,11 @@
 	"key.phyce.last_preset": "Last preset",
 	"key.phyce.weaker": "Weaker hallucination",
 	"key.phyce.stronger": "Stronger hallucination",
-	"key.phyce.random": "Random effects"
+	"key.phyce.random": "Random effects",
+	"key.phyce.menu": "Dev menu",
+	"key.phyce.garage": "Garage",
+	"key.phyce.map": "Map and waypoints",
+	"entity.phyce.folk": "Somebody",
+	"entity.phyce.chopper": "Police helicopter",
+	"entity.phyce.debris": "Car part"
 }

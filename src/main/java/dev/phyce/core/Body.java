@@ -55,20 +55,23 @@ public final class Body {
 	}
 
 	public void tick(double dt) {
-		doses.values().removeIf(d -> { Substance s = ALL.get(d.id); return (d.t += dt) >= s.on + s.hold + s.off; });
+		doses.values().removeIf(d -> { Substance s = ALL.get(d.id); return (d.t += dt / Rules.num("substance." + d.id + ".length")) >= s.on + s.hold + s.off; });
 	}
 
 	private static double level(Dose d) {
 		Substance s = ALL.get(d.id);
-		return d.amount * (d.t < s.on ? d.t / s.on : d.t <= s.on + s.hold ? 1 : 1 - (d.t - s.on - s.hold) / s.off);
+		return d.amount * Rules.num("substance." + d.id + ".strength") * (d.t < s.on ? d.t / s.on : d.t <= s.on + s.hold ? 1 : 1 - (d.t - s.on - s.hold) / s.off);
 	}
 
 	/** How strongly a substance itself is working. One smoked as a flower with a name works mostly through that flower. */
 	public double level(String id) {
 		if (id.equals(pin)) return 1;
 		double sum = 0; for (Dose d : doses.values()) if (d.id.equals(id)) sum += level(d) * (d.strain.isEmpty() ? 1 : 0.25);
-		return Math.min(1, sum);
+		return Math.min(2, sum);
 	}
+
+	/** Full effect at once. */
+	public void now(String id) { take(id, 1); Dose d = doses.get(id); if (d != null) d.t = ALL.get(id).on; }
 
 	public void clear() { doses.clear(); pin = null; }
 	/** Naloxone: opioids stop working, everything else carries on. */

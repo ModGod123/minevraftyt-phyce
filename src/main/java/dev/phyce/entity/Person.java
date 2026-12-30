@@ -39,6 +39,8 @@ public class Person extends Mob {
 	@Override public void tick() { super.tick(); if (!level().isClientSide() && leaving >= 0 && leaving-- == 0) discard(); }
 	@Override public boolean isPushable() { return false; }
 	@Override protected void doPush(Entity other) {}
-	@Override public boolean hurtServer(ServerLevel level, DamageSource source, float amount) { return false; }
+	/** The story's people can't be hurt; the city's can. */
+	protected boolean mortal() { return false; }
+	@Override public boolean hurtServer(ServerLevel level, DamageSource source, float amount) { return mortal() && super.hurtServer(level, source, amount); }
 	@Override public boolean removeWhenFarAway(double distance) { return false; }
 }

@@ -16,8 +16,8 @@ import net.minecraft.client.Minecraft;
 public final class Shape {
 	/** How a piece is drawn. The see-through ones come last. */
 	enum Look { SOLID, LEAVES, LAND, FLOOR, GLASS }
-	/** A piece that can move by itself; x, y, z is where it sits and what it turns about. */
-	public record Piece(Shape shape, String name, float x, float y, float z, Look look, int first, int count, int base) {}
+	/** A piece that can move by itself; x, y, z is where it sits and what it turns about, middle the center of its box from there. */
+	public record Piece(Shape shape, String name, float x, float y, float z, Look look, int first, int count, int base, float[] middle) {}
 
 	static final VertexFormat FORMAT = VertexFormat.builder(0).addAttribute("Position", GpuFormat.RGB32_FLOAT).addAttribute("Color", GpuFormat.RGBA8_UNORM).addAttribute("Normal", GpuFormat.RGBA8_SNORM)
 		.addAttribute("Material", GpuFormat.RGBA8_UNORM).addAttribute("UV0", GpuFormat.RG32_FLOAT).build();
@@ -53,9 +53,10 @@ public final class Shape {
 				v.put(p.colors(), c * 4, 4).put(p.normals(), c * 3, 3).put((byte) 0).put(p.materials(), c * 4, 4);
 				v.putFloat(p.uvs() == null ? 0 : p.uvs()[c * 2]).putFloat(p.uvs() == null ? 0 : p.uvs()[c * 2 + 1]);
 			}
+			float[] lo = {9e9f, 9e9f, 9e9f}, hi = {-9e9f, -9e9f, -9e9f}; for (int c = 0; c < p.positions().length; c++) { lo[c % 3] = Math.min(lo[c % 3], p.positions()[c]); hi[c % 3] = Math.max(hi[c % 3], p.positions()[c]); }
 			for (int at : p.indices()) i.putInt(at);
 			Look look = p.name().equals("land") ? Look.LAND : p.name().equals("floor") ? Look.FLOOR : p.name().startsWith("glass") || p.name().startsWith("oil") ? Look.GLASS : p.uvs() != null ? Look.LEAVES : Look.SOLID;
-			pieces.add(new Piece(this, p.name(), p.x(), p.y(), p.z(), look, first, p.indices().length, base)); base += p.corners(); first += p.indices().length;
+			pieces.add(new Piece(this, p.name(), p.x(), p.y(), p.z(), look, first, p.indices().length, base, new float[] {(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2})); base += p.corners(); first += p.indices().length;
 		}
 		corners = RenderSystem.getDevice().createBuffer(() -> name + " corners", GpuBuffer.USAGE_VERTEX | GpuBuffer.USAGE_COPY_DST, v.flip());
 		indices = RenderSystem.getDevice().createBuffer(() -> name + " indices", GpuBuffer.USAGE_INDEX | GpuBuffer.USAGE_COPY_DST, i.flip());

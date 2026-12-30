@@ -28,6 +28,8 @@ public final class Walk {
 
 	/** The wood chosen on the title page, or -1. */
 	static int first = -1;
+	/** The title page's dev menu: 0.2 to 2. */
+	static double strong = 1;
 	private static boolean on, legs, grounded;
 	private static int start, seen;
 	private static double x, y, z, vx, vy, vz, hour, next, say; public static double walked;
@@ -62,7 +64,7 @@ public final class Walk {
 
 	static void begin(Minecraft m) {
 		if (on || m.player == null) return;
-		on = true; legs = false; start = first < 0 ? LUCK.nextInt(Woods.ALL.size()) : first; seen = -1; z = 0; x = Woods.path(0); y = Woods.hill(x, 0); vx = vy = vz = walked = 0; grounded = true; next = 6; say = 25; cell = Long.MIN_VALUE; voices = new Voices(LUCK); t = 0; last = "";
+		on = true; legs = false; start = first < 0 ? LUCK.nextInt(Woods.ALL.size()) : first; seen = -1; z = 0; x = Woods.path(0); y = Woods.hill(x, 0); vx = vy = vz = walked = 0; grounded = true; next = 6; say = 25; cell = Long.MIN_VALUE; voices = new Voices(LUCK); voices.power = strong; t = 0; last = "";
 		Woods.Wood w = now(); hour = w.hour(); mix(ground, w.ground(), 1); mix(glow, w.glow(), 1); mix(tint, w.tint(), 1); sky = (float) w.sky(); fog = (float) w.fog(); clock();
 		m.player.setYRot((float) Woods.heading(0)); m.player.setXRot(0); prompt();
 	}
@@ -182,7 +184,7 @@ public final class Walk {
 		for (Woods.Plant q : plants) {
 			double dx = q.x() - eye.x, dz = q.z() - eye.z, d = Math.hypot(dx, dz), wide = 7 * q.size(); if (dx * ahead.x() + dz * ahead.z() < -wide && d > wide) continue;
 			put(to, at, "wood/" + q.kind() + (d > 40 * Math.max(1, q.size() * 0.8) ? "_far" : ""), q.x(), Woods.hill(q.x(), q.z()) + BASE, q.z(), q.turn(), q.size(), eye, light, null);
-			if (q.kind().equals("eye")) put(to, at, "wood/eyeball", q.x() + 0.0187 * q.size(), Woods.hill(q.x(), q.z()) + BASE + 3.75 * q.size(), q.z(), q.turn(), 0.55 * q.size() * 0.5, eye, light, null);
+			if (q.kind().equals("eye")) put(to, at, "wood/eyeball", q.x() + 0.0187 * q.size(), Woods.hill(q.x(), q.z()) + BASE + 3.75 * q.size(), q.z(), q.turn() + Math.PI, 0.55 * q.size() * 0.5, eye, light, null);
 		}
 		if (Trip.MIX.normal()) { flies(to, at, eye, time); return; }
 		if (stag >= 0) {
@@ -202,7 +204,7 @@ public final class Walk {
 		}
 		if (eyes >= 0) for (double[] q : open) {
 			double s = (eyes + part) * 0.05, lid = smooth(s / 1.2) * smooth((q[4] - s) / 1.2) * ((time + q[5]) % 4.2 < 0.16 ? 0.08 : 1); if (lid < 0.02) continue;
-			at.pushPose(); at.translate(q[0] - eye.x, BASE + q[1] - eye.y, q[2] - eye.z); at.rotate(Axis.YP.rotation((float) Math.atan2(eye.x - q[0], eye.z - q[2]))); at.scale((float) q[3], (float) (q[3] * lid), (float) q[3] * 0.6f); Meshes.draw(to, Shape.of("wood/eyeball"), at, 0xffffff, light, null); at.popPose();
+			at.pushPose(); at.translate(q[0] - eye.x, BASE + q[1] - eye.y, q[2] - eye.z); at.rotate(Axis.YP.rotation((float) Math.atan2(q[0] - eye.x, q[2] - eye.z))); at.scale((float) q[3], (float) (q[3] * lid), (float) q[3] * 0.6f); Meshes.draw(to, Shape.of("wood/eyeball"), at, 0xffffff, light, null); at.popPose();
 		}
 		flies(to, at, eye, time);
 	}

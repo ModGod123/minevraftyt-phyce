@@ -2,6 +2,7 @@ package dev.phyce.story;
 
 import com.google.gson.*;
 import dev.phyce.core.*;
+import dev.phyce.entity.*;
 import dev.phyce.play.*;
 import dev.phyce.world.CityGenerator;
 import java.util.*;
@@ -36,7 +37,25 @@ final class FreeGame extends Game {
 	@Override Stage perform() { return null; }
 	@Override int steps(int act) { return 0; }
 	@Override Progress before(int act) { return mode.read.apply(null); }
-	@Override List<Prompt> room() { return List.of(); }
+	@Override void loaded() { if (!walk()) Town.now = new Town(level, player, true, n -> progress().money += n); }
+	@Override void wake() { if (walk()) place(); else stand(new Vec3(0.5, CityGenerator.STREET, 48.5), 180); }
+
+	/** What F does in the city. */
+	@Override List<Prompt> room() {
+		List<Prompt> can = new ArrayList<>(); if (walk() || player.isPassenger()) return can;
+		for (Car c : level.getEntitiesOfClass(Car.class, player.getBoundingBox().inflate(5), c -> c.tilt() == 0 && !c.isRemoved())) can.add(new Prompt(c.position().add(0, 0.9, 0), 3.6, c.driven() ? "Take the car" : "Get in", 0, true, () -> c.enter(player)));
+		for (Folk f : level.getEntitiesOfClass(Folk.class, player.getBoundingBox().inflate(3), f -> f.isAlive() && !f.isPassenger())) {
+			Vec3 at = f.position().add(0, 1.3, 0);
+			if (f.job == Folk.Job.WIZARD) can.add(new Prompt(at, 2.6, "Ask the wizard", 0.6, true, () -> gifts(f)));
+			else if (f.mood().equals("hands")) can.add(new Prompt(at, 2.4, "Take what they have", 1, true, () -> { progress().money += 5 + player.getRandom().nextInt(45); f.flee(player.position()); Town.trouble(player, 0.7); }));
+		}
+		return can;
+	}
+	private static final List<String> GIFTS = List.of("joint", "shrooms", "lsd", "nitrous", "blunt", "edible");
+	private void gifts(Folk f) {
+		for (int i = 0; i < 3; i++) { String id = GIFTS.get(player.getRandom().nextInt(GIFTS.size())); if (Catalog.of(id) != null) player.getInventory().add(Kit.stack(Catalog.of(id))); }
+		level.sendParticles(net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE, f.getX(), f.getY() + 1, f.getZ(), 40, 0.3, 0.8, 0.3, 0.02); f.discard();
+	}
 	@Override void show(JsonObject hud) {}
 	@Override void every(double dt) { if (walk() && !player.getAbilities().flying) fly(); }
 	@Override boolean hears(String about, JsonObject o) { if (!about.equals("hour") || !walk()) return false; hour(Goods.clamp(o.get("h").getAsDouble(), 0, 24)); return true; }

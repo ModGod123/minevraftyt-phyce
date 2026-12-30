@@ -10,8 +10,8 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
 
 /** Clamps onto a gun: the one in the other hand, or the first in your pockets that it fits. */
-final class GunPart extends Stuff {
-	final String id;
+public final class GunPart extends Stuff {
+	public final String id;
 	/** The slot it takes; two parts can't share one. */
 	final String slot;
 	private final Set<String> fits = new HashSet<>();
@@ -37,6 +37,15 @@ final class GunPart extends Stuff {
 		}
 		return InteractionResult.SUCCESS;
 	}
+
+	/** Puts it on or takes it off at once, for the dev menu. */
+	public static void toggle(ItemStack gun, String id) {
+		if (!(Kit.ITEMS.get("part_" + id) instanceof GunPart part) || !part.fits(gun)) return;
+		List<String> on = new ArrayList<>(gun.getOrDefault(Kit.PARTS, List.of())); if (!on.remove(id)) { on.removeIf(was -> ((GunPart) Kit.ITEMS.get("part_" + was)).slot.equals(part.slot)); on.add(id); }
+		if (on.isEmpty()) gun.remove(Kit.PARTS); else gun.set(Kit.PARTS, List.copyOf(on));
+	}
+	/** The parts that go on this gun. */
+	public static List<GunPart> fitting(ItemStack gun) { return Kit.ITEMS.values().stream().filter(i -> i instanceof GunPart p && p.fits(gun)).map(i -> (GunPart) i).toList(); }
 
 	private static void give(Player p, String part) { if (p.hasInfiniteMaterials()) return; ItemStack s = new ItemStack(Kit.ITEMS.get("part_" + part)); if (!p.getInventory().add(s)) p.drop(s, false, net.minecraft.util.Prediction.SERVER_ONLY); }
 }

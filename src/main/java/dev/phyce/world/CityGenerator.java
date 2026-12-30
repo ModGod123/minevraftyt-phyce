@@ -58,6 +58,7 @@ public final class CityGenerator extends ChunkGenerator {
 	/** From the middle of the nearest street running the other way: 0 is the center line. */
 	private static int lane(int v) { return Math.floorMod(v, 100) - 50; }
 
+	public static boolean inPark(int x, int z) { return park(x, z); }
 	static boolean park(int x, int z) { return Math.abs(x) <= 40 && z >= -40 && z <= 140; }
 
 	private static void column(Column c) {
@@ -113,6 +114,7 @@ public final class CityGenerator extends ChunkGenerator {
 		int a = lot(lx), b = lot(lz), tall = height(i, j, a, b);
 		c.set(STREET - 1, Blocks.SMOOTH_STONE);
 		if (tall == 0) { c.set(STREET - 1, j >= 7 ? Blocks.GRASS_BLOCK : j <= -7 ? Blocks.SAND : Blocks.CONCRETE.gray()); return; }
+		if (tower(c)) return;
 		if (a > 0 && a < 3 && b > 0 && b < 3) { c.set(STREET - 1, (lx + lz) % 5 == 0 ? Blocks.GRAVEL : Blocks.ANDESITE); return; }
 		int u = lx + 34 - a * 17, v = lz + 34 - b * 17, w = a == 3 ? 17 : 16, d = b == 3 ? 17 : 16;
 		int top = STREET + tall; Block wall = WALLS[pick(WALLS.length, i * 4 + a, j * 4 + b, 3)];
@@ -129,6 +131,16 @@ public final class CityGenerator extends ChunkGenerator {
 		}
 		if (!corner) for (int y = STREET; y < STREET + 1; y++) if (open != 0) c.set(y, Blocks.POLISHED_DEEPSLATE);
 		c.set(top + 1, Blocks.STONE_BRICK_SLAB);
+	}
+
+	/** The Sky tower: 188 blocks up, a flat roof of 34 by 34 with a wall round it, and gold lift doors at (66, 0). */
+	private static boolean tower(Column c) {
+		int u = c.x - 66, v = c.z + 17, top = STREET + 187; if (u < 0 || u > 34 || v < 0 || v > 34) return false;
+		boolean side = u == 0 || u == 34, end = v == 0 || v == 34; int run = side ? v : u;
+		if (!side && !end) { c.set(top, Blocks.POLISHED_DEEPSLATE); if (u > 24 && v > 8 && v < 26 && (u + v) % 7 == 0) c.set(top, Blocks.SEA_LANTERN); return true; }
+		for (int y = STREET; y <= top + 1; y++) { int f = (y - STREET) % 5; c.set(y, y > top ? Blocks.POLISHED_DEEPSLATE : side && end || run % 6 == 0 ? Blocks.QUARTZ_PILLAR : f == 4 ? Blocks.POLISHED_DEEPSLATE : pick(11, c.x * 5 + (y - STREET) / 5, c.z, 17) == 0 ? Blocks.OCHRE_FROGLIGHT : Blocks.STAINED_GLASS.blue()); }
+		if (u == 0 && Math.abs(c.z) <= 2) { c.fill(STREET, STREET + 3, Blocks.POLISHED_DEEPSLATE); if (Math.abs(c.z) <= 1) c.fill(STREET, STREET + 2, Blocks.GOLD_BLOCK); }
+		return true;
 	}
 
 	private static void awning(Column c, int i, int j, int lx, int lz) {

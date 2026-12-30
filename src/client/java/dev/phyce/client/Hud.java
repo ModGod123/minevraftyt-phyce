@@ -52,7 +52,8 @@ final class Hud {
 		Font f = m.font; int w = g.guiWidth(), h = g.guiHeight();
 		if (Trip.haze() > 0.01) g.fillGradient(0, 0, w, h, (int) (Trip.haze() * 150) << 24 | 0xcfc6d8, (int) (Trip.haze() * 80) << 24 | 0xb9a8c8);
 		if (state.has("money")) corner(g, f, w);
-		if (state.has("mark")) mark(g, f, m, w, h);
+		if (text("mode").equals("SANDBOX")) city(g, f, m, w, h); Stains.lens(g);
+		if (state.has("mark")) { JsonObject o = state.getAsJsonObject("mark"); mark(g, f, m, w, h, new Vec3(o.get("x").getAsDouble(), o.get("y").getAsDouble(), o.get("z").getAsDouble()), YELLOW); } else if (MapScreen.waypoint != null && !Walk.on()) mark(g, f, m, w, h, MapScreen.waypoint.add(0, 1.5, 0), PINK);
 		for (int i = 0; i < toasts.size(); i++) {
 			String s = toasts.get(i).text; List<FormattedCharSequence> rows = f.split(Component.literal(s), 150); int y = 44 + i * 30;
 			g.fill(w - 164, y - 4, w - 6, y + rows.size() * 10 + 2, PANEL);
@@ -95,6 +96,17 @@ final class Hud {
 		}
 	}
 
+	static int money() { return state.has("money") ? state.get("money").getAsInt() : 0; }
+	static int stars() { return state.has("police") ? state.getAsJsonObject("police").get("stars").getAsInt() : 0; }
+
+	/** Stars, health, nitro and the small map. */
+	private static void city(GuiGraphicsExtractor g, Font f, Minecraft m, int w, int h) {
+		int n = stars(); if (n > 0) { boolean lost = state.getAsJsonObject("police").get("search").getAsBoolean(); g.pose().pushMatrix(); g.pose().translate(w - 12, 8); g.pose().scale(1.6f, 1.6f); for (int i = 0; i < 5; i++) g.text(f, "★", -9 * (5 - i), 0, i < n && !(lost && ticks / 6 % 2 == 0) ? YELLOW : 0x60f8f1fc); g.pose().popMatrix(); }
+		int s = 58, x = 10, y = h - s - 26; g.fill(x - 2, y - 2, x + s + 2, y + s + 2, TEAL); MapScreen.paint(g, x, y, x + s, y + s, m.player.getX(), m.player.getZ(), 0.3, false);
+		float full = Math.clamp(m.player.getHealth() / m.player.getMaxHealth(), 0f, 1f); g.fill(x - 2, y + s + 5, x + s + 2, y + s + 9, PANEL); g.fill(x - 2, y + s + 5, x - 2 + (int) ((s + 4) * full), y + s + 9, full > 0.3f ? TEAL : RED);
+		if (m.player.getVehicle() instanceof dev.phyce.entity.Car c && c.hasNitro()) { g.fill(w - 72, h - 8, w - 12, h - 5, PANEL); g.fill(w - 72, h - 8, w - 72 + (int) (60 * c.nitro), h - 5, 0xff5fd8ff); }
+	}
+
 	private static void prompt(GuiGraphicsExtractor g, Font f, int w, int h) {
 		String key = PhyceClient.USE.getTranslatedKeyMessage().getString().toUpperCase(Locale.ROOT), s = state.get("prompt").getAsString();
 		int k = f.width(key) + 8, all = k + 6 + f.width(s), x = w / 2 - all / 2, y = h / 2 + 26;
@@ -104,16 +116,15 @@ final class Hud {
 	}
 
 	/** A diamond where the goal is, held at the edge of the screen when it's out of view. */
-	private static void mark(GuiGraphicsExtractor g, Font f, Minecraft m, int w, int h) {
-		JsonObject o = state.getAsJsonObject("mark"); var cam = m.gameRenderer.mainCamera();
-		Vec3 to = new Vec3(o.get("x").getAsDouble(), o.get("y").getAsDouble(), o.get("z").getAsDouble()).subtract(cam.position());
+	private static void mark(GuiGraphicsExtractor g, Font f, Minecraft m, int w, int h, Vec3 at, int color) {
+		var cam = m.gameRenderer.mainCamera(); Vec3 to = at.subtract(cam.position());
 		var fwd = cam.forwardVector(); var up = cam.upVector(); var left = cam.leftVector();
 		double depth = to.x * fwd.x() + to.y * fwd.y() + to.z * fwd.z(), side = -(to.x * left.x() + to.y * left.y() + to.z * left.z()), rise = to.x * up.x() + to.y * up.y() + to.z * up.z();
 		double scale = h / 2.0 / Math.tan(Math.toRadians(cam.getFov()) / 2), away = Math.max(0.1, Math.abs(depth));
 		double x = side / away * scale, y = -rise / away * scale;
 		if (depth < 0.1) { x = Math.signum(side) * w; y = 0; }
 		int px = (int) Math.clamp(w / 2.0 + x, 12, w - 12), py = (int) Math.clamp(h / 2.0 + y, 12, h - 40);
-		for (int i = -4; i <= 4; i++) { int r = 4 - Math.abs(i); g.fill(px - r, py + i, px + r + 1, py + i + 1, YELLOW); }
+		for (int i = -4; i <= 4; i++) { int r = 4 - Math.abs(i); g.fill(px - r, py + i, px + r + 1, py + i + 1, color); }
 		int blocks = (int) to.length(); if (blocks > 3) g.centeredText(f, blocks + " m", px, py + 8, TEXT);
 	}
 }

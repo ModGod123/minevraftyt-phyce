@@ -3,6 +3,7 @@ package dev.phyce.story;
 import com.google.gson.*;
 import dev.phyce.*;
 import dev.phyce.core.Progress;
+import dev.phyce.play.*;
 import java.nio.file.Path;
 import java.util.*;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -58,11 +59,11 @@ public abstract class Game {
 		GameRules rules = server.getGameRules();
 		rules.set(GameRules.SPAWN_MOBS, false, server); rules.set(GameRules.SPAWN_PHANTOMS, false, server); rules.set(GameRules.SPAWN_WANDERING_TRADERS, false, server);
 		rules.set(GameRules.SPAWN_PATROLS, false, server); rules.set(GameRules.ADVANCE_WEATHER, false, server); rules.set(GameRules.SHOW_ADVANCEMENT_MESSAGES, false, server);
-		rules.set(GameRules.IMMEDIATE_RESPAWN, true, server); rules.set(GameRules.KEEP_INVENTORY, true, server); rules.set(GameRules.NATURAL_HEALTH_REGENERATION, false, server);
+		rules.set(GameRules.IMMEDIATE_RESPAWN, true, server); rules.set(GameRules.KEEP_INVENTORY, true, server); rules.set(GameRules.NATURAL_HEALTH_REGENERATION, mode.words == null, server);
 		now.build();
 	}
 
-	public static void close() { if (now != null) { now.halt(); now = null; } telling = false; }
+	public static void close() { if (now != null) { now.halt(); now = null; Cheats.end(); } Town.now = null; telling = false; }
 
 	// What each mode decides
 
@@ -107,6 +108,11 @@ public abstract class Game {
 		shown = ""; loaded();
 	}
 
+	/** Minecraft makes a new player after a death. */
+	public void again(ServerPlayer p) { if (player == null || !p.getUUID().equals(player.getUUID())) return; player = p; p.setGameMode(GameType.ADVENTURE); if (Town.now != null) { Town.now.player = p; Town.now.calm(); } wake(); }
+	/** Where you come to. */
+	void wake() { place(); }
+
 	public void leave(ServerPlayer p) { if (p == player) { halt(); player = null; } }
 
 	/** yaw as Minecraft has it: 0 is south, 90 is west. */
@@ -131,9 +137,9 @@ public abstract class Game {
 			switch (msg.about()) {
 				case "start" -> start(o.get("act").getAsInt());
 				case "resume" -> resume();
-				case "use" -> { if (offered != null && doing == null) { doing = offered; left = doing.seconds; } }
+				case "use" -> { if (mode.words == null && player.getVehicle() instanceof dev.phyce.entity.Car) player.stopRiding(); else if (offered != null && doing == null) { doing = offered; left = doing.seconds; } }
 				case "answer" -> { if (stage != null) stage.answer(o.get("n").getAsInt()); }
-				default -> { if (!hears(msg.about(), o)) Phyce.LOG.warn("Didn't understand \"{}\"", msg.about()); }
+				default -> { if (!hears(msg.about(), o) && !Dev.hears(this, msg.about(), o)) Phyce.LOG.warn("Didn't understand \"{}\"", msg.about()); }
 			}
 		} catch (RuntimeException e) { Phyce.LOG.warn("Bad \"{}\" message", msg.about(), e); }
 	}
@@ -175,7 +181,7 @@ public abstract class Game {
 			if (!near(doing.at, doing.r + 0.6)) doing = null;
 			else if ((left -= TICK) <= 0) { Runnable go = doing.go; doing = null; go.run(); }
 		}
-		every(TICK);
+		every(TICK); if (Town.now != null) Town.now.tick();
 		if (stage != null && stage.step(TICK)) { stage = null; uses.clear(); if (open(progress().act)) play(); }
 		offered = pick();
 		hud();
@@ -197,7 +203,7 @@ public abstract class Game {
 
 	/** Sends the screen's state whenever it differs from what was last sent. */
 	private void hud() {
-		JsonObject o = json("mode", mode.name(), "money", progress().money); show(o);
+		JsonObject o = json("mode", mode.name(), "money", progress().money); show(o); if (Town.now != null) { JsonObject t = Town.now.show(); if (t.get("stars").getAsInt() > 0) o.add("police", t); }
 		if (stage != null && stage.goal != null) {
 			o.addProperty("goal", stage.goal.get()); Vec3 mark = stage.mark == null ? null : stage.mark.get();
 			if (mark != null) o.add("mark", json("x", mark.x, "y", mark.y, "z", mark.z));

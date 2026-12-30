@@ -81,7 +81,7 @@ def person(kind, skin, hair, top, legs, shoes):
 
 import os
 os.makedirs(P, exist_ok=True)
-for k, v in KINDS.items(): person(k, *v)
+person('w1', *KINDS['w1'])  # everybody else: tools/people.py
 
 # The television: static, a face, a word. The eye: it blinks.
 def strip(name, frames, times):
@@ -125,15 +125,3 @@ def eye(open_):
     return im
 
 strip('eye', [eye(1), eye(.5), eye(.05)], [(0, 58), (1, 2), (2, 3), (1, 2), (0, 90), (1, 2), (2, 2), (1, 2)])
-
-I = 'src/main/resources/assets/phyce/textures/item/'
-im = Image.new('RGBA', (16, 16)); px = im.load()
-for x in range(4, 12):
-    for y in range(4, 12): px[x, y] = ((255, 85, 151) if (x // 2 + y // 2) % 2 else (47, 211, 194)) + (255,)
-for x, y in ((7, 7), (8, 7), (7, 8), (8, 8)): px[x, y] = (255, 242, 160, 255)
-im.save(I + 'lsd.png')
-im = Image.new('RGBA', (16, 16)); px = im.load()
-for i in range(12):
-    for w in range(2 if i < 8 else 1): px[2 + i, 13 - i + w] = ((240, 234, 220) if i < 10 else (255, 140, 60)) + (255,)
-for i in range(2): px[2 + i, 13 - i] = (190, 150, 90, 255)
-im.save(I + 'joint.png')

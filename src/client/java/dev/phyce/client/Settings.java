@@ -21,7 +21,9 @@ final class Settings {
 			if (o.has("more")) more = o.getAsJsonObject("more");
 		} catch (IOException | RuntimeException e) { Phyce.LOG.error("Can't read {}; starting with the usual settings", FILE, e); }
 	}
-	static void load() {}
+	static void load() { if (more.has("rules")) dev.phyce.core.Rules.keep(more.getAsJsonObject("rules")); }
+	/** Crash, gore, gun feel and substance settings are kept; cheats aren't. */
+	static void rules() { more.add("rules", dev.phyce.core.Rules.kept()); save(); }
 	static Map<String, String> presets() { return PRESETS; }
 	static void save() {
 		JsonObject o = new JsonObject(), p = new JsonObject(); o.addProperty("limiter", Trip.limiter); o.addProperty("dose", Trip.MIX.dose); PRESETS.forEach(p::addProperty); o.add("presets", p); o.add("more", more);

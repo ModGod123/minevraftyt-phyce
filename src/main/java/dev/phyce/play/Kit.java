@@ -31,6 +31,8 @@ public final class Kit {
 	public static final DataComponentType<String> VARIANT = part("variant", Codec.STRING, ByteBufCodecs.STRING_UTF8);
 	/** Rounds, puffs or bites that are left. */
 	public static final DataComponentType<Integer> LEFT = part("left", Codec.INT, ByteBufCodecs.VAR_INT);
+	/** Rounds for this gun that are not in it. */
+	public static final DataComponentType<Integer> SPARE = part("spare", Codec.INT, ByteBufCodecs.VAR_INT);
 	/** Oil in a cart, 0 to 1. */
 	public static final DataComponentType<Float> OIL = part("oil", Codec.FLOAT, ByteBufCodecs.FLOAT);
 	/** A vehicle's color, 0xrrggbb. */
@@ -72,6 +74,10 @@ public final class Kit {
 	public static final EntityType<Car> CAR = entity("car", EntityType.Builder.<Car>of(Car::new, MobCategory.MISC).sized(1.9f, 1.4f).noLootTable().clientTrackingRange(12).updateInterval(2));
 	public static final EntityType<Thrown> THROWN = entity("thrown", EntityType.Builder.<Thrown>of(Thrown::new, MobCategory.MISC).sized(0.2f, 0.2f).noLootTable().clientTrackingRange(6).updateInterval(2));
 	public static final EntityType<Seat> SEAT = entity("seat", EntityType.Builder.<Seat>of(Seat::new, MobCategory.MISC).sized(0.01f, 0.01f).noLootTable().noSave().noSummon().clientTrackingRange(6));
+
+	public static final EntityType<Folk> FOLK = entity("folk", EntityType.Builder.<Folk>of(Folk::new, MobCategory.MISC).sized(0.6f, 1.8f).eyeHeight(1.62f).noLootTable().noSave().clientTrackingRange(8));
+	public static final EntityType<Chopper> CHOPPER = entity("chopper", EntityType.Builder.<Chopper>of(Chopper::new, MobCategory.MISC).sized(3, 2.4f).noLootTable().noSave().clientTrackingRange(12).updateInterval(2));
+	public static final EntityType<Debris> DEBRIS = entity("debris", EntityType.Builder.<Debris>of(Debris::new, MobCategory.MISC).sized(0.7f, 0.4f).noLootTable().noSave().clientTrackingRange(5));
 
 	private static <T extends Entity> EntityType<T> entity(String name, EntityType.Builder<T> b) { ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, Phyce.id(name)); return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, b.build(key)); }
 
@@ -117,6 +123,7 @@ public final class Kit {
 
 	/** Loading the class registers the rest. */
 	public static void register() {
+		net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(FOLK, Mob.createMobAttributes().add(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, 20).add(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, 0.21).add(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE, 1).add(net.minecraft.world.entity.ai.attributes.Attributes.FOLLOW_RANGE, 64));
 		for (Catalog.Tab t : Catalog.Tab.values()) {
 			List<Catalog.Entry> all = Catalog.ALL.stream().filter(e -> e.tab() == t).toList();
 			Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Phyce.id(t.id()), FabricCreativeModeTab.builder().title(Component.literal(t.title)).icon(() -> stack(Catalog.of(t.icon))).displayItems((where, out) -> all.forEach(e -> out.accept(stack(e)))).build());

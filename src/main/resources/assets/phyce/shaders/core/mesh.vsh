@@ -21,6 +21,8 @@ layout(location = 7) in vec4 PlaceZ;
 layout(location = 8) in vec4 Paint;
 layout(location = 9) in ivec2 UV2;
 layout(location = 10) in vec2 Extra;
+layout(location = 11) in vec4 Dents;
+layout(location = 12) in vec4 Middle;
 
 uniform sampler2D Sampler2;
 
@@ -34,11 +36,20 @@ layout(location = 6) out vec3 world;
 layout(location = 7) out vec3 second;
 
 void main() {
-    vec4 p = vec4(Position, 1.0);
+    vec4 p = vec4(Position, 1.0); vec3 crushed = vec3(0.0);
+    if (Dents.x + Dents.y > 0.0) {
+        // A car that has hit something: its ends, sides and roof are pushed in, and the metal creases.
+        vec3 m = Position + Middle.xyz; float L = Dents.w, W = Middle.w, H = floor(Dents.z / 8.0) / 16.0, crease = mod(Dents.z, 8.0);
+        float front = mod(Dents.x, 32.0) / 31.0, rear = floor(Dents.x / 32.0) / 31.0, left = mod(Dents.y, 32.0) / 31.0, right = mod(floor(Dents.y / 32.0), 32.0) / 31.0, roof = floor(Dents.y / 1024.0) / 31.0;
+        vec3 fold = vec3(sin(m.y * 13.0 + m.z * 7.0) + sin(m.z * 23.0 + m.x * 5.0) * 0.6, sin(m.x * 11.0 + m.z * 9.0) + sin(m.x * 27.0 - m.z * 6.0) * 0.6, sin(m.x * 9.0 + m.y * 14.0) + sin(m.x * 21.0 + m.y * 8.0) * 0.6);
+        float f = front * smoothstep(L * 0.3, L, -m.z), r = rear * smoothstep(L * 0.3, L, m.z), along = exp(-m.z * m.z / (L * L) * 3.0), a = left * smoothstep(W * 0.35, W, -m.x) * along, b = right * smoothstep(W * 0.35, W, m.x) * along, t = roof * smoothstep(0.55, 1.0, m.y / H);
+        float all = f + r + a + b + t; crushed = fold * all;
+        p.xyz += vec3((a - b) * W * 0.62, -(f + r) * 0.12 * smoothstep(0.3, 1.0, m.y) - t * H * 0.34, (f - r) * L * 0.46) + fold * all * crease * 0.055;
+    }
     vec3 pos = vec3(dot(PlaceX, p), dot(PlaceY, p), dot(PlaceZ, p));
     // Dividing by the squared scale keeps normals right on wheels, which are stretched.
     vec3 size = vec3(PlaceX.x * PlaceX.x + PlaceY.x * PlaceY.x + PlaceZ.x * PlaceZ.x, PlaceX.y * PlaceX.y + PlaceY.y * PlaceY.y + PlaceZ.y * PlaceZ.y, PlaceX.z * PlaceX.z + PlaceY.z * PlaceY.z + PlaceZ.z * PlaceZ.z);
-    vec3 n = Normal.xyz / max(size, vec3(1e-8));
+    vec3 n = normalize(Normal.xyz + crushed * 0.45) / max(size, vec3(1e-8));
     normal = vec3(dot(PlaceX.xyz, n), dot(PlaceY.xyz, n), dot(PlaceZ.xyz, n));
     vec3 cam = vec3(CameraBlockPos) - CameraOffset; int glow2 = int(Extra.y + 0.5);
     second = vec3(float(glow2 >> 16 & 255), float(glow2 >> 8 & 255), float(glow2 & 255)) / 255.0;

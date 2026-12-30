@@ -124,5 +124,6 @@ def write(path, pieces):
     path.write_bytes(struct.pack("<4sII", b"glTF", 2, 28 + len(doc) + len(blob)) + struct.pack("<I4s", len(doc), b"JSON") + doc + struct.pack("<I4s", len(blob), b"BIN\0") + blob)
 
 
-for side in ("right", "left"):
+if __name__ == "__main__":
+  for side in ("right", "left"):
     ps = hand(side == "left"); write(OUT / f"{side}.glb", ps); print(side, sum(len(p.i) for p in ps) // 3, "triangles")

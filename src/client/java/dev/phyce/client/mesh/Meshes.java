@@ -26,13 +26,16 @@ import org.joml.*;
 public final class Meshes implements FeatureRenderer<Meshes.Node> {
 	private static final FeatureRendererType<Node> TYPE = FeatureRendererType.create("PHYCE mesh");
 
-	record Node(Shape.Piece piece, Matrix4f pose, int paint, int light, float glow, int more) implements SubmitNode { @Override public FeatureRendererType<Node> featureType() { return TYPE; } }
+	record Node(Shape.Piece piece, Matrix4f pose, int paint, int light, float glow, int more, float[] bend) implements SubmitNode { Node(Shape.Piece piece, Matrix4f pose, int paint, int light, float glow, int more) { this(piece, pose, paint, light, glow, more, NO_BEND); }
+		 @Override public FeatureRendererType<Node> featureType() { return TYPE; } }
+	/** A car's dents, see the shader: eight numbers. */
+	private static final float[] NO_BEND = new float[8];
 	private record Batch(Shape.Piece piece, int from, int count) {}
 	private record Group(GpuBufferSlice view, List<Batch> batches) {}
 
 	/** What differs from copy to copy: three rows of its place, its paint, its light. */
 	private static final VertexFormat COPY = VertexFormat.builder(1).addAttribute("PlaceX", GpuFormat.RGBA32_FLOAT).addAttribute("PlaceY", GpuFormat.RGBA32_FLOAT).addAttribute("PlaceZ", GpuFormat.RGBA32_FLOAT)
-		.addAttribute("Paint", GpuFormat.RGBA8_UNORM).addAttribute("UV2", GpuFormat.RG16_SINT).addAttribute("Extra", GpuFormat.RG32_FLOAT).build();
+		.addAttribute("Paint", GpuFormat.RGBA8_UNORM).addAttribute("UV2", GpuFormat.RG16_SINT).addAttribute("Extra", GpuFormat.RG32_FLOAT).addAttribute("Dents", GpuFormat.RGBA32_FLOAT).addAttribute("Middle", GpuFormat.RGBA32_FLOAT).build();
 	private static final Identifier LEAF = Phyce.id("meshes/street/leaf.png");
 	private static final Map<Shape.Look, RenderPipeline> PIPELINES = new EnumMap<>(Shape.Look.class);
 	static {
@@ -60,12 +63,14 @@ public final class Meshes implements FeatureRenderer<Meshes.Node> {
 	static void draw(SubmitNodeCollector to, Shape shape, PoseStack at, int paint, int light, int more) { for (Shape.Piece p : shape.pieces) to.submitCustom(SubmitRenderPhases.SOLID, new Node(p, new Matrix4f(at.last().pose()), paint, light, 1, more)); }
 
 	/** The whole model. The mover may turn or shift each piece about its own origin; null leaves them. */
-	public static void draw(SubmitNodeCollector to, Shape shape, PoseStack at, int paint, int light, Mover mover) {
+	public static void draw(SubmitNodeCollector to, Shape shape, PoseStack at, int paint, int light, Mover mover) { draw(to, shape, at, paint, light, mover, null); }
+	/** bend: front + 32 rear, left + 32 right + 1024 roof (each 0 to 31), creasing, length; then room for each piece's own place, and width. */
+	static void draw(SubmitNodeCollector to, Shape shape, PoseStack at, int paint, int light, Mover mover, float[] bend) {
 		for (Shape.Piece p : shape.pieces) {
 			Matrix4f place = new Matrix4f(at.last().pose()).translate(p.x(), p.y(), p.z());
 			if (mover != null && !mover.move(p, place)) continue;
 			boolean last = p.look() == Shape.Look.GLASS && !Minecraft.getInstance().options.improvedTransparency().get();
-			to.submitCustom(last ? SubmitRenderPhases.TRANSLUCENT_CUSTOM_GEOMETRY : SubmitRenderPhases.SOLID, new Node(p, place, paint, light, mover == DARK ? 0 : 1, 0));
+			to.submitCustom(last ? SubmitRenderPhases.TRANSLUCENT_CUSTOM_GEOMETRY : SubmitRenderPhases.SOLID, new Node(p, place, paint, light, mover == DARK ? 0 : 1, 0, bend == null ? NO_BEND : new float[] {bend[0], bend[1], bend[2], bend[3], p.x(), p.y(), p.z(), bend[4]}));
 		}
 	}
 
@@ -88,7 +93,7 @@ public final class Meshes implements FeatureRenderer<Meshes.Node> {
 				if (copies.remaining() < COPY.getVertexSize()) copies = ByteBuffer.allocateDirect(copies.capacity() * 2).order(ByteOrder.nativeOrder()).put(copies.flip());
 				Matrix4f m = n.pose;
 				copies.putFloat(m.m00()).putFloat(m.m10()).putFloat(m.m20()).putFloat(m.m30()).putFloat(m.m01()).putFloat(m.m11()).putFloat(m.m21()).putFloat(m.m31()).putFloat(m.m02()).putFloat(m.m12()).putFloat(m.m22()).putFloat(m.m32());
-				copies.put((byte) (n.paint >> 16)).put((byte) (n.paint >> 8)).put((byte) n.paint).put((byte) 255).putInt(n.light).putFloat(n.glow).putFloat(n.more);
+				copies.put((byte) (n.paint >> 16)).put((byte) (n.paint >> 8)).put((byte) n.paint).put((byte) 255).putInt(n.light).putFloat(n.glow).putFloat(n.more); for (float f : n.bend) copies.putFloat(f);
 			}
 		});
 		batches.sort(Comparator.comparing(b -> b.piece.look()));
