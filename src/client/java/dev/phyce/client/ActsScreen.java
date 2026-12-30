@@ -37,12 +37,14 @@ public final class ActsScreen extends Screen {
 		addRenderableWidget(Button.builder(Component.translatable("gui.back"), b -> onClose()).bounds(width / 2 - 100, height - 28, 200, 20).build());
 	}
 
-	private void enter(int act) {
-		PhyceClient.wanted = act;
-		var flows = minecraft.createWorldOpenFlows();
-		if (Files.isDirectory(folder())) { flows.openWorld(mode.world, () -> minecraft.gui.setScreen(this)); return; }
+	private void enter(int act) { PhyceClient.wanted = act; world(minecraft, mode, this); }
+
+	/** Opens a mode's own world, making it the first time. */
+	static void world(net.minecraft.client.Minecraft m, Mode mode, Screen from) {
+		var flows = m.createWorldOpenFlows();
+		if (Files.isDirectory(m.getLevelSource().getLevelPath(mode.world))) { flows.openWorld(mode.world, () -> m.gui.setScreen(from)); return; }
 		var settings = new LevelSettings(mode.world, GameType.ADVENTURE, new LevelSettings.DifficultySettings(Difficulty.NORMAL, false, true), false, WorldDataConfiguration.DEFAULT);
-		flows.createFreshLevel(mode.world, settings, WorldOptions.defaultWithRandomSeed(), registries -> registries.lookupOrThrow(Registries.WORLD_PRESET).getOrThrow(ResourceKey.create(Registries.WORLD_PRESET, Phyce.id("city"))).value().createWorldDimensions(), this);
+		flows.createFreshLevel(mode.world, settings, WorldOptions.defaultWithRandomSeed(), registries -> registries.lookupOrThrow(Registries.WORLD_PRESET).getOrThrow(ResourceKey.create(Registries.WORLD_PRESET, Phyce.id(mode == Mode.WALK ? "walk" : "city"))).value().createWorldDimensions(), from);
 	}
 
 	@Override public void onClose() { minecraft.gui.setScreen(back); }

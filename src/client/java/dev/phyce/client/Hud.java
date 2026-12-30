@@ -26,6 +26,8 @@ final class Hud {
 	static void clear() { state = new JsonObject(); toasts.clear(); captionEnd = titleEnd = black = 0; }
 	static void tick() { ticks++; if (black > 0) black--; toasts.removeIf(t -> t.until < ticks); }
 
+	static void toast(String s) { toasts.add(new Note(s, ticks + 80)); }
+
 	static void hear(String what, JsonObject o) {
 		switch (what) {
 			case "hud" -> state = o;
@@ -41,7 +43,7 @@ final class Hud {
 	static String goal() { return text("goal"); }
 	static String prompt() { return text("prompt"); }
 	/** Whether this mode carries things in the nine slots. */
-	static boolean slots() { return text("mode").equals("STORY"); }
+	static boolean slots() { return List.of("STORY", "WALK", "SANDBOX").contains(text("mode")); }
 	static int leaf() { return state.has("leaf") ? state.get("leaf").getAsInt() : 0; }
 
 	static void draw(GuiGraphicsExtractor g) {

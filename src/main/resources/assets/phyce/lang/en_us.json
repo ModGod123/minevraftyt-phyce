@@ -13,5 +13,11 @@
 	"key.phyce.reload": "Reload",
 	"entity.phyce.car": "Vehicle",
 	"entity.phyce.thrown": "Something thrown",
-	"entity.phyce.seat": "Seat"
+	"entity.phyce.seat": "Seat",
+	"key.phyce.editor": "Hallucination editor",
+	"key.phyce.next_preset": "Next preset",
+	"key.phyce.last_preset": "Last preset",
+	"key.phyce.weaker": "Weaker hallucination",
+	"key.phyce.stronger": "Stronger hallucination",
+	"key.phyce.random": "Random effects"
 }

@@ -27,9 +27,9 @@ final class ModesScreen extends Screen {
 		}
 		int y = height / 2 - 50;
 		for (String s : new String[] {"Story", "Dealer", "Sandbox", "Trippy walk"}) {
-			Mode mode = s.equals("Story") ? Mode.STORY : s.equals("Dealer") ? Mode.DEALER : null;
-			Button b = Button.builder(Component.literal(s), x -> minecraft.gui.setScreen(new ActsScreen(this, mode))).bounds(width / 2 - 100, y, 200, 20).build();
-			b.active = mode != null; addRenderableWidget(b); y += 24;
+			Mode mode = s.equals("Story") ? Mode.STORY : s.equals("Dealer") ? Mode.DEALER : s.equals("Sandbox") ? Mode.SANDBOX : Mode.WALK;
+			Button b = Button.builder(Component.literal(s), x -> { if (mode.words != null) minecraft.gui.setScreen(new ActsScreen(this, mode)); else if (mode == Mode.WALK) minecraft.gui.setScreen(new WoodsScreen(this)); else { PhyceClient.wanted = -1; ActsScreen.world(minecraft, mode, this); } }).bounds(width / 2 - 100, y, 200, 20).build();
+			addRenderableWidget(b); y += 24;
 		}
 		addRenderableWidget(Button.builder(Component.translatable("gui.back"), b -> onClose()).bounds(width / 2 - 100, y + 8, 200, 20).build());
 	}

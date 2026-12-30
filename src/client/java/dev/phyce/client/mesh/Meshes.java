@@ -26,7 +26,7 @@ import org.joml.*;
 public final class Meshes implements FeatureRenderer<Meshes.Node> {
 	private static final FeatureRendererType<Node> TYPE = FeatureRendererType.create("PHYCE mesh");
 
-	record Node(Shape.Piece piece, Matrix4f pose, int paint, int light, float glow) implements SubmitNode { @Override public FeatureRendererType<Node> featureType() { return TYPE; } }
+	record Node(Shape.Piece piece, Matrix4f pose, int paint, int light, float glow, int more) implements SubmitNode { @Override public FeatureRendererType<Node> featureType() { return TYPE; } }
 	private record Batch(Shape.Piece piece, int from, int count) {}
 	private record Group(GpuBufferSlice view, List<Batch> batches) {}
 
@@ -55,7 +55,9 @@ public final class Meshes implements FeatureRenderer<Meshes.Node> {
 	public static void register() { FeatureRendererRegistry.register(TYPE, Meshes::new); }
 
 	/** One piece on its own, with the pose stack at the model's origin. */
-	static void piece(SubmitNodeCollector to, Shape.Piece p, PoseStack at, int paint, int light) { to.submitCustom(SubmitRenderPhases.SOLID, new Node(p, new Matrix4f(at.last().pose()).translate(p.x(), p.y(), p.z()), paint, light, 1)); }
+	static void piece(SubmitNodeCollector to, Shape.Piece p, PoseStack at, int paint, int light) { to.submitCustom(SubmitRenderPhases.SOLID, new Node(p, new Matrix4f(at.last().pose()).translate(p.x(), p.y(), p.z()), paint, light, 1, 0)); }
+	/** The forest's sheets: paint is the ground's color, more the color of what glows. */
+	static void draw(SubmitNodeCollector to, Shape shape, PoseStack at, int paint, int light, int more) { for (Shape.Piece p : shape.pieces) to.submitCustom(SubmitRenderPhases.SOLID, new Node(p, new Matrix4f(at.last().pose()), paint, light, 1, more)); }
 
 	/** The whole model. The mover may turn or shift each piece about its own origin; null leaves them. */
 	public static void draw(SubmitNodeCollector to, Shape shape, PoseStack at, int paint, int light, Mover mover) {
@@ -63,7 +65,7 @@ public final class Meshes implements FeatureRenderer<Meshes.Node> {
 			Matrix4f place = new Matrix4f(at.last().pose()).translate(p.x(), p.y(), p.z());
 			if (mover != null && !mover.move(p, place)) continue;
 			boolean last = p.look() == Shape.Look.GLASS && !Minecraft.getInstance().options.improvedTransparency().get();
-			to.submitCustom(last ? SubmitRenderPhases.TRANSLUCENT_CUSTOM_GEOMETRY : SubmitRenderPhases.SOLID, new Node(p, place, paint, light, mover == DARK ? 0 : 1));
+			to.submitCustom(last ? SubmitRenderPhases.TRANSLUCENT_CUSTOM_GEOMETRY : SubmitRenderPhases.SOLID, new Node(p, place, paint, light, mover == DARK ? 0 : 1, 0));
 		}
 	}
 
@@ -86,7 +88,7 @@ public final class Meshes implements FeatureRenderer<Meshes.Node> {
 				if (copies.remaining() < COPY.getVertexSize()) copies = ByteBuffer.allocateDirect(copies.capacity() * 2).order(ByteOrder.nativeOrder()).put(copies.flip());
 				Matrix4f m = n.pose;
 				copies.putFloat(m.m00()).putFloat(m.m10()).putFloat(m.m20()).putFloat(m.m30()).putFloat(m.m01()).putFloat(m.m11()).putFloat(m.m21()).putFloat(m.m31()).putFloat(m.m02()).putFloat(m.m12()).putFloat(m.m22()).putFloat(m.m32());
-				copies.put((byte) (n.paint >> 16)).put((byte) (n.paint >> 8)).put((byte) n.paint).put((byte) 255).putInt(n.light).putFloat(n.glow).putFloat(0);
+				copies.put((byte) (n.paint >> 16)).put((byte) (n.paint >> 8)).put((byte) n.paint).put((byte) 255).putInt(n.light).putFloat(n.glow).putFloat(n.more);
 			}
 		});
 		batches.sort(Comparator.comparing(b -> b.piece.look()));

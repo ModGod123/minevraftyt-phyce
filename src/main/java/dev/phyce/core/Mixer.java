@@ -7,7 +7,7 @@ import java.util.*;
 public final class Mixer {
 	/** One effect's knobs. Colors a and b count only when the palette is "own". */
 	public record Setting(double strength, double speed, double scale, double frequency, double direction, double wander, int style, int blend, int seed, String a, String b, String palette) {
-		static Setting plain(String id) { return new Setting(0.6, 1, 1, 1, 0, 0, 0, List.of("trails", "echoes", "halo").contains(id) ? 2 : 0, 0, "#ff2a7a", "#19e3ff", "spectrum"); }
+		public static Setting plain(String id) { return new Setting(0.6, 1, 1, 1, 0, 0, 0, List.of("trails", "echoes", "halo").contains(id) ? 2 : 0, 0, "#ff2a7a", "#19e3ff", "spectrum"); }
 		public double get(String knob) { return switch (knob) { case "strength" -> strength; case "speed" -> speed; case "scale" -> scale; case "frequency" -> frequency; case "direction" -> direction; case "wander" -> wander; case "style" -> style; case "blend" -> blend; case "seed" -> seed; default -> throw new IllegalArgumentException(knob); }; }
 		/** A copy with one knob turned, never past its end. */
 		public Setting with(String knob, double v) {
@@ -90,7 +90,7 @@ public final class Mixer {
 	}
 	public void rename(String to) { name = to; }
 
-	private static Setting random(String id, Random r) {
+	public static Setting random(String id, Random r) {
 		return new Setting(0.3 + r.nextDouble() * 0.7, r.nextDouble() * 2.2 + 0.1, skew(r), skew(r), r.nextInt(360), r.nextDouble() * r.nextDouble(), r.nextInt(STYLES.size() - 1), r.nextInt(BLENDS.size()), r.nextInt(1000), hex(r), hex(r), PALETTES.get(1 + r.nextInt(PALETTES.size() - 1)));
 	}
 	private static double skew(Random r) { return Goods.clamp(Math.pow(2, r.nextDouble() * 2.4 - 1.2), 0.25, 4); }

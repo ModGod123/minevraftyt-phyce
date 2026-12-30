@@ -42,8 +42,8 @@ public class Stuff extends Item {
 
 	@Override public InteractionResult use(Level level, Player player, InteractionHand hand) {
 		if (entry.kind().equals("melee")) return InteractionResult.PASS;
-		if (dev.phyce.story.Game.now != null && player instanceof ServerPlayer p) { dev.phyce.story.Game.now.take(p, entry.item()); return InteractionResult.SUCCESS; }
-		if (level.isClientSide() && dev.phyce.Phyce.isCity(level)) return InteractionResult.SUCCESS;
+		if (dev.phyce.story.Game.telling && player instanceof ServerPlayer p) { dev.phyce.story.Game.now.take(p, entry.item()); return InteractionResult.SUCCESS; }
+		if (dev.phyce.story.Game.telling) return InteractionResult.SUCCESS;
 		player.startUsingItem(hand); return InteractionResult.CONSUME;
 	}
 

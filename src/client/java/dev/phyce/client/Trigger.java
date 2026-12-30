@@ -76,6 +76,6 @@ public final class Trigger {
 			g.pose().pushMatrix(); g.pose().translate(x, y - 12); g.pose().scale(2, 2); g.text(m.font, line, -m.font.width(line), 0, 0xffffffff, true); g.pose().popMatrix();
 			g.text(m.font, under, x - m.font.width(under), y + 8, 0xffd8d2e0, true);
 		}
-		if (!PhyceClient.here() && !Trip.name.isEmpty()) g.text(m.font, Trip.MIX.normal() ? "Normal vision" : Trip.name, 12, y + 8, 0xff3ad8c0, true);
+		if (!dev.phyce.story.Game.telling && !Trip.showing().isEmpty()) g.text(m.font, Trip.showing(), 12, y + 8, 0xff3ad8c0, true);
 	}
 }

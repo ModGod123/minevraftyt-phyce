@@ -24,7 +24,7 @@ public final class Highs {
 	public static void clear() { ALL.clear(); }
 
 	public static void tick(MinecraftServer server) {
-		if (Game.now != null) return;
+		if (Game.telling) return;
 		for (ServerPlayer p : server.getPlayerList().getPlayers()) { Highs h = ALL.get(p.getUUID()); if (h != null) h.tick(p); }
 	}
 

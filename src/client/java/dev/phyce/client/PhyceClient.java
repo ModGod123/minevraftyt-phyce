@@ -25,6 +25,8 @@ public class PhyceClient implements ClientModInitializer {
 
 	static final KeyMapping NORMAL = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.phyce.normal", InputConstants.Type.KEYBOARD, InputConstants.KEY_N, USE.getCategory()));
 
+	static final KeyMapping EDITOR = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.phyce.editor", InputConstants.Type.KEYBOARD, InputConstants.KEY_GRAVE, USE.getCategory())), NEXT = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.phyce.next_preset", InputConstants.Type.KEYBOARD, InputConstants.KEY_PERIOD, USE.getCategory())), BEFORE = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.phyce.last_preset", InputConstants.Type.KEYBOARD, InputConstants.KEY_COMMA, USE.getCategory()));
+
 	/** What the title screen asked for: an act to start, or -1 to go on from the save. */
 	static int wanted = -1;
 	/** The line being spoken, or null. Kept here so that pausing doesn't lose it. */
@@ -36,14 +38,14 @@ public class PhyceClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		ModelLayerRegistry.registerModelLayer(PersonModel.PERSON, PersonModel::person); ModelLayerRegistry.registerModelLayer(PersonModel.WIZARD, PersonModel::wizard);
 		EntityRenderers.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, Things.PERSON, PersonRenderer::new);
-		Meshes.register(); Trigger.register();
+		Settings.load(); Meshes.register(); Trigger.register(); Walk.register();
 		net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, Phyce.id("mesh"), ItemMesh.Unbaked.CODEC);
 		EntityRenderers.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, Kit.CAR, CarRenderer::new);
 		EntityRenderers.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, Kit.THROWN, net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
 		EntityRenderers.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, Kit.SEAT, net.minecraft.client.renderer.entity.NoopRenderer::new);
 		net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, Phyce.id("spot"), (net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<dev.phyce.world.ModelBlock.Spot, SpotRenderer.State>) c -> new SpotRenderer());
 		ClientPlayNetworking.registerGlobalReceiver(Msg.TYPE, (msg, context) -> hear(context.client(), msg));
-		ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> { line = null; Hud.clear(); Trip.clear(); });
+		ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> { line = null; Hud.clear(); Trip.clear(); Walk.end(); });
 		ClientTickEvents.END_CLIENT_TICK.register(PhyceClient::tick);
 		// F would also swap hands. In the mod's worlds its own keys win.
 		ClientTickEvents.START_CLIENT_TICK.register(m -> { if (here()) while (m.options.keySwapOffhand.consumeClick()) {} });
@@ -68,15 +70,20 @@ public class PhyceClient implements ClientModInitializer {
 
 	private static void tick(Minecraft m) {
 		if (m.player != null) while (NORMAL.consumeClick()) Trip.MIX.normal(!Trip.MIX.normal());
+		if (m.player != null && !dev.phyce.story.Game.telling) { while (EDITOR.consumeClick()) m.gui.setScreen(new EditorScreen()); while (NEXT.consumeClick()) preset(1); while (BEFORE.consumeClick()) preset(-1); }
 		if (!here() || m.player == null) return;
+		Walk.tick(m);
 		Hud.tick();
 		if (wanted > -2) { if (wanted < 0) say("resume"); else say("start", "act", wanted); wanted = -2; }
-		while (USE.consumeClick()) if (m.gui.screen() == null) say("use");
+		while (USE.consumeClick()) if (m.gui.screen() == null) { if (Walk.on()) Walk.legs(); else say("use"); }
 		if (line != null && m.gui.screen() == null) m.gui.setScreen(new TalkScreen());
 	}
 
+	private static void preset(int by) { Trip.MIX.normal(false); Trip.MIX.step(by); Hud.toast(Trip.MIX.name()); }
+
 	private static void hear(Minecraft m, Msg msg) {
 		JsonObject o = msg.read();
+		if (msg.about().equals("hud")) { String mode = o.get("mode").getAsString(); dev.phyce.story.Game.telling = mode.equals("STORY") || mode.equals("DEALER"); if (mode.equals("WALK")) { Walk.begin(m); return; } }
 		switch (msg.about()) {
 			case "say" -> { line = o; if (m.gui.screen() instanceof TalkScreen t) t.next(); else if (m.gui.screen() == null) m.gui.setScreen(new TalkScreen()); }
 			case "close" -> { line = null; if (m.gui.screen() instanceof TalkScreen) m.gui.setScreen(null); }

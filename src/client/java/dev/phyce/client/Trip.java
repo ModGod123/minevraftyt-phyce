@@ -49,6 +49,8 @@ public final class Trip {
 	}
 
 	static float haze() { return haze; }
+	/** Adds something to the text in the corner: the name of what you feel, or the wood you are in. */
+	static String showing() { return MIX.normal() ? "Normal vision" : !name.isEmpty() ? name : Walk.on() ? Walk.wood() : MIX.on().isEmpty() ? "" : MIX.name(); }
 	/** 0 when everything looks as it is. */
 	static float strength() { float most = haze > 0.003f ? 0.01f : 0; for (int i = 0; i < N; i++) most = Math.max(most, (float) MIX.out(i)); return most; }
 	private static double out(String id) { return MIX.out(Mixer.IDS.indexOf(id)); }

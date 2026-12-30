@@ -74,7 +74,7 @@ public final class Goods {
 
 	static double clamp(double x) { return clamp(x, 0, 1); }
 
-	static double clamp(double x, double a, double b) { return Math.min(b, Math.max(a, x)); }
+	public static double clamp(double x, double a, double b) { return Math.min(b, Math.max(a, x)); }
 
 	/** What one person thinks a thing is worth: better goods and better friends pay more. */
 	public static double worth(String id, double q, double rel, boolean liked) {

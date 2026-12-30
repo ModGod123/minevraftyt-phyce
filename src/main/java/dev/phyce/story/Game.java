@@ -21,6 +21,8 @@ import net.minecraft.world.phys.Vec3;
 public abstract class Game {
 	/** Null in every world that isn't the mod's. */
 	public static Game now;
+	/** True while a story decides what taking something does. The client sets it from what the server tells it. */
+	public static volatile boolean telling;
 
 	/** Something F does. look means the player has to face it. */
 	record Prompt(Vec3 at, double r, String text, double seconds, boolean look, Runnable go) {}
@@ -51,7 +53,8 @@ public abstract class Game {
 		if (!Phyce.isCity(server.overworld())) return;
 		Mode mode = Mode.of(server.getWorldData().getLevelName());
 		if (mode == null) { Phyce.LOG.warn("This world has the city but isn't one of the mod's own; nothing will happen in it"); return; }
-		now = mode == Mode.STORY ? new StoryGame(server) : new DealerGame(server);
+		now = switch (mode) { case STORY -> new StoryGame(server); case DEALER -> new DealerGame(server); default -> new FreeGame(server, mode); };
+		telling = mode.words != null;
 		GameRules rules = server.getGameRules();
 		rules.set(GameRules.SPAWN_MOBS, false, server); rules.set(GameRules.SPAWN_PHANTOMS, false, server); rules.set(GameRules.SPAWN_WANDERING_TRADERS, false, server);
 		rules.set(GameRules.SPAWN_PATROLS, false, server); rules.set(GameRules.ADVANCE_WEATHER, false, server); rules.set(GameRules.SHOW_ADVANCEMENT_MESSAGES, false, server);
@@ -59,7 +62,7 @@ public abstract class Game {
 		now.build();
 	}
 
-	public static void close() { if (now != null) { now.halt(); now = null; } }
+	public static void close() { if (now != null) { now.halt(); now = null; } telling = false; }
 
 	// What each mode decides
 
