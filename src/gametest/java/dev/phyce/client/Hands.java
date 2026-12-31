@@ -52,7 +52,8 @@ abstract class Hands implements FabricClientGameTest {
 		in.releaseMouse(InputConstants.MOUSE_BUTTON_LEFT); c.waitTick();
 	}
 
-	void click(String label) {
+	void click(String label) { point(label); in.pressMouse(InputConstants.MOUSE_BUTTON_LEFT); }
+	void point(String label) {
 		double[] p = c.computeOnClient(m -> {
 			for (var w : m.gui.screen().children()) if (w instanceof AbstractWidget b && b.getMessage().getString().equals(label)) {
 				if (!b.active) throw new AssertionError(label + " can't be pressed");
@@ -60,7 +61,7 @@ abstract class Hands implements FabricClientGameTest {
 			}
 			throw new AssertionError("No button says " + label);
 		});
-		in.setCursorPos(p[0], p[1]); c.waitTick(); in.pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+		in.setCursorPos(p[0], p[1]); c.waitTick();
 	}
 
 	void look(Vec3 to) {

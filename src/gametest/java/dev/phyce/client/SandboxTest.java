@@ -59,6 +59,8 @@ public class SandboxTest extends Hands {
 	@Override void play() {
 		until("title screen", m -> m.gui.screen() instanceof net.minecraft.client.gui.screens.TitleScreen); c.waitTicks(5); click("PHYCE"); c.waitTicks(3);
 		if (c.computeOnClient(m -> m.gui.screen().children().size() == 1)) { click("I understand"); c.waitTicks(3); }
+		shot("title-page"); for (String o : new String[] {"Story", "Dealer", "Sandbox"}) { point(o); c.waitTicks(12); shot("title-" + o.toLowerCase()); }
+		click("Settings"); c.waitTicks(3); shot("title-settings"); c.runOnClient(m -> { ((Dock) m.gui.screen()).press("Flash limiter"); }); check("the limiter goes off", m -> !Trip.limiter); c.runOnClient(m -> { ((Dock) m.gui.screen()).press("Flash limiter"); ((Dock) m.gui.screen()).open(1); }); c.waitTicks(2); shot("title-sound"); c.runOnClient(m -> m.gui.screen().onClose()); c.waitTicks(2);
 		click("Sandbox"); until("the city", m -> m.level != null && PhyceClient.here() && m.gui.screen() == null && Game.now != null && Town.now != null); c.waitTicks(200); shot("sandbox-start");
 		untilThere("people in the street", p -> count(p, Folk.class) > 12); untilThere("traffic", p -> p.level().getEntitiesOfClass(Car.class, p.getBoundingBox().inflate(200), Car::driven).size() > 4);
 		look(new net.minecraft.world.phys.Vec3(50, 65, 50)); shot("sandbox-street");
@@ -138,7 +140,8 @@ public class SandboxTest extends Hands {
 		// Shooting somebody brings the police.
 		make(p -> { Town.now.clearPolice(); p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, Kit.stack(Catalog.of("rifle"))); Town.now.spawn(Folk.Job.PASSER, -1, "p01", p.position().add(0, 0, -6)); }); c.waitTicks(4); look(new net.minecraft.world.phys.Vec3(0.5, 65.2, 42.5)); in.holdMouseFor(InputConstants.MOUSE_BUTTON_LEFT, 30); until("a wanted star", m -> Hud.stars() > 0); shot("sandbox-wanted");
 		make(p -> Town.now.heat.set(4)); untilThere("the helicopter and the response", p -> count(p, Chopper.class) > 0 && p.level().getEntitiesOfClass(Folk.class, p.getBoundingBox().inflate(120), f -> f.job == Folk.Job.COP || f.job == Folk.Job.SWAT).size() > 2); c.waitTicks(60); shot("sandbox-four-stars"); make(p -> Town.now.clearPolice()); c.waitTicks(4); check("forgotten", m -> Hud.stars() == 0);
-		quit(); click("PHYCE"); c.waitTicks(3); click("Sandbox"); until("the city again", m -> m.level != null && PhyceClient.here() && m.gui.screen() == null && Town.now != null); c.waitTicks(20); check("the rifle is still there", m -> m.player.getInventory().countItem(Kit.ITEMS.get("rifle")) > 0); quit();
+		quit(); click("PHYCE"); c.waitTicks(3); click("Continue sandbox"); until("the city again", m -> m.level != null && PhyceClient.here() && m.gui.screen() == null && Town.now != null); c.waitTicks(20); check("the rifle is still there", m -> m.player.getInventory().countItem(Kit.ITEMS.get("rifle")) > 0); quit();
+		click("PHYCE"); c.waitTicks(3); shot("title-continue"); click("Sandbox"); c.waitTicks(3); click("Start over? Click again"); until("a new sandbox", m -> m.level != null && PhyceClient.here() && m.gui.screen() == null && Town.now != null); c.waitTicks(20); check("empty pockets and $60", m -> m.player.getInventory().isEmpty() && Hud.money() == 60); quit();
 	}
 	private void rule(String k, boolean v) { c.runOnClient(m -> Rules.set(k, v)); c.waitTicks(2); }
 }

@@ -99,6 +99,6 @@ final class FreeGame extends Game {
 	}
 	@Override void show(JsonObject hud) {}
 	@Override void every(double dt) { if (walk()) { if (!player.getAbilities().flying) fly(); } else if (player.tickCount % 40 == 0) dealers(); }
-	@Override boolean hears(String about, JsonObject o) { if (about.equals("buy") && !walk()) { buy(o); return true; } if (!about.equals("hour") || !walk()) return false; hour(Goods.clamp(o.get("h").getAsDouble(), 0, 24)); return true; }
+	@Override boolean hears(String about, JsonObject o) { if (about.equals("fresh") && !walk()) { progress().flags.remove("begun"); Highs.of(player).body.clear(); player.setHealth(20); Town.now.calm(); place(); return true; } if (about.equals("buy") && !walk()) { buy(o); return true; } if (!about.equals("hour") || !walk()) return false; hour(Goods.clamp(o.get("h").getAsDouble(), 0, 24)); return true; }
 	@Override public void leave(ServerPlayer p) { store(); super.leave(p); }
 }

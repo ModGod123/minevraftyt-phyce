@@ -33,6 +33,8 @@ public class PhyceClient implements ClientModInitializer {
 
 	/** What the title screen asked for: an act to start, or -1 to go on from the save. */
 	static int wanted = -1;
+	/** The next Sandbox starts over, with empty pockets. */
+	static boolean fresh;
 	/** The line being spoken, or null. Kept here so that pausing doesn't lose it. */
 	static JsonObject line;
 
@@ -82,7 +84,7 @@ public class PhyceClient implements ClientModInitializer {
 		Walk.tick(m); Stains.tick(m); Sky.tick(m);
 		while (MAP.consumeClick()) if (!Walk.on()) m.gui.setScreen(new MapScreen()); while (MENU.consumeClick()) m.gui.setScreen(Walk.on() ? new EditorScreen() : Keypad.before(DevScreen::new)); while (GARAGE.consumeClick()) if (!Walk.on()) m.gui.setScreen(Keypad.before(GarageScreen::new));
 		Hud.tick();
-		if (wanted > -2) { if (wanted < 0) say("resume"); else say("start", "act", wanted); wanted = -2; if (Hud.slots()) for (Object[] o : TitleDevScreen.START) { Object[] all = new Object[o.length + 1]; all[0] = "a"; System.arraycopy(o, 0, all, 1, o.length); say("do", all); } TitleDevScreen.START.clear(); }
+		if (wanted > -2) { if (wanted < 0) say("resume"); else say("start", "act", wanted); wanted = -2; if (fresh) say("fresh"); fresh = false; if (Hud.slots()) for (Object[] o : TitleDevScreen.START) { Object[] all = new Object[o.length + 1]; all[0] = "a"; System.arraycopy(o, 0, all, 1, o.length); say("do", all); } TitleDevScreen.START.clear(); }
 		while (USE.consumeClick()) if (m.gui.screen() == null) { if (Walk.on()) Walk.legs(); else say("use"); }
 		if (line != null && m.gui.screen() == null) m.gui.setScreen(new TalkScreen());
 	}
