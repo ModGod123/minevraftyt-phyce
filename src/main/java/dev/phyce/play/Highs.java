@@ -30,14 +30,14 @@ public final class Highs {
 
 	private void tick(ServerPlayer p) {
 		if (p.isDeadOrDying()) body.clear();
-		body.tick(0.05);
+		boolean room = Phyce.isCity(p.level()) && dev.phyce.world.Home.inside(p.position()); body.tick(0.05); body.air(0.05, room);
 		if (p.tickCount % 5 != 0) return;
 		MOVES.forEach((what, attribute) -> {
 			AttributeInstance a = p.getAttribute(attribute); double f = body.feel(what);
 			if (Math.abs(f - 1) < 0.01) a.removeModifier(Phyce.id("high")); else a.addOrUpdateTransientModifier(new AttributeModifier(Phyce.id("high"), f - 1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 		});
 		if ((heal += body.feel("heal") * 0.25) >= 5) { heal = 0; p.heal(1); }
-		String now = picture(body, 0).toString();
+		String now = picture(body, room ? Math.round(body.haze * 50) / 50.0 : 0).toString();
 		if (!now.equals(seen) && ServerPlayNetworking.canSend(p, Msg.TYPE)) { seen = now; ServerPlayNetworking.send(p, new Msg("trip", now)); }
 	}
 

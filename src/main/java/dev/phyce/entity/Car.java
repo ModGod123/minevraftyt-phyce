@@ -37,6 +37,8 @@ public class Car extends VehicleEntity {
 	public static final List<String> PARTS = List.of("hood", "trunk", "front", "rear", "doorL", "doorR", "mirrorL", "mirrorR", "glass", "wheel0", "wheel1", "wheel2", "wheel3");
 	/** The client hears here how hard the car it drives ran into something. */
 	public static DoubleConsumer hit = f -> {};
+	/** Whether the driver at this computer holds the sprint key. Minecraft itself never lets a rider sprint. */
+	public static java.util.function.BooleanSupplier push = () -> false;
 
 	/** Blocks a tick along where it points, and sideways while it slides. */
 	private double speed, slide, pace;
@@ -45,6 +47,8 @@ public class Car extends VehicleEntity {
 	public double nitro = 1; public boolean blowing;
 	/** For the picture only: how far the wheels have rolled, how far they are turned, and how the body leans on its springs. */
 	public float roll, rollO, steer, steerO, sway, swayO, dive, diveO;
+	/** A bike standing on one wheel: degrees up at the front, or at the back below zero. */
+	public float rear, rearO;
 	private double wasSpeed; private int burning, sore;
 	/** Somebody asked for this one, so the city doesn't take it away. */
 	public boolean wanted;
@@ -133,7 +137,7 @@ public class Car extends VehicleEntity {
 			return new Vec3(-w.get(0).getAsDouble(), eye - 1.62 + who.getVehicleAttachmentPoint(this).y, -w.get(2).getAsDouble() - 0.31).yRot((float) Math.toRadians(-getYRot()));
 		}
 		// The kit measures where you sit. Minecraft moves your feet: eyes are 1.62 above them, hips 0.75.
-		double feet = s.get(1).getAsDouble() - (bike() ? 0.75 : 1.07) + who.getVehicleAttachmentPoint(this).y;
+		double feet = s.get(1).getAsDouble() + Math.sin(Math.toRadians(Math.abs(rear))) * 0.5 - (bike() ? 0.75 : 1.07) + who.getVehicleAttachmentPoint(this).y;
 		return new Vec3(-s.get(0).getAsDouble(), feet, -s.get(2).getAsDouble()).yRot((float) Math.toRadians(-getYRot()));
 	}
 	@Override protected void positionRider(Entity who, Entity.MoveFunction move) { super.positionRider(who, move); if (who instanceof Folk f) { f.setYRot(getYRot()); f.setYBodyRot(getYRot()); f.setYHeadRot(getYRot()); } }
@@ -143,7 +147,7 @@ public class Car extends VehicleEntity {
 	@Override public void tick() {
 		if (getHurtTime() > 0) setHurtTime(getHurtTime() - 1);
 		if (getDamage() > 0) setDamage(getDamage() - 1);
-		rollO = roll; steerO = steer; swayO = sway; diveO = dive; double fromX = getX(), fromZ = getZ(); float yaw = getYRot();
+		rollO = roll; steerO = steer; swayO = sway; diveO = dive; rearO = rear; double fromX = getX(), fromZ = getZ(); float yaw = getYRot();
 		super.tick();
 		if (isLocalInstanceAuthoritative()) {
 			drive(); double before = Math.hypot(getDeltaMovement().x, getDeltaMovement().z), fell = getDeltaMovement().y; boolean air = !onGround(); move(MoverType.SELF, getDeltaMovement());
@@ -157,6 +161,7 @@ public class Car extends VehicleEntity {
 		steer += (want - steer) * 0.35f;
 		float soft = (float) (1 / (tune("stiff") * 1.0)), settle = (float) Math.clamp(0.3 * tune("damp"), 0.08, 0.7); boolean bike = bike();
 		sway += ((bike ? Math.clamp(turned * 9f, -42f, 42f) : Math.clamp(-turned * (float) Math.abs(gone) * 1.6f * soft, -7f, 7f)) - sway) * settle; dive += (Math.clamp((float) (gone - wasSpeed) * 70 * soft, -6f, 6f) - dive) * settle; wasSpeed = gone;
+		boolean one = bike && onGround() && isLocalInstanceAuthoritative() && push.getAsBoolean() && getControllingPassenger() instanceof Player p && Math.abs(p.zza) > 0.1; rear += ((!one || Math.abs(gone) < 0.08 ? 0 : ((Player) getControllingPassenger()).zza > 0 ? 34 : -20) - rear) * 0.12f;
 		if (level() instanceof ServerLevel l) serve(l); else if (level().isClientSide()) show();
 	}
 	private Vec3 nose() { double a = Math.toRadians(getYRot()); return new Vec3(-Math.sin(a), 0, Math.cos(a)); }
@@ -182,7 +187,7 @@ public class Car extends VehicleEntity {
 
 	private void drive() {
 		double gas = 0, wheel = 0; boolean brake = false, boost = false, lift = false;
-		if (getControllingPassenger() instanceof Player p) { gas = Math.clamp(p.zza, -1f, 1f); wheel = Math.clamp(p.xxa, -1f, 1f); brake = p.isJumping(); boost = p.isSprinting(); lift = brake; }
+		if (getControllingPassenger() instanceof Player p) { gas = Math.clamp(p.zza, -1f, 1f); wheel = Math.clamp(p.xxa, -1f, 1f); brake = p.isJumping(); boost = push.getAsBoolean(); lift = brake; }
 		else if (driven() && !level().isClientSide()) { double[] w = brain(); gas = w[0]; wheel = w[1]; brake = w[2] > 0; }
 		else if (level().isClientSide()) return;
 		boolean hover = Rules.on("dev.hover") && getControllingPassenger() instanceof Player; if (hover) brake = false;
@@ -197,7 +202,7 @@ public class Car extends VehicleEntity {
 		if (speed > top) speed *= 0.97; if (brake) speed *= 0.95;
 		if (Math.abs(speed) < 0.002) speed = 0;
 		// Turns tighter when slow. Pulling the handbrake, or too much speed, lets the back slide; so does power on the rear wheels.
-		double turn = wheel * Math.clamp(speed * 9, -1.0, 1.0) * (4.6 / (1 + Math.abs(speed) * 2.4)) * tune("steer") * (brake ? 1.5 : 1) + (wheels > 0 ? Math.sin(tickCount * 0.4) * Math.abs(speed) : 0);
+		double turn = wheel * Math.clamp(speed * 9, -1.0, 1.0) * (4.6 / (1 + Math.abs(speed) * 2.4)) * tune("steer") * (brake ? 1.5 : 1) / (1 + Math.abs(rear) * 0.03) + (wheels > 0 ? Math.sin(tickCount * 0.4) * Math.abs(speed) : 0);
 		setYRot((float) (getYRot() - turn));
 		slide += Math.toRadians(turn) * speed * (brake ? 0.9 * (1.5 - tune("balance")) : 0.35 + (drive.equals("rear") && gas > 0 ? 0.25 : 0)); slide *= brake ? 0.93 : Math.max(0.3, 1 - 0.35 * grip);
 		double a = Math.toRadians(getYRot()), fall = onGround() && getDefaultGravity() >= 0 && getDeltaMovement().y <= 0 ? -0.08 : getDeltaMovement().y - getDefaultGravity();

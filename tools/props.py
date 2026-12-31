@@ -196,6 +196,9 @@ def static(seed):
 def tube():
     t = Thing(); t.box(-0.39, -0.01, -0.11, 0.39, 0.001, 0.11, rgb("#c08aff"), 0.002, glow(255)); return [t]
 
+def lens():
+    t = Thing(); n = 20; t.face([(0.13 * math.cos(2 * math.pi * i / n), 0.13 * math.sin(2 * math.pi * i / n), 0.004) for i in range(n)], (1, 1, 1), (20, 0, 255, 255)); return [t]
+
 
 ALL = {"counter": counter, "shelf": shelf, "fridge": fridge, "grill": grill, "grass": grass, "fern": fern, "bottle": bottle, "seeds": lambda: packet("#2f5a48", "#2f8a5a"), "cutting": lambda: packet("#5a3a68", "#8a4ab0"), "soil": lambda: sack("#4a3424", "#d8b070"), "sugar": lambda: sack("#f0ece4", "#ff9ac0", 0.09, 0.16, 0.05), "feed": jug, "bags": bags, "drip": drip, "blades": scissors, "press": press, "pot": pot}
 if __name__ == "__main__":
@@ -208,7 +211,7 @@ if __name__ == "__main__":
             for p in ps: p.p = [(-x, y, -z) for x, y, z in p.p]; p.n = [(-x, y, -z) for x, y, z in p.n]
         write(ROOT / f"meshes/own/{name}.glb", ps); P = [[p.p[i][k] for p in ps for i in range(len(p.p))] for k in range(3)]; index[f"own/{name}"] = {"triangles": sum(len(p.i) for p in ps) // 3, "size": [round(max(v) - min(v), 3) for v in P], "nodes": [p.name for p in ps], "info": {}}
         i = Image.open(ROOT / f"textures/item/own/{name}.png").resize((128, 128)); sheet.alpha_composite(i, (n % 6 * 128, n // 6 * 128)); n += 1
-    for name, ps in [("tube", tube())] + [(f"static_{i}", static(i)) for i in range(4)]: write(ROOT / f"meshes/hand/{name}.glb", ps)
+    for name, ps in [("tube", tube()), ("lens", lens())] + [(f"static_{i}", static(i)) for i in range(4)]: write(ROOT / f"meshes/hand/{name}.glb", ps)
     air = bottle()
     for i, w in enumerate(woods):
         g = w["glow"] if isinstance(w["glow"], str) else f"#{w['glow']:06x}"; picture(air, ROOT / f"textures/item/own/air_{i + 1}.png", rgb(g)); im = Image.open(ROOT / f"textures/item/own/air_{i + 1}.png").resize((128, 128))

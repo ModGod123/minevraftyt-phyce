@@ -56,7 +56,7 @@ public class Stuff extends Item {
 	@Override public ItemStack finishUsingItem(ItemStack s, Level level, LivingEntity who) {
 		if (!(level instanceof ServerLevel world) || !(who instanceof ServerPlayer p)) return s;
 		works(s, p);
-		if (smoked()) puff(world, p, (float) number("cloud", 1));
+		if (smoked()) { puff(world, p, (float) number("cloud", 1)); if (dev.phyce.Phyce.isCity(world) && dev.phyce.world.Home.inside(p.position())) Highs.of(p).body.smoke(0.06 * number("cloud", 1)); }
 		if (uses() == 0 || p.hasInfiniteMaterials() && uses() == 1) return s;
 		int left = s.getOrDefault(Kit.LEFT, uses()) - 1;
 		if (left > 0) s.set(Kit.LEFT, left); else { s.remove(Kit.LEFT); s.shrink(1); }

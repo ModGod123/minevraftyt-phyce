@@ -61,7 +61,7 @@ final class StoryActs {
 	private static void company(StoryStage s) {
 		s.g.body.pin = "lsd"; s.g.still = true;
 		s.locked = s.t(0);
-		s.couch(s.t(1), check(s.t(2), () -> s.g.haze > 0.1));
+		s.couch(s.t(1), check(s.t(2), () -> s.g.body.haze > 0.1));
 		s.g.still = false;
 		s.whisper(s.t(3), 6);
 		s.walls(6);
@@ -91,6 +91,6 @@ final class StoryActs {
 		s.gone();
 		s.rest(1.5);
 		s.g.body.pin = null;
-		s.black(() -> { s.g.body.clear(); s.g.haze = 0; Home.shut(s.g.level); });
+		s.black(() -> { s.g.body.clear(); s.g.body.haze = 0; Home.shut(s.g.level); });
 	}
 }

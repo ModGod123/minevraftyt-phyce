@@ -4,6 +4,7 @@ import dev.phyce.core.*;
 import dev.phyce.entity.*;
 import dev.phyce.play.*;
 import dev.phyce.story.*;
+import dev.phyce.world.Home;
 import java.util.*;
 import java.util.function.Consumer;
 import net.minecraft.server.level.ServerPlayer;
@@ -20,6 +21,7 @@ public class CityScene extends Hands {
 	private void view(String name, double x, double y, double z, double tx, double ty, double tz, int wait) {
 		make(p -> { p.stopRiding(); p.teleportTo(p.level(), x, y, z, Set.of(), 0, 0, true); }); c.waitTicks(4); look(new Vec3(tx, ty, tz)); c.waitTicks(wait); look(new Vec3(tx, ty, tz)); shot("city-" + name);
 	}
+	private static void hour(ServerPlayer p, double h) { var s = p.level().getServer(); s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(), "time set " + Math.round((h + 18) % 24 * 1000)); }
 	private Car car(ServerPlayer p, String kind, int paint, Vec3 at, float yaw) { Car k = new Car(Kit.CAR, p.level()).set(kind, paint); k.wanted = true; k.snapTo(at.x, at.y, at.z, yaw, 0); p.level().addFreshEntity(k); return k; }
 
 	@Override void play() {
@@ -27,6 +29,13 @@ public class CityScene extends Hands {
 		if (c.computeOnClient(m -> m.gui.screen().children().size() == 1)) { click("I understand"); c.waitTicks(3); }
 		shot("title-modes"); click("Sandbox"); until("the city", m -> m.level != null && PhyceClient.here() && m.gui.screen() == null && Town.now != null); c.runOnClient(m -> { Rules.set("dev.god", true); Rules.set("dev.fly", true); m.options.renderDistance().set(10); }); c.waitTicks(100);
 		String only = System.getProperty("phyce.part", "");
+		if (only.equals("3")) {
+			view("signal", 55, 64, 78, 53, 69, 58, 40); for (int i = 0; i < 4; i++) { c.waitTicks(88); shot("signal-" + i); }
+			make(p -> { hour(p, 21); p.level().getEntitiesOfClass(Car.class, p.getBoundingBox().inflate(90)).forEach(Entity::discard); p.startRiding(car(p, "bike", 0x2050c0, new Vec3(45.4, 64, 100), 0), true, true); }); c.runOnClient(m -> { Rules.set("dev.freezeTraffic", true); Rules.set("dev.fly", false); m.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK); m.player.setYRot(60); }); c.waitTicks(20);
+			in.holdKey(o -> o.keyUp); c.waitTicks(20); in.holdKey(o -> o.keySprint); until("the front wheel up", m -> m.player.getVehicle() instanceof Car k && k.rear > 25); shot("wheelie"); in.releaseKey(o -> o.keyUp); in.holdKey(o -> o.keyDown); until("the back wheel up", m -> m.player.getVehicle() instanceof Car k && k.rear < -8); shot("stoppie"); in.releaseKey(o -> o.keyDown); in.releaseKey(o -> o.keySprint); make(p -> { p.stopRiding(); Car k = car(p, "coupe", 0xb01818, new Vec3(45.4, 64, 160), 180); k.tune("nitro", new com.google.gson.JsonPrimitive(true)); p.startRiding(k, true, true); }); c.waitTicks(10); in.holdKey(o -> o.keyUp); in.holdKey(o -> o.keySprint); until("nitro", m -> m.player.getVehicle() instanceof Car k && k.blowing); c.waitTicks(20); shot("nitro"); in.releaseKey(o -> o.keySprint); in.releaseKey(o -> o.keyUp); c.runOnClient(m -> m.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+			make(p -> { p.stopRiding(); Vec3 h = Home.COUCH; p.teleportTo(p.level(), Home.ENTER.x, Home.ENTER.y, Home.ENTER.z, Set.of(), -90, 0, true); Highs.of(p).body.clear(); Highs.of(p).body.haze = 0; p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, Kit.stack(Catalog.of("joint"))); }); c.waitTicks(20); shot("home-clear");
+			in.holdMouseFor(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT, 80); until("smoke in the room", m -> Trip.haze() > 0.05); make(p -> { Highs.of(p).body.clear(); Highs.of(p).body.haze = 0.7; }); until("high from the air alone", m -> Trip.strength() > 0.05); c.waitTicks(100); shot("home-hazy"); quit(); return;
+		}
 		if (only.isEmpty() || only.equals("1")) {
 			view("park", 0.5, 64, 48.5, 0, 66, 20); view("corner", 41, 64, -52, 75, 68, -20, 120); view("street", 50, 64, -30, 50, 67, -140); view("tower", 45, 66, 40, 84, 130, 0); view("plaza", 20, 66, -58, 0, 65, -80); view("carpark", 48, 67, -72, 82, 69, -100);
 			view("shop", -119, 64, 56, -119, 66, 66); view("shop2", 112, 64, 54, 109, 66, 66); view("rows", 250, 64, 330, 285, 72, 390); view("strip", 50, 64, -520, 80, 72, -600); view("suburbs", 40, 70, 545, -40, 66, 600); view("yards", -350, 72, 250, -300, 66, 210); view("harbor", 545, 74, 40, 600, 66, 100);

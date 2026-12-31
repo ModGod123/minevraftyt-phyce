@@ -41,6 +41,8 @@ public final class Body {
 	private final Map<String, Dose> doses = new LinkedHashMap<>();
 	/** The story can hold one substance at full strength. */
 	public String pin;
+	/** Smoke in your room, 0 to 1. */
+	public double haze;
 
 	public void take(String id, double amount) { take(id, "", amount); }
 
@@ -57,6 +59,10 @@ public final class Body {
 	public void tick(double dt) {
 		doses.values().removeIf(d -> { Substance s = ALL.get(d.id); return (d.t += dt / Rules.num("substance." + d.id + ".length")) >= s.on + s.hold + s.off; });
 	}
+
+	public void smoke(double much) { haze = Math.min(1, haze + much); }
+	/** It clears in under seven minutes. Past 30% breathing in there is smoking. */
+	public void air(double dt, boolean inside) { haze = Math.max(0, haze - dt / 400); if (inside && haze > 0.3) take("joint", (haze - 0.3) * dt * 0.03); }
 
 	private static double level(Dose d) {
 		Substance s = ALL.get(d.id);

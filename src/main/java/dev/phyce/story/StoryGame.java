@@ -20,7 +20,6 @@ final class StoryGame extends Game {
 	private static final Vec3 MIRROW = new Vec3(2.5, CityGenerator.STREET, 60.5);
 	final Body body = new Body();
 	/** Smoke in the room, 0 to 1. */
-	double haze;
 	/** Nobody turns up by themselves now. */
 	boolean still;
 	Person mirrow;
@@ -32,12 +31,12 @@ final class StoryGame extends Game {
 	Tale tale() { return (Tale) save.progress; }
 
 	@Override void build() { server.clockManager().setPaused(clock(), true); Home.build(level); }
-	@Override void loaded() { body.clear(); haze = 0; seen = ""; if (player != null) { pockets(); double h = mode.words.start(Math.min(tale().act, mode.words.acts() - 1), "hour"); if (h >= 0) hour(h); } }
+	@Override void loaded() { body.clear(); body.haze = 0; seen = ""; if (player != null) { pockets(); double h = mode.words.start(Math.min(tale().act, mode.words.acts() - 1), "hour"); if (h >= 0) hour(h); } }
 	@Override Stage perform() { return new StoryStage(this); }
 	@Override int steps(int act) { return StoryActs.steps(act); }
 	@Override Progress before(int act) { Tale t = Tale.read(null); for (int i = 0; i < act; i++) StoryActs.after(i, t); if (mode.words.start(act, "money") >= 0) t.money = (int) mode.words.start(act, "money"); return t; }
 	@Override void place() { StoryActs.place(tale().act, tale().step, this); }
-	@Override void halt() { super.halt(); body.clear(); haze = 0; up(); }
+	@Override void halt() { super.halt(); body.clear(); body.haze = 0; up(); }
 
 	/** The original's angles run the other way round from Minecraft's, starting at north. */
 	void street(double x, double z, double yaw) { stand(new Vec3(x + 0.5, CityGenerator.STREET, z + 0.5), (float) (180 - Math.toDegrees(yaw))); }
@@ -62,16 +61,16 @@ final class StoryGame extends Game {
 		if (p != player || stage != null && stage.talking() || tale().items.getOrDefault(item, 0) <= 0) return;
 		tale().items.merge(item, -1, (a, b) -> a + b > 0 ? a + b : null); tale().took.add(item); pockets();
 		body.take(item, item.equals("joint") ? 0.6 : 1);
-		if (item.equals("joint") && Home.inside(player.position())) haze = Math.min(1, haze + 0.16);
+		if (item.equals("joint") && Home.inside(player.position())) body.smoke(0.16);
 		sound(item.equals("joint") ? SoundEvents.FLINTANDSTEEL_USE : SoundEvents.GENERIC_EAT.value(), player.position());
 	}
 
 	@Override void every(double dt) {
 		if (mirrow == null || mirrow.isRemoved()) mirrow = person("w1", MIRROW, 1.06f, 1, 0xffffff);
 		if (player.distanceTo(mirrow) < 14) mirrow.face(player.position());
-		body.tick(dt); haze = Math.max(0, haze - dt / 400);
+		body.tick(dt); body.air(dt, Home.inside(player.position()));
 		if (seat != null && player.getVehicle() != seat) { if (stage != null && stage.locked != null) player.startRiding(seat, true, true); else up(); }
-		JsonObject o = dev.phyce.play.Highs.picture(body, Home.inside(player.position()) ? Math.round(haze * 50) / 50.0 : 0);
+		JsonObject o = dev.phyce.play.Highs.picture(body, Home.inside(player.position()) ? Math.round(body.haze * 50) / 50.0 : 0);
 		if (!o.toString().equals(seen)) { seen = o.toString(); tell("trip", o); }
 	}
 

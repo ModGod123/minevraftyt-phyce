@@ -45,6 +45,7 @@ public class PhyceClient implements ClientModInitializer {
 		ModelLayerRegistry.registerModelLayer(PersonModel.PERSON, PersonModel::person); ModelLayerRegistry.registerModelLayer(PersonModel.WIZARD, PersonModel::wizard);
 		EntityRenderers.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, Things.PERSON, PersonRenderer::new);
 		Settings.load(); Meshes.register(); Trigger.register(); Walk.register(); Stains.register();
+		Car.push = () -> Minecraft.getInstance().options.keySprint.isDown();
 		Car.hit = f -> { if (f > 0.5) say("hit", "f", f); };
 		net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, Phyce.id("mesh"), ItemMesh.Unbaked.CODEC);
 		EntityRenderers.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, Kit.CAR, CarRenderer::new);

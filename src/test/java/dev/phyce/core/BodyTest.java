@@ -16,6 +16,11 @@ public class BodyTest {
 		pass(60); assertEquals(0, b.level("lsd"), 0); assertTrue(b.mix().isEmpty());
 	}
 
+	@Test public void smokeInTheRoomGetsYouHighPast30Percent() {
+		Body b = new Body(); b.smoke(0.28); for (int i = 0; i < 40; i++) b.air(0.5, true); assertEquals(0, b.level("joint"), 0);
+		b.smoke(0.5); double full = b.haze; for (int i = 0; i < 40; i++) { b.tick(0.5); b.air(0.5, false); } assertEquals("outside you breathe something else", 0, b.level("joint"), 0); assertTrue("it clears slowly", b.haze < full && b.haze > full - 0.1);
+		for (int i = 0; i < 40; i++) { b.tick(0.5); b.air(0.5, true); } assertTrue(b.level("joint") > 0.1); b.smoke(9); assertEquals(1, b.haze, 0);
+	}
 	@Test public void aPinHoldsItAtFullStrength() {
 		b.pin = "lsd"; assertEquals(1, b.level("lsd"), 0); pass(1000); assertEquals(1, b.level("lsd"), 0);
 		assertEquals(1, b.mix().get("breathetex").strength(), 1e-9); assertEquals("spectrum", b.mix().get("mandala").palette()); assertEquals(0.4, b.mix().get("huecycle").speed(), 1e-9);

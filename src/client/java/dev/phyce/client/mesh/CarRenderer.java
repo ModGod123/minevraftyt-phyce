@@ -17,7 +17,7 @@ import net.minecraft.util.*;
 import net.minecraft.world.phys.AABB;
 
 public final class CarRenderer extends EntityRenderer<Car, CarRenderer.State> {
-	public static final class State extends EntityRenderState { String kind = "sedan", wheels = "", glow = ""; int paint, lost, dents, tilt; float yaw, roll, steer, sway, dive, height; boolean bike, mine; }
+	public static final class State extends EntityRenderState { String kind = "sedan", wheels = "", glow = ""; int paint, lost, dents, tilt; float yaw, roll, steer, sway, dive, rear, height; boolean bike, mine; }
 	private static final net.minecraft.resources.Identifier SOFT = Phyce.id("textures/misc/soft.png");
 	/** The tuning menu's names, in the order of the kit's wheels. */
 	public static final java.util.List<String> WHEELS = java.util.List.of("Multi-spoke", "Five-spoke", "Rugged steel", "Forged mesh", "Truck");
@@ -28,7 +28,7 @@ public final class CarRenderer extends EntityRenderer<Car, CarRenderer.State> {
 	@Override public void extractRenderState(Car car, State s, float part) {
 		super.extractRenderState(car, s, part);
 		s.kind = car.kind(); s.paint = car.paint(); s.yaw = car.getYRot(part); s.roll = Mth.lerp(part, car.rollO, car.roll); s.steer = Mth.lerp(part, car.steerO, car.steer); s.sway = Mth.lerp(part, car.swayO, car.sway); s.dive = Mth.lerp(part, car.diveO, car.dive);
-		s.lost = car.lost(); s.dents = car.dents(); s.tilt = car.tilt(); s.bike = car.bike(); s.height = (float) car.tune("height"); s.wheels = car.fitted("wheels", ""); s.glow = car.fitted("glow", "");
+		s.rear = Mth.lerp(part, car.rearO, car.rear); s.lost = car.lost(); s.dents = car.dents(); s.tilt = car.tilt(); s.bike = car.bike(); s.height = (float) car.tune("height"); s.wheels = car.fitted("wheels", ""); s.glow = car.fitted("glow", "");
 		var me = Minecraft.getInstance(); s.mine = me.player != null && me.player.getVehicle() == car && car.getControllingPassenger() == me.player && me.options.getCameraType().isFirstPerson();
 		if (Rules.on("dev.rainbow") && Minecraft.getInstance().player != null && Minecraft.getInstance().player.getVehicle() == car) s.paint = java.awt.Color.HSBtoRGB(s.ageInTicks * 0.012f, 0.85f, 1) & 0xffffff;
 	}
@@ -39,6 +39,7 @@ public final class CarRenderer extends EntityRenderer<Car, CarRenderer.State> {
 		at.pushPose(); at.rotate(Axis.YP.rotationDegrees(180 - s.yaw)); double d = Math.sqrt(s.distanceToCameraSq);
 		if (!s.glow.isEmpty() && s.tilt == 0) glow(to, at, ARGB.opaque(Integer.parseInt(s.glow.substring(1), 16)), w * 1.5f, l * 1.15f);
 		if (s.tilt > 0) { at.translate(0, s.tilt == 1 ? w : h, 0); at.rotate(Axis.ZP.rotationDegrees(s.tilt * 90)); if (s.tilt == 1) at.translate(0, -h * 0.4f, 0); }
+		if (s.bike && s.rear != 0) { float back = full.info.getAsJsonArray("wheels").get(s.rear > 0 ? 1 : 0).getAsJsonArray().get(2).getAsFloat(); at.translate(0, 0, back); at.rotate(Axis.XP.rotationDegrees(s.rear)); at.translate(0, 0, -back); }
 		if (s.bike) at.rotate(Axis.ZP.rotationDegrees(-s.sway));
 		float[] bend = s.dents == 0 ? null : new float[] {s.dents & 1023, s.dents >> 10 & 32767, (float) (Math.round(h * 16) * 8 + Rules.num("crash.crease")), l, w};
 		String size = d < 24 ? "" : d < 64 ? "_mid" : "_far", body = "vehicle/" + s.kind + size; Shape shape = Shape.of(body); JsonObject i = shape.info.has("wheels") ? shape.info : full.info;
