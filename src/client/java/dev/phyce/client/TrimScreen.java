@@ -3,7 +3,6 @@ package dev.phyce.client;
 import dev.phyce.core.Scoring;
 import java.util.*;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
@@ -47,11 +46,11 @@ final class TrimScreen extends Screen {
 
 	@Override
 	protected void init() {
-		addRenderableWidget(Button.builder(Component.literal("Leave the table"), b -> onClose()).bounds(width / 2 - 154, height - 28, 150, 20).build());
-		Button next = Button.builder(Component.literal(parts != null ? "Done" : step == 4 ? "Finish" : "Next"), b -> { if (parts != null) onClose(); else advance(); }).bounds(width / 2 + 4, height - 28, 150, 20).build();
-		next.active = parts != null || ready(); addRenderableWidget(next); this.next = next;
+		addRenderableWidget(Menu.button(width / 2 - 154, height - 28, 150, 20, "Leave the table", this::onClose));
+		next = Menu.button(width / 2 + 4, height - 28, 150, 20, parts != null ? "Done" : step == 4 ? "Finish" : "Next", () -> { if (parts != null) onClose(); else advance(); });
+		next.active = parts != null || ready(); addRenderableWidget(next);
 	}
-	private Button next;
+	private Dock.Tap next;
 
 	/** Whether the player may go on early. */
 	private boolean ready() {
@@ -129,10 +128,10 @@ final class TrimScreen extends Screen {
 	public void extractRenderState(GuiGraphicsExtractor g) {
 		long now = System.nanoTime(); run(Math.min(0.1, (now - last) / 1e9)); last = now;
 		if (parts == null) next.active = ready();
-		int names = 0; for (String s : STEPS) names += font.width(s) + 14;
+		int names = 0; for (String s : STEPS) names += Type.width(s) + 14;
 		int nx = width / 2 - names / 2 + 7;
-		for (int i = 0; i < STEPS.length; i++) { g.text(font, STEPS[i], nx, 10, parts == null && i == step ? Hud.YELLOW : i < step || parts != null ? Hud.TEAL : Hud.DIM); nx += font.width(STEPS[i]) + 14; }
-		if (parts == null) g.centeredText(font, HELP[step], width / 2, 24, Hud.TEXT);
+		for (int i = 0; i < STEPS.length; i++) { Type.text(g, STEPS[i], nx, 10, parts == null && i == step ? Hud.YELLOW : i < step || parts != null ? Hud.TEAL : Hud.DIM); nx += Type.width(STEPS[i]) + 14; }
+		if (parts == null) Type.center(g, HELP[step], width / 2, 24, Hud.TEXT);
 		g.pose().pushMatrix(); g.pose().translate(left(), top());
 		for (int i = 0; i < 8; i++) g.fill(0, i * 20, 320, i * 20 + 20, i % 2 == 0 ? 0xff4a2e1f : 0xff533523);
 		g.outline(0, 0, 320, 160, 0xff2c1a12);
@@ -168,7 +167,7 @@ final class TrimScreen extends Screen {
 
 	private void scale(GuiGraphicsExtractor g) {
 		g.fill(110, 96, 210, 120, 0xff8d949a); g.fill(100, 88, 220, 97, 0xffc4cace); g.fill(140, 102, 180, 115, 0xff14231c);
-		g.centeredText(font, String.format(Locale.ROOT, "%.2f", weight), 160, 105, weight > 1.06 ? Hud.RED : 0xff7dffb4);
+		Type.center(g, String.format(Locale.ROOT, "%.2f", weight), 160, 105, weight > 1.06 ? Hud.RED : 0xff7dffb4);
 		int pile = (int) Math.min(26, weight * 22); for (int i = 0; i < pile; i++) { int half = (pile - i) * 3 / 2; g.fill(160 - half, 87 - i, 160 + half, 88 - i, i % 3 == 0 ? 0xff57b98c : 0xff2f7a5c); }
 		if (down || falling > 0) for (int i = 0; i < 6; i++) { int y = (int) ((System.nanoTime() / 6_000_000 + i * 17) % 60); g.fill(156 + i * 37 % 9, y, 158 + i * 37 % 9, y + 2, 0xff4fd0a0); }
 		gauge(g, weight / 1.4, 0.94 / 1.4, 1.06 / 1.4);
@@ -195,14 +194,14 @@ final class TrimScreen extends Screen {
 
 	private void result(GuiGraphicsExtractor g) {
 		double score = Scoring.TRIM.score(parts); g.fill(40, 10, 280, 150, Hud.PANEL);
-		g.centeredText(font, Scoring.TRIM.result(score), 160, 18, Hud.YELLOW);
-		g.centeredText(font, count + (count == 1 ? " bag" : " bags") + ", quality " + Math.round(Scoring.TRIM.quality(quality, score) * 100) + "%", 160, 32, Hud.TEAL);
+		Type.center(g, Scoring.TRIM.result(score), 160, 18, Hud.YELLOW);
+		Type.center(g, count + (count == 1 ? " bag" : " bags") + ", quality " + Math.round(Scoring.TRIM.quality(quality, score) * 100) + "%", 160, 32, Hud.TEAL);
 		String[] names = {STEPS[0], STEPS[1], STEPS[2], STEPS[4]}; int worst = 0;
 		for (int i = 0; i < 4; i++) {
 			if (parts[i] < parts[worst]) worst = i;
-			g.text(font, names[i], 60, 50 + i * 14, Hud.TEXT); g.fill(150, 52 + i * 14, 260, 57 + i * 14, Hud.NIGHT); g.fill(150, 52 + i * 14, 150 + (int) (parts[i] * 110), 57 + i * 14, parts[i] > 0.7 ? Hud.TEAL : parts[i] > 0.45 ? Hud.YELLOW : Hud.RED);
+			Type.text(g, names[i], 60, 50 + i * 14, Hud.TEXT); g.fill(150, 52 + i * 14, 260, 57 + i * 14, Hud.NIGHT); g.fill(150, 52 + i * 14, 150 + (int) (parts[i] * 110), 57 + i * 14, parts[i] > 0.7 ? Hud.TEAL : parts[i] > 0.45 ? Hud.YELLOW : Hud.RED);
 		}
 		String s = parts[worst] > 0.9 ? "Nothing to add. Don’t let it go to your head." : ADVICE[worst]; int y = 112;
-		for (var row : font.split(Component.literal(s), 220)) { g.centeredText(font, row, 160, y, Hud.TEXT); y += 11; }
+		for (var row : Type.split(s, 220)) { Type.center(g, row, 160, y, Hud.TEXT); y += 11; }
 	}
 }

@@ -16,13 +16,15 @@ public final class Held {
 
 	/** For the art test: looks at the hands from another side, in radians about a point 0.4 before the eye. */
 	public static float orbitYaw, orbitPitch, back;
+	/** Also for it: how far from the middle of the picture the sights were in the last frame, as a share of their distance. */
+	public static float off; private static final org.joml.Matrix4f EYE = new org.joml.Matrix4f();
 
 	/** @param down 0 when it is up, 1 when it has just been put away; use goes from 0 to 1 while the use key is held. */
 	public static void draw(SubmitNodeCollector to, ItemStack s, PoseStack at, int light, float part, float down, float swing, float use, float time) {
-		Catalog.Entry e = Kit.entry(s); if (e == null) return;
+		Catalog.Entry e = Kit.entry(s); if (e == null) return; EYE.set(at.last().pose()).invert();
 		at.pushPose(); at.translate(0, -0.45f * down, 0.1f * down); at.rotate(Axis.XP.rotation(-0.6f * down));
 		if (back != 0) { at.translate(0, -0.02f, -0.4f - back); at.rotate(Axis.XP.rotation(orbitPitch)); at.rotate(Axis.YP.rotation(orbitYaw)); at.translate(-0.08f, 0.12f, 0.4f); }
-		at.translate(0.0016f * Mth.sin(time * 0.05f), 0.0022f * Mth.sin(time * 0.083f), 0);
+		float calm = e.kind().equals("gun") ? 1 - 0.8f * Trigger.aim : 1; at.translate(0.0016f * calm * Mth.sin(time * 0.05f), 0.0022f * calm * Mth.sin(time * 0.083f), 0);
 		if (e.kind().equals("gun")) gun(to, s, e, at, light, part); else if (e.kind().equals("melee")) club(to, s, at, light, swing); else small(to, s, e, at, light, swing, use, time);
 		at.popPose();
 	}
@@ -35,6 +37,7 @@ public final class Held {
 		float tilt = Math.clamp(Math.min(load, 1 - load) * 7, 0f, 1f); tilt = load > 0 ? tilt * tilt * (3 - 2 * tilt) : 0;
 		at.translate(Mth.lerp(aim, view[0], -sx), Mth.lerp(aim, view[1], -sy), Mth.lerp(aim, view[2], az)); at.translate(0, -0.03f * tilt, 0.035f * kick);
 		at.rotate(Axis.XP.rotation(0.09f * kick * (1 - 0.5f * aim) + 0.32f * tilt)); at.rotate(Axis.ZP.rotation(-0.42f * tilt)); at.rotate(Axis.YP.rotation(0.12f * tilt));
+		org.joml.Vector3f eye = at.last().pose().transformPosition(sx, sy, 0, new org.joml.Vector3f()); EYE.transformPosition(eye); off = (float) Math.hypot(eye.x, eye.y) / Math.max(0.01f, -eye.z);
 		float travel = i.has("travel") ? i.get("travel").getAsFloat() : 0, out = load > 0.08f && load < 0.92f ? Math.clamp(Math.min((load - 0.08f) * 5, (0.92f - load) * 4), 0f, 1f) : 0; String action = i.has("action") ? i.get("action").getAsString() : "none";
 		ItemMesh.draw(to, s, at, light, true, (p, m) -> {
 			switch (p.name()) {
@@ -68,15 +71,17 @@ public final class Held {
 	/** Things you eat, drink, smoke, throw or put down: held up in one hand, and brought to the mouth. */
 	private static void small(SubmitNodeCollector to, ItemStack s, Catalog.Entry e, PoseStack at, int light, float swing, float use, float time) {
 		Shape shape = Shape.of(ItemMesh.mesh(s, e)); float w = shape.high[0] - shape.low[0], h = shape.high[1] - shape.low[1], d = shape.high[2] - shape.low[2], big = Math.max(w, Math.max(h, d));
-		float k = big > 0.34f ? 0.24f / big : 1, up = Math.clamp(use * 5, 0f, 1f); up = up * up * (3 - 2 * up); boolean thin = Math.max(Math.min(w, h), Math.min(h, d)) * k < 0.022f; float bite = up * 0.012f * Mth.sin(time * 1.3f), hit = Mth.sin(swing * (float) Math.PI);
+		float k = big > 0.34f ? 0.24f / big : big < 0.075f ? 0.075f / big : 1, up = Math.clamp(use * 5, 0f, 1f); up = up * up * (3 - 2 * up); boolean thin = Math.max(Math.min(w, h), Math.min(h, d)) * k < 0.022f || big * k < 0.14f && big <= 0.34f; float bite = up * 0.012f * Mth.sin(time * 1.3f), hit = Mth.sin(swing * (float) Math.PI);
 		at.translate(Mth.lerp(up, 0.17f, 0.03f), Mth.lerp(up, -0.19f, -0.115f) + bite, Mth.lerp(up, -0.4f, -0.27f) - 0.12f * hit); at.rotate(Axis.YP.rotation(0.35f * (1 - up))); at.rotate(Axis.XP.rotation(0.15f + 0.35f * up - 0.5f * hit));
-		at.pushPose(); at.scale(k, k, k);
+		// Some models stand on their origin and some hang from it; here their middle is what counts.
+		float cx = (shape.low[0] + shape.high[0]) / 2, cy = (shape.low[1] + shape.high[1]) / 2, cz = (shape.low[2] + shape.high[2]) / 2, rise = thin ? 0.05f : Math.min(0.055f, h * k / 2);
+		at.pushPose(); at.translate(0, rise, 0); at.scale(k, k, k);
 		if (big > 0.34f) at.rotate(Axis.YP.rotation(0.6f));
-		at.translate(0, 0, 0); ItemMesh.draw(to, s, at, light, true, null); at.popPose();
+		at.translate(-cx, -cy, -cz); ItemMesh.draw(to, s, at, light, true, null); at.popPose();
 		// The hand comes from the lower right: fingertips on something thin, or wrapped round a can.
-		float low = shape.low[1] * k, side = shape.high[0] * k;
-		if (big > 0.34f) { at.translate(0.02f, low - 0.02f, 0.06f); at.rotate(Axis.YP.rotation(0.3f)); at.rotate(Axis.XP.rotation(0.25f)); at.rotate(Axis.ZP.rotation(3.0f)); Hand.draw(to, true, Hand.PALM, at, light, -0.5f, 0); }
-		else if (thin) { at.translate(0.052f, -0.055f, 0.085f + Math.max(0, shape.high[2] * k)); at.rotate(Axis.YP.rotation(0.45f)); at.rotate(Axis.XP.rotation(0.55f)); at.rotate(Axis.ZP.rotation(-0.75f)); Hand.draw(to, true, e.kind().equals("smoke") ? Hand.CIG : Hand.PINCH, at, light, 0.25f, 0.2f); }
-		else { at.translate(side + 0.022f, (low + shape.high[1] * k) / 2 - 0.01f, 0.075f); at.rotate(Axis.YP.rotation(0.2f)); at.rotate(Axis.XP.rotation(0.1f)); at.rotate(Axis.ZP.rotation(-1.45f)); Hand.draw(to, true, w * k > 0.09f ? Hand.CUP : Hand.WRAP, at, light, 0.3f, 0.35f); }
+		float low = rise - h * k / 2, side = w * k / 2;
+		if (big > 0.34f) { at.translate(0.02f, low - 0.03f, 0.06f); at.rotate(Axis.YP.rotation(0.3f)); at.rotate(Axis.XP.rotation(0.25f)); at.rotate(Axis.ZP.rotation(3.0f)); Hand.draw(to, true, Hand.PALM, at, light, -0.5f, 0); }
+		else if (thin) { at.translate(0.052f, rise - 0.055f, 0.085f + d * k / 2); at.rotate(Axis.YP.rotation(0.45f)); at.rotate(Axis.XP.rotation(0.55f)); at.rotate(Axis.ZP.rotation(-0.75f)); Hand.draw(to, true, e.kind().equals("smoke") ? Hand.CIG : Hand.PINCH, at, light, 0.25f, 0.2f); }
+		else { at.translate(side + 0.022f, rise - 0.01f, 0.075f); at.rotate(Axis.YP.rotation(0.2f)); at.rotate(Axis.XP.rotation(0.1f)); at.rotate(Axis.ZP.rotation(-1.45f)); Hand.draw(to, true, w * k > 0.09f ? Hand.CUP : Hand.WRAP, at, light, 0.3f, 0.35f); }
 	}
 }

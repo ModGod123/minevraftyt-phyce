@@ -139,6 +139,10 @@ def bags():
     t = Thing()
     for i in range(9): y = i * 0.007; a = R.uniform(-0.012, 0.012); t.box(-0.08 + a, y, -0.055 - a, 0.08 + a, y + 0.006, 0.055 - a, (0.86, 0.9, 0.93), 0.002, (30, 0, 0, 0)); t.box(-0.08 + a, y + 0.001, 0.045 - a, 0.08 + a, y + 0.0068, 0.05 - a, rgb("#c8302a"), 0.001)
     return [t]
+def pot():
+    t = Thing(); c = rgb("#b5623c"); t.lathe(0, 0, [(0, 0), (0, 0.105), (0.19, 0.145), (0.19, 0.162), (0.235, 0.168), (0.235, 0.146), (0.2, 0.138), (0.2, 0, rgb("#2e2018"))], c, 28, (200, 0, 0, 0))
+    for i in range(26): a = R.random() * 6.28; r = R.uniform(0, 0.125); t.lathe(r * math.cos(a), r * math.sin(a), [(0.197, 0), (0.202, R.uniform(0.006, 0.014)), (0.21, 0)], rgb(R.choice(["#3a2a1e", "#4a3626", "#271b14"])), 6, (230, 0, 0, 0))
+    return [t]
 def drip():
     t = Thing(); P = lambda i: ((0.1 + 0.004 * math.sin(i * 0.5)) * math.cos(i * 0.33), 0.01 + i * 0.0006, (0.1 + 0.004 * math.sin(i * 0.5)) * math.sin(i * 0.33))
     for i in range(78): t.rod(P(i), P(i + 1), 0.0075, rgb("#2a2f34"))
@@ -178,7 +182,22 @@ def picture(pieces, path, paint=(1, 1, 1), size=64, yaw=0.6, pitch=0.42):
     im = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8), "RGBA"); im = Image.alpha_composite(Image.new("RGBA", im.size), im).resize((size, size), Image.LANCZOS); path.parent.mkdir(parents=True, exist_ok=True); im.save(path)
 
 
-ALL = {"counter": counter, "shelf": shelf, "fridge": fridge, "grill": grill, "grass": grass, "fern": fern, "bottle": bottle, "seeds": lambda: packet("#2f5a48", "#2f8a5a"), "cutting": lambda: packet("#5a3a68", "#8a4ab0"), "soil": lambda: sack("#4a3424", "#d8b070"), "sugar": lambda: sack("#f0ece4", "#ff9ac0", 0.09, 0.16, 0.05), "feed": jug, "bags": bags, "drip": drip, "blades": scissors, "press": press}
+def static(seed):
+    """The television's picture: snow, with a word in it."""
+    t = Thing(); r = random.Random(seed); w, h = 42, 30; font = {"A": "0e11111f111111", "G": "0e11101713110f", "I": "0e04040404040e", "N": "11191915131311"}; on = set()
+    for i, ch in enumerate("AGAIN"):
+        for y in range(7):
+            for x in range(5):
+                if int(font[ch][y * 2:y * 2 + 2], 16) >> (4 - x) & 1: on.add((6 + i * 6 + x, 18 - y))
+    for x in range(w):
+        for y in range(h):
+            v = 0.97 if (x, y) in on else r.choice((0.05, 0.12, 0.2, 0.35, 0.5)) * (0.35 if 4 < x < 37 and 10 < y < 20 else 1); X = 0.42 - x * 0.02; Y = 0.53 + y * 0.02; t.face([(X, Y, -0.226), (X - 0.02, Y, -0.226), (X - 0.02, Y + 0.02, -0.226), (X, Y + 0.02, -0.226)], (v, v, v * 1.04 if v < 0.9 else 1), glow(200))
+    return [t]
+def tube():
+    t = Thing(); t.box(-0.39, -0.01, -0.11, 0.39, 0.001, 0.11, rgb("#c08aff"), 0.002, glow(255)); return [t]
+
+
+ALL = {"counter": counter, "shelf": shelf, "fridge": fridge, "grill": grill, "grass": grass, "fern": fern, "bottle": bottle, "seeds": lambda: packet("#2f5a48", "#2f8a5a"), "cutting": lambda: packet("#5a3a68", "#8a4ab0"), "soil": lambda: sack("#4a3424", "#d8b070"), "sugar": lambda: sack("#f0ece4", "#ff9ac0", 0.09, 0.16, 0.05), "feed": jug, "bags": bags, "drip": drip, "blades": scissors, "press": press, "pot": pot}
 if __name__ == "__main__":
     import json
     woods = json.load(open(ROOT.parent.parent / "data/phyce/woods.json")); woods = woods["woods"] if isinstance(woods, dict) else woods; sheet = Image.new("RGBA", (128 * 6, 128 * 6), (60, 44, 72, 255)); n = 0
@@ -189,6 +208,7 @@ if __name__ == "__main__":
             for p in ps: p.p = [(-x, y, -z) for x, y, z in p.p]; p.n = [(-x, y, -z) for x, y, z in p.n]
         write(ROOT / f"meshes/own/{name}.glb", ps); P = [[p.p[i][k] for p in ps for i in range(len(p.p))] for k in range(3)]; index[f"own/{name}"] = {"triangles": sum(len(p.i) for p in ps) // 3, "size": [round(max(v) - min(v), 3) for v in P], "nodes": [p.name for p in ps], "info": {}}
         i = Image.open(ROOT / f"textures/item/own/{name}.png").resize((128, 128)); sheet.alpha_composite(i, (n % 6 * 128, n // 6 * 128)); n += 1
+    for name, ps in [("tube", tube())] + [(f"static_{i}", static(i)) for i in range(4)]: write(ROOT / f"meshes/hand/{name}.glb", ps)
     air = bottle()
     for i, w in enumerate(woods):
         g = w["glow"] if isinstance(w["glow"], str) else f"#{w['glow']:06x}"; picture(air, ROOT / f"textures/item/own/air_{i + 1}.png", rgb(g)); im = Image.open(ROOT / f"textures/item/own/air_{i + 1}.png").resize((128, 128))

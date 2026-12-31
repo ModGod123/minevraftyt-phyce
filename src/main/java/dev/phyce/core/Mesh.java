@@ -18,6 +18,9 @@ public final class Mesh {
 	/** Where hands, wheels, muzzles and the like go. Empty for most models. */
 	public final JsonObject info;
 
+	/** The simpler model for far away, or the same one where the kit made none. */
+	public static String far(String name) { return Set.of("wood/eyeball", "wood/jelly", "wood/stag", "wood/whale").contains(name) ? name : name + "_far"; }
+
 	private Mesh(JsonObject info) { this.info = info; }
 
 	public static Mesh read(InputStream in) throws IOException {

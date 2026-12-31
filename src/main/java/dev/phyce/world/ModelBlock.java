@@ -35,6 +35,11 @@ public class ModelBlock extends BaseEntityBlock {
 	/** How high you sit, on what can be sat on. */
 	private static final Map<String, Double> SEATS = Map.of("home_couch", 0.42, "den_stool", 0.62, "den_cot", 0.5, "street_bench", 0.45, "wood_eyeball", 1.7);
 
+	/** What the kit built looking another way than +z, in sixteenths of a turn. */
+	private static final Map<String, Integer> FRONT = Map.of("home_television", 8, "home_speaker", 8, "den_stove", 8, "den_laptop", 8, "den_photographs", 8, "home_bookshelf", 12, "den_jar_shelf", 12);
+	/** The TURN at which its front looks the way a couch's does at t. */
+	public static int facing(String item, int t) { return t + FRONT.getOrDefault(item, 0) & 15; }
+
 	public final Catalog.Entry entry;
 	private final Map<BlockState, VoxelShape> shapes = new HashMap<>();
 
@@ -80,7 +85,7 @@ public class ModelBlock extends BaseEntityBlock {
 		private final Catalog.Entry entry;
 		public Placer(Block b, Properties p, Catalog.Entry e) { super(b, p); entry = e; }
 		@Override protected BlockState getPlacementState(BlockPlaceContext c) {
-			String v = Kit.variant(c.getItemInHand()); BlockState s = getBlock().defaultBlockState().setValue(TURN, RotationSegment.convertToSegment(c.getRotation())).setValue(SIZE, v.equals("small") ? 0 : v.equals("giant") ? 2 : 1);
+			String v = Kit.variant(c.getItemInHand()); BlockState s = getBlock().defaultBlockState().setValue(TURN, facing(entry.item(), RotationSegment.convertToSegment(c.getRotation()))).setValue(SIZE, v.equals("small") ? 0 : v.equals("giant") ? 2 : 1);
 			return canPlace(c, s) ? s : null;
 		}
 		@Override public Component getName(ItemStack s) { return Kit.name(s, entry); }

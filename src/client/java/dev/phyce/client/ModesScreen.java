@@ -5,7 +5,6 @@ import java.io.IOException;
 import java.nio.file.*;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
@@ -22,27 +21,27 @@ final class ModesScreen extends Screen {
 	@Override
 	protected void init() {
 		if (!warned()) {
-			addRenderableWidget(Button.builder(Component.literal("I understand"), b -> { try { Files.writeString(SEEN, ""); } catch (IOException e) { dev.phyce.Phyce.LOG.error("Can't remember the warning", e); minecraft.gui.setScreen(new ActsScreen(this, Mode.STORY)); return; } rebuildWidgets(); }).bounds(width / 2 - 100, height - 60, 200, 20).build());
+			addRenderableWidget(Menu.button(width / 2 - 100, height - 60, 200, 20, "I understand", () -> { try { Files.writeString(SEEN, ""); } catch (IOException e) { dev.phyce.Phyce.LOG.error("Can't remember the warning", e); minecraft.gui.setScreen(new ActsScreen(this, Mode.STORY)); return; } rebuildWidgets(); }));
 			return;
 		}
 		int y = height / 2 - 50;
 		for (String s : new String[] {"Story", "Dealer", "Sandbox", "Trippy walk"}) {
 			Mode mode = s.equals("Story") ? Mode.STORY : s.equals("Dealer") ? Mode.DEALER : s.equals("Sandbox") ? Mode.SANDBOX : Mode.WALK;
-			Button b = Button.builder(Component.literal(s), x -> { if (mode.words != null) minecraft.gui.setScreen(new ActsScreen(this, mode)); else if (mode == Mode.WALK) minecraft.gui.setScreen(new WoodsScreen(this)); else { PhyceClient.wanted = -1; ActsScreen.world(minecraft, mode, this); } }).bounds(width / 2 - 100, y, 200, 20).build();
-			addRenderableWidget(b); y += 24;
+			addRenderableWidget(Menu.button(width / 2 - 100, y, 200, 20, s, () -> { if (mode.words != null) minecraft.gui.setScreen(new ActsScreen(this, mode)); else if (mode == Mode.WALK) minecraft.gui.setScreen(new WoodsScreen(this)); else { PhyceClient.wanted = -1; ActsScreen.world(minecraft, mode, this); } })); y += 24;
 		}
-		addRenderableWidget(Button.builder(Component.literal("Dev menu"), b -> minecraft.gui.setScreen(new TitleDevScreen(this))).bounds(width / 2 - 100, y + 8, 98, 20).build());
-		addRenderableWidget(Button.builder(Component.translatable("gui.back"), b -> onClose()).bounds(width / 2 + 2, y + 8, 98, 20).build());
+		addRenderableWidget(Menu.button(width / 2 - 100, y + 8, 98, 20, "Dev menu", () -> minecraft.gui.setScreen(new TitleDevScreen(this))));
+		addRenderableWidget(Menu.button(width / 2 + 2, y + 8, 98, 20, "Back", this::onClose));
 	}
 
+	@Override public void extractBackground(GuiGraphicsExtractor g) { Menu.back(g, width, height); }
 	@Override public void onClose() { minecraft.gui.setScreen(back); }
 
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor g) {
 		super.extractRenderState(g);
-		g.pose().pushMatrix(); g.pose().translate(width / 2f, Math.max(16, height / 2f - 100)); g.pose().scale(3, 3); g.centeredText(font, "PHYCE", 0, 0, Hud.YELLOW); g.pose().popMatrix();
+		Menu.logo(g, width / 2f, Math.max(16, height / 2f - 100), 4);
 		if (warned()) return;
-		int y = height / 2 - 40; g.centeredText(font, "Photosensitivity warning", width / 2, y, Hud.PINK);
-		for (var row : font.split(Component.literal(WARNING), Math.min(320, width - 40))) { y += 12; g.centeredText(font, row, width / 2, y + 4, Hud.TEXT); }
+		int y = height / 2 - 40; Type.center(g, "Photosensitivity warning", width / 2, y, Hud.PINK);
+		for (var row : Type.split(WARNING, Math.min(320, width - 40))) { y += 12; Type.center(g, row, width / 2, y + 4, Hud.TEXT); }
 	}
 }

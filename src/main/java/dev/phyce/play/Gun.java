@@ -45,8 +45,8 @@ public final class Gun extends Stuff {
 	public int spare(ItemStack s) { return s.getOrDefault(Kit.SPARE, stats(s).mag() * 6); }
 	private static boolean endless(ServerPlayer p) { return Rules.on("dev.ammo") || p.hasInfiniteMaterials(); }
 
-	/** Right click aims; the client does that by itself while the key is down. */
-	@Override public InteractionResult use(Level level, Player player, InteractionHand hand) { return InteractionResult.CONSUME; }
+	/** Right click aims; the client does that by itself while the key is down. A use that succeeds would make Minecraft lower the gun again and again. */
+	@Override public InteractionResult use(Level level, Player player, InteractionHand hand) { return InteractionResult.PASS; }
 	@Override public boolean canDestroyBlock(ItemStack s, net.minecraft.world.level.block.state.BlockState b, Level l, net.minecraft.core.BlockPos p, LivingEntity who) { return false; }
 
 	public static void clear() { NEXT.clear(); }

@@ -55,9 +55,9 @@ final class Hud {
 		if (text("mode").equals("SANDBOX")) city(g, f, m, w, h); Stains.lens(g);
 		if (state.has("mark")) { JsonObject o = state.getAsJsonObject("mark"); mark(g, f, m, w, h, new Vec3(o.get("x").getAsDouble(), o.get("y").getAsDouble(), o.get("z").getAsDouble()), YELLOW); } else if (MapScreen.waypoint != null && !Walk.on()) mark(g, f, m, w, h, MapScreen.waypoint.add(0, 1.5, 0), PINK);
 		for (int i = 0; i < toasts.size(); i++) {
-			String s = toasts.get(i).text; List<FormattedCharSequence> rows = f.split(Component.literal(s), 150); int y = 44 + i * 30;
+			String s = toasts.get(i).text; List<FormattedCharSequence> rows = Type.split(s, 150); int y = 44 + i * 30;
 			g.fill(w - 164, y - 4, w - 6, y + rows.size() * 10 + 2, PANEL);
-			for (int r = 0; r < rows.size(); r++) g.text(f, rows.get(r), w - 158, y + r * 10, TEXT);
+			for (int r = 0; r < rows.size(); r++) Type.text(g, rows.get(r), w - 158, y + r * 10, TEXT);
 		}
 		if (state.has("prompt") && m.gui.screen() == null) prompt(g, f, w, h);
 		if (captionEnd > ticks) centered(g, f, caption, w, h - 62, TEXT, fade(captionEnd));
@@ -65,8 +65,8 @@ final class Hud {
 			int a = fade(titleEnd);
 			g.fill(0, h / 2 - 34, w, h / 2 + 26, a * 3 / 4 << 24 | NIGHT & 0xffffff);
 			g.pose().pushMatrix(); g.pose().translate(w / 2f, h / 2f - 24); g.pose().scale(2.5f, 2.5f);
-			g.text(f, title, -f.width(title) / 2, 0, a << 24 | YELLOW & 0xffffff, false); g.pose().popMatrix();
-			g.centeredText(f, about, w / 2, h / 2 + 8, a << 24 | TEXT & 0xffffff);
+			Type.text(g, title, -Type.width(title) / 2, 0, a << 24 | YELLOW & 0xffffff, false); g.pose().popMatrix();
+			Type.center(g, about, w / 2, h / 2 + 8, a << 24 | TEXT & 0xffffff);
 		}
 		if (black > 0) g.fill(0, 0, w, h, Math.min(255, black * 32) << 24);
 	}
@@ -75,24 +75,24 @@ final class Hud {
 	private static int fade(int end) { return Math.clamp((end - ticks) * 20, 5, 255); }
 
 	static void centered(GuiGraphicsExtractor g, Font f, String s, int w, int y, int color, int alpha) {
-		List<FormattedCharSequence> rows = f.split(Component.literal(s), Math.min(340, w - 40)); int wide = rows.stream().mapToInt(f::width).max().orElse(0);
+		List<FormattedCharSequence> rows = Type.split(s, Math.min(340, w - 40)); int wide = rows.stream().mapToInt(Type::width).max().orElse(0);
 		g.fill(w / 2 - wide / 2 - 6, y - 5, w / 2 + wide / 2 + 6, y + rows.size() * 11 + 2, alpha * 7 / 8 << 24 | PANEL & 0xffffff);
-		for (int r = 0; r < rows.size(); r++) g.centeredText(f, rows.get(r), w / 2, y + r * 11, alpha << 24 | color & 0xffffff);
+		for (int r = 0; r < rows.size(); r++) Type.center(g, rows.get(r), w / 2, y + r * 11, alpha << 24 | color & 0xffffff);
 	}
 
 	private static void corner(GuiGraphicsExtractor g, Font f, int w) {
-		int y = 8; g.text(f, "$" + state.get("money").getAsInt(), 8, y, TEAL); y += 13;
-		if (leaf() > 0) { g.text(f, "Leaf " + state.get("leaf").getAsInt(), 8, y, DIM); y += 11; }
+		int y = 8; Type.text(g, "$" + state.get("money").getAsInt(), 8, y, TEAL); y += 13;
+		if (leaf() > 0) { Type.text(g, "Leaf " + state.get("leaf").getAsInt(), 8, y, DIM); y += 11; }
 		int x = 8;
 		if (state.has("goods")) for (var e : state.getAsJsonObject("goods").entrySet()) {
 			Goods.Product p = Goods.PRODUCTS.get(e.getKey()); String s = p.name() + " " + e.getValue().getAsInt();
-			g.fill(x, y + 2, x + 5, y + 7, 0xff000000 | p.color()); g.text(f, s, x + 8, y, TEXT); x += f.width(s) + 18;
+			g.fill(x, y + 2, x + 5, y + 7, 0xff000000 | p.color()); Type.text(g, s, x + 8, y, TEXT); x += Type.width(s) + 18;
 		}
 		if (x > 8) y += 13;
-		if (state.has("goal")) for (FormattedCharSequence row : f.split(Component.literal(state.get("goal").getAsString()), Math.min(220, w / 2))) { g.text(f, row, 8, y, YELLOW); y += 10; }
+		if (state.has("goal")) for (FormattedCharSequence row : Type.split(state.get("goal").getAsString(), Math.min(220, w / 2))) { Type.text(g, row, 8, y, YELLOW); y += 10; }
 		if (state.has("checks")) for (var e : state.getAsJsonArray("checks")) {
 			JsonObject c = e.getAsJsonObject(); boolean done = c.get("done").getAsBoolean(); y += 2;
-			g.outline(9, y, 7, 7, done ? TEAL : DIM); if (done) g.fill(11, y + 2, 14, y + 5, TEAL); g.text(f, c.get("text").getAsString(), 20, y, done ? DIM : TEXT); y += 9;
+			g.outline(9, y, 7, 7, done ? TEAL : DIM); if (done) g.fill(11, y + 2, 14, y + 5, TEAL); Type.text(g, c.get("text").getAsString(), 20, y, done ? DIM : TEXT); y += 9;
 		}
 	}
 
@@ -101,7 +101,7 @@ final class Hud {
 
 	/** Stars, health, nitro and the small map. */
 	private static void city(GuiGraphicsExtractor g, Font f, Minecraft m, int w, int h) {
-		int n = stars(); if (n > 0) { boolean lost = state.getAsJsonObject("police").get("search").getAsBoolean(); g.pose().pushMatrix(); g.pose().translate(w - 12, 8); g.pose().scale(1.6f, 1.6f); for (int i = 0; i < 5; i++) g.text(f, "★", -9 * (5 - i), 0, i < n && !(lost && ticks / 6 % 2 == 0) ? YELLOW : 0x60f8f1fc); g.pose().popMatrix(); }
+		int n = stars(); if (n > 0) { boolean lost = state.getAsJsonObject("police").get("search").getAsBoolean(); g.pose().pushMatrix(); g.pose().translate(w - 12, 8); g.pose().scale(1.6f, 1.6f); for (int i = 0; i < 5; i++) Type.text(g, "★", -9 * (5 - i), 0, i < n && !(lost && ticks / 6 % 2 == 0) ? YELLOW : 0x60f8f1fc); g.pose().popMatrix(); }
 		int s = 58, x = 10, y = h - s - 26; g.fill(x - 2, y - 2, x + s + 2, y + s + 2, TEAL); MapScreen.paint(g, x, y, x + s, y + s, m.player.getX(), m.player.getZ(), 0.3, false);
 		float full = Math.clamp(m.player.getHealth() / m.player.getMaxHealth(), 0f, 1f); g.fill(x - 2, y + s + 5, x + s + 2, y + s + 9, PANEL); g.fill(x - 2, y + s + 5, x - 2 + (int) ((s + 4) * full), y + s + 9, full > 0.3f ? TEAL : RED);
 		if (m.player.getVehicle() instanceof dev.phyce.entity.Car c && c.hasNitro()) { g.fill(w - 72, h - 8, w - 12, h - 5, PANEL); g.fill(w - 72, h - 8, w - 72 + (int) (60 * c.nitro), h - 5, 0xff5fd8ff); }
@@ -109,9 +109,9 @@ final class Hud {
 
 	private static void prompt(GuiGraphicsExtractor g, Font f, int w, int h) {
 		String key = PhyceClient.USE.getTranslatedKeyMessage().getString().toUpperCase(Locale.ROOT), s = state.get("prompt").getAsString();
-		int k = f.width(key) + 8, all = k + 6 + f.width(s), x = w / 2 - all / 2, y = h / 2 + 26;
+		int k = Type.width(key) + 8, all = k + 6 + Type.width(s), x = w / 2 - all / 2, y = h / 2 + 26;
 		g.fill(x - 5, y - 5, x + all + 5, y + 13, PANEL);
-		g.fill(x, y - 2, x + k, y + 10, YELLOW); g.text(f, key, x + 4, y, NIGHT, false); g.text(f, s, x + k + 6, y, TEXT);
+		g.fill(x, y - 2, x + k, y + 10, YELLOW); Type.text(g, key, x + 4, y, NIGHT, false); Type.text(g, s, x + k + 6, y, TEXT);
 		if (state.has("busy")) g.fill(x - 5, y + 13, x - 5 + (int) ((all + 10) * state.get("busy").getAsDouble()), y + 15, TEAL);
 	}
 
@@ -125,6 +125,6 @@ final class Hud {
 		if (depth < 0.1) { x = Math.signum(side) * w; y = 0; }
 		int px = (int) Math.clamp(w / 2.0 + x, 12, w - 12), py = (int) Math.clamp(h / 2.0 + y, 12, h - 40);
 		for (int i = -4; i <= 4; i++) { int r = 4 - Math.abs(i); g.fill(px - r, py + i, px + r + 1, py + i + 1, color); }
-		int blocks = (int) to.length(); if (blocks > 3) g.centeredText(f, blocks + " m", px, py + 8, TEXT);
+		int blocks = (int) to.length(); if (blocks > 3) Type.center(g, blocks + " m", px, py + 8, TEXT);
 	}
 }

@@ -50,7 +50,7 @@ abstract class Dock extends Screen {
 
 	/** A heading. */
 	void head(String s) { line(); y += 5; put(new Words(left, y, room(), 11, s, Hud.YELLOW)); y += 13; }
-	void text(String s) { line(); for (var row : font.split(Component.literal(s), room())) { put(new Words(left, y, room(), 10, row, Hud.DIM)); y += 10; } y += 3; }
+	void text(String s) { line(); for (var row : Type.split(s, room())) { put(new Words(left, y, room(), 10, row, Hud.DIM)); y += 10; } y += 3; }
 	/** A button that takes this share of the line: 0.5 puts two side by side. */
 	void tap(String s, double share, Runnable go) { tap(s, share, go, () -> false); }
 	void tap(String s, double share, Runnable go, BooleanSupplier lit) {
@@ -73,7 +73,7 @@ abstract class Dock extends Screen {
 	@Override public boolean isPauseScreen() { return false; }
 	@Override public void extractBackground(GuiGraphicsExtractor g) { g.fill(0, 0, wide(), height, INK); g.fill(wide(), 0, wide() + 2, height, 0xff5a3a78); }
 	@Override public void extractRenderState(GuiGraphicsExtractor g) {
-		g.fill(0, 0, wide(), 20, 0xff130a1a); super.extractRenderState(g); if (children().stream().noneMatch(w -> w instanceof Tap t && t.getMessage().equals(title))) g.text(font, title, 8, 6, Hud.YELLOW);
+		g.fill(0, 0, wide(), 20, 0xff130a1a); super.extractRenderState(g); if (children().stream().noneMatch(w -> w instanceof Tap t && t.getMessage().equals(title))) Type.text(g, title.getString(), 8, 6, Hud.YELLOW);
 		if (deep > height - 10) { int run = height - 24, bar = Math.max(12, run * run / deep); g.fill(wide() - 4, 22 + (run - bar) * scroll / Math.max(1, deep - height + 10), wide() - 2, 22 + (run - bar) * scroll / Math.max(1, deep - height + 10) + bar, 0xff7a5a98); }
 	}
 	@Override public boolean mouseScrolled(double mx, double my, double sx, double sy) { if (mx > wide()) return false; int was = scroll; scroll = Math.clamp((int) (scroll - sy * 24), 0, Math.max(0, deep - height + 10)); if (was != scroll) redo(); return true; }
@@ -122,7 +122,7 @@ abstract class Dock extends Screen {
 		@Override public void extractWidgetRenderState(GuiGraphicsExtractor g) {
 			Font f = Minecraft.getInstance().font; double v = Math.clamp((is.getAsDouble() - low) / (high - low), 0, 1); int half = getWidth() * 48 / 100, from = getX() + half, run = getWidth() - half - 34, m = getY() + getHeight() / 2; String s = say.apply(is.getAsDouble());
 			g.fill(getX(), getY(), getRight(), getBottom(), isHovered() ? OVER : ROW); fit(g, name, getX() + 5, getY() + 3, half - 9, Hud.TEXT, false);
-			g.fill(from, m - 1, from + run, m + 1, 0xff5a4a68); g.fill(from, m - 1, from + (int) (run * v), m + 1, Hud.YELLOW); g.fill(from + (int) (run * v) - 2, m - 4, from + (int) (run * v) + 2, m + 4, 0xfff8f1fc); g.text(f, s, getRight() - 4 - f.width(s), getY() + 3, Hud.DIM);
+			g.fill(from, m - 1, from + run, m + 1, 0xff5a4a68); g.fill(from, m - 1, from + (int) (run * v), m + 1, Hud.YELLOW); g.fill(from + (int) (run * v) - 2, m - 4, from + (int) (run * v) + 2, m + 4, 0xfff8f1fc); Type.text(g, s, getRight() - 4 - Type.width(s), getY() + 3, Hud.DIM);
 		}
 		// The bar is only the right half; the vanilla slider takes the whole width.
 		@Override public void onClick(MouseButtonEvent e, boolean twice) { to(e.x()); }
@@ -132,14 +132,14 @@ abstract class Dock extends Screen {
 
 	/** One line, made smaller until it fits. The dock is narrow and Minecraft's letters are big. */
 	static void fit(GuiGraphicsExtractor g, String s, int x, int y, int room, int color, boolean center) {
-		Font f = Minecraft.getInstance().font; int w = f.width(s); float k = Math.clamp(room / (float) Math.max(1, w), 0.5f, 0.82f); if (w * k > room) { s = f.plainSubstrByWidth(s, (int) (room / k)); w = f.width(s); }
-		g.pose().pushMatrix(); g.pose().translate(center ? x + (room - w * k) / 2 : x, y + (1 - k) * 4); g.pose().scale(k, k); g.text(f, s, 0, 0, color, color != Hud.NIGHT); g.pose().popMatrix();
+		int w = Type.width(s); float k = Math.clamp(room / (float) Math.max(1, w), 0.5f, 0.95f); if (w * k > room) { s = Type.cut(s, (int) (room / k)); w = Type.width(s); }
+		g.pose().pushMatrix(); g.pose().translate(center ? x + (room - w * k) / 2 : x, y + (1 - k) * 4); g.pose().scale(k, k); Type.text(g, s, 0, 0, color, color != Hud.NIGHT); g.pose().popMatrix();
 	}
 
 	private static final class Words extends AbstractWidget {
 		private final Object text; private final int color;
 		Words(int x, int y, int w, int h, Object s, int color) { super(x, y, w, h, s instanceof String t ? Component.literal(t) : Component.empty()); text = s; this.color = color; active = false; }
-		@Override protected void extractWidgetRenderState(GuiGraphicsExtractor g) { Font f = Minecraft.getInstance().font; if (text instanceof String s) g.text(f, s, getX(), getY(), color); else g.text(f, (net.minecraft.util.FormattedCharSequence) text, getX(), getY(), color); }
+		@Override protected void extractWidgetRenderState(GuiGraphicsExtractor g) { if (text instanceof String s) Type.text(g, s, getX(), getY(), color); else Type.text(g, (net.minecraft.util.FormattedCharSequence) text, getX(), getY(), color); }
 		@Override protected void updateWidgetNarration(NarrationElementOutput out) {}
 	}
 }

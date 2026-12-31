@@ -12,6 +12,12 @@ import org.junit.Test;
 public class MeshTest {
 	private static final Path ASSETS = Path.of("src/main/resources/assets/phyce");
 
+	/** Creatures and the lone eye have no far version; asking for one must give the model itself. */
+	@Test public void farAwayThereIsAlwaysAModel() {
+		for (Catalog.Entry e : Catalog.ALL) if (e.mesh().startsWith("wood/")) assertTrue(e.mesh(), Files.exists(ASSETS.resolve("meshes/" + Mesh.far(e.mesh()) + ".glb")));
+		assertEquals("wood/whale", Mesh.far("wood/whale")); assertEquals("wood/oak_far", Mesh.far("wood/oak"));
+	}
+
 	private static Mesh read(String id) throws IOException { try (InputStream in = Files.newInputStream(ASSETS.resolve("meshes/" + id + ".glb"))) { return Mesh.read(in); } }
 	private static JsonElement json(String path) throws IOException { return JsonParser.parseString(Files.readString(Path.of("src/main/resources/" + path))); }
 

@@ -5,7 +5,6 @@ import com.mojang.blaze3d.platform.InputConstants;
 import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.*;
 import net.minecraft.client.input.*;
 import net.minecraft.network.chat.Component;
@@ -27,7 +26,7 @@ final class TalkScreen extends Screen {
 	@Override
 	protected void init() {
 		JsonArray c = choices(); int w = Math.min(190, (width - 50) / 2);
-		for (int i = 0; i < c.size(); i++) { int n = i; addRenderableWidget(Button.builder(Component.literal(c.get(i).getAsString()), b -> answer(n)).bounds(width / 2 - c.size() * (w + 8) / 2 + i * (w + 8) + 4, height - 32, w, 20).build()); }
+		for (int i = 0; i < c.size(); i++) { int n = i; addRenderableWidget(Menu.button(width / 2 - c.size() * (w + 8) / 2 + i * (w + 8) + 4, height - 32, w, 20, c.get(i).getAsString(), () -> answer(n))); }
 	}
 
 	private void answer(int n) { if (!sent) { sent = true; PhyceClient.say("answer", "n", n); } }
@@ -65,10 +64,10 @@ final class TalkScreen extends Screen {
 		if (PhyceClient.line != null) {
 			int w = Math.min(420, width - 24), x = width / 2 - w / 2, y = top();
 			g.fill(x, y, x + w, height - 6, Hud.PANEL); g.fill(x, y, x + 2, height - 6, Hud.PINK);
-			g.text(font, PhyceClient.line.get("who").getAsString(), x + 12, y + 8, Hud.PINK);
-			List<FormattedCharSequence> rows = font.split(Component.literal(PhyceClient.line.get("text").getAsString()), w - 24);
-			for (int i = 0; i < rows.size(); i++) g.text(font, rows.get(i), x + 12, y + 21 + i * 10, Hud.TEXT);
-			if (choices().isEmpty()) g.text(font, "Space", x + w - 10 - font.width("Space"), height - 18, Hud.DIM);
+			Type.text(g, PhyceClient.line.get("who").getAsString(), x + 12, y + 8, Hud.PINK);
+			List<FormattedCharSequence> rows = Type.split(PhyceClient.line.get("text").getAsString(), w - 24);
+			for (int i = 0; i < rows.size(); i++) Type.text(g, rows.get(i), x + 12, y + 21 + i * 10, Hud.TEXT);
+			if (choices().isEmpty()) Type.text(g, "Space", x + w - 10 - Type.width("Space"), height - 18, Hud.DIM);
 		}
 		super.extractRenderState(g);
 	}

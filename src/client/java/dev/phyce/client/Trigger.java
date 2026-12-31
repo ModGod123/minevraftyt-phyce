@@ -78,9 +78,9 @@ public final class Trigger {
 		if (m.player.getVehicle() instanceof Car car) { line = Math.round(car.kmh()) + " km/h"; under = dev.phyce.core.Catalog.of("vehicle_" + car.kind()).name(); }
 		else if (s.getItem() instanceof Gun gun) { line = gun.rounds(s) + " / " + (Rules.on("dev.ammo") || m.player.hasInfiniteMaterials() ? "∞" : gun.spare(s)); under = s.getHoverName().getString(); }
 		if (line != null) {
-			g.pose().pushMatrix(); g.pose().translate(x, y - 12); g.pose().scale(2, 2); g.text(m.font, line, -m.font.width(line), 0, 0xffffffff, true); g.pose().popMatrix();
-			g.text(m.font, under, x - m.font.width(under), y + 8, 0xffd8d2e0, true);
+			g.pose().pushMatrix(); g.pose().translate(x, y - 12); g.pose().scale(2, 2); Type.text(g, line, -Type.width(line), 0, 0xffffffff, true); g.pose().popMatrix();
+			Type.text(g, under, x - Type.width(under), y + 8, 0xffd8d2e0, true);
 		}
-		if (!dev.phyce.story.Game.telling && !Trip.showing().isEmpty()) g.text(m.font, Trip.showing(), 12, y + 8, 0xff3ad8c0, true);
+		if (!dev.phyce.story.Game.telling && !Trip.showing().isEmpty()) Type.text(g, Trip.showing(), 12, y + 8, 0xff3ad8c0, true);
 	}
 }

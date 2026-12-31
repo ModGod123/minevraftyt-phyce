@@ -183,7 +183,7 @@ public final class Walk {
 		at.pushPose(); at.translate(-eye.x, -eye.y, -eye.z); Forest.floor(to, at, pack(ground), pack(glow), light); at.popPose();
 		for (Woods.Plant q : plants) {
 			double dx = q.x() - eye.x, dz = q.z() - eye.z, d = Math.hypot(dx, dz), wide = 7 * q.size(); if (dx * ahead.x() + dz * ahead.z() < -wide && d > wide) continue;
-			put(to, at, "wood/" + q.kind() + (d > 40 * Math.max(1, q.size() * 0.8) ? "_far" : ""), q.x(), Woods.hill(q.x(), q.z()) + BASE, q.z(), q.turn(), q.size(), eye, light, null);
+			put(to, at, d > 40 * Math.max(1, q.size() * 0.8) ? dev.phyce.core.Mesh.far("wood/" + q.kind()) : "wood/" + q.kind(), q.x(), Woods.hill(q.x(), q.z()) + BASE, q.z(), q.turn(), q.size(), eye, light, null);
 			if (q.kind().equals("eye")) put(to, at, "wood/eyeball", q.x() + 0.0187 * q.size(), Woods.hill(q.x(), q.z()) + BASE + 3.75 * q.size(), q.z(), q.turn() + Math.PI, 0.55 * q.size() * 0.5, eye, light, null);
 		}
 		if (Trip.MIX.normal()) { flies(to, at, eye, time); return; }

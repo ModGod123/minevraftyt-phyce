@@ -34,7 +34,7 @@ final class Supply extends Stuff {
 		BlockPos at = c.getClickedPos(), above = at.relative(c.getClickedFace()); Player p = c.getPlayer(); ItemStack s = c.getItemInHand();
 		switch (what) {
 			case "seeds", "cutting" -> { if (!level.isEmptyBlock(above)) return InteractionResult.FAIL; level.setBlockAndUpdate(above, ((BlockItem) Kit.ITEMS.get(what.equals("seeds") ? "grow_plant_0" : "grow_plant_old_0")).getBlock().defaultBlockState()); s.consume(1, p); }
-			case "soil" -> { if (!level.isEmptyBlock(above)) return InteractionResult.FAIL; level.setBlockAndUpdate(above, Things.FLOWERPOT.defaultBlockState()); s.consume(1, p); }
+			case "soil" -> { if (!level.isEmptyBlock(above)) return InteractionResult.FAIL; level.setBlockAndUpdate(above, ((BlockItem) Kit.ITEMS.get("grow_pot")).getBlock().defaultBlockState()); s.consume(1, p); }
 			case "feed" -> { if (!grow(level, at)) { say(p, "It wants a plant that is still growing"); return InteractionResult.FAIL; } s.consume(1, p); }
 			case "drip" -> { int n = 0; for (BlockPos b : BlockPos.betweenClosed(at.offset(-4, -1, -4), at.offset(4, 1, 4))) if (grow(level, b.immutable())) n++; if (n == 0) { say(p, "Nothing here needs water"); return InteractionResult.FAIL; } }
 			case "blades" -> { String plant = plant(level.getBlockState(at)); if (plant == null || !plant.endsWith("5")) { say(p, "Not ripe yet"); return InteractionResult.FAIL; } BlockState old = level.getBlockState(at); level.setBlockAndUpdate(at, ((BlockItem) Kit.ITEMS.get(plant.substring(0, plant.length() - 1) + "0")).getBlock().defaultBlockState().setValue(ModelBlock.TURN, old.getValue(ModelBlock.TURN))); give(p, "nightjar", plant.contains("old") ? 9 : 6); }

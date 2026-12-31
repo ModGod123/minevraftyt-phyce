@@ -18,31 +18,12 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** The mod's own blocks. */
+/** What the stories put into the world that nobody can hold: eyes on the walls, and figures. */
 public final class Things {
 	private Things() {}
-
-	public static final class PotBlock extends Block {
-		/** 0 is an empty pot, 6 is ready to cut. */
-		public static final IntegerProperty STAGE = IntegerProperty.create("stage", 0, 6);
-		public static final BooleanProperty DRY = BooleanProperty.create("dry");
-
-		PotBlock(Properties p) { super(p); registerDefaultState(defaultBlockState().setValue(STAGE, 0).setValue(DRY, false)); }
-
-		@Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(STAGE, DRY); }
-		@Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) { return POT; }
-	}
-
-	private static final class Small extends Block {
-		private final VoxelShape shape;
-		Small(Properties p, VoxelShape shape) { super(p); this.shape = shape; }
-		@Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) { return shape; }
-	}
 
 	/** An eye on a wall. It blinks, and it gives a little light. */
 	private static final class EyeBlock extends HorizontalDirectionalBlock {
@@ -51,13 +32,6 @@ public final class Things {
 		@Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) { return net.minecraft.world.phys.shapes.Shapes.empty(); }
 	}
 
-	private static final VoxelShape POT = Block.column(10, 0, 9);
-
-	public static final Block FLOWERPOT = add("pot", p -> new PotBlock(p.lightLevel(s -> s.getValue(PotBlock.STAGE) == 6 ? 8 : 0)));
-	public static final Block TELEPHONE = add("telephone", p -> new Small(p, Block.column(12, 0, 6)));
-	public static final Block LAPTOP = add("laptop", p -> new Small(p, Block.column(14, 0, 10)));
-
-	public static final Block TELEVISION = add("television", p -> new Block(p.lightLevel(s -> 7)));
 	public static final Block EYE = add("eye", p -> new EyeBlock(p.noCollision().lightLevel(s -> 4)));
 
 	public static final EntityType<Person> PERSON = Registry.register(BuiltInRegistries.ENTITY_TYPE, Phyce.id("person"),
