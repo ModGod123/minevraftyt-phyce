@@ -15,6 +15,9 @@ public final class Highs {
 	private static final Map<UUID, Highs> ALL = new HashMap<>();
 	private static final Map<String, net.minecraft.core.Holder<Attribute>> MOVES = Map.of("run", Attributes.MOVEMENT_SPEED, "leap", Attributes.JUMP_STRENGTH, "float", Attributes.GRAVITY);
 
+	/** What the client does to the view: rolls it, closes the eyes, makes them twitch. */
+	private static final java.util.List<String> FELT = java.util.List.of("sway", "lids", "wiggle");
+
 	public final Body body = new Body();
 	private String seen = "";
 	private double heal;
@@ -22,6 +25,9 @@ public final class Highs {
 	public static Highs of(ServerPlayer p) { return ALL.computeIfAbsent(p.getUUID(), k -> new Highs()); }
 	public static void forget(ServerPlayer p) { ALL.remove(p.getUUID()); }
 	public static void clear() { ALL.clear(); }
+
+	/** How fast time goes for somebody playing alone. With others about, it is everybody's time and stays as it is. */
+	public static double pace(MinecraftServer server) { var all = server.getPlayerList().getPlayers(); Highs h = Game.telling || all.size() != 1 ? null : ALL.get(all.getFirst().getUUID()); return h == null ? 1 : Math.clamp(1 - h.body.feel("slow"), 0.4, 1.4); }
 
 	public static void tick(MinecraftServer server) {
 		if (Game.telling) return;
@@ -45,7 +51,7 @@ public final class Highs {
 	public static JsonObject picture(Body body, double haze) {
 		JsonObject o = new JsonObject(), fx = new JsonObject();
 		body.mix().forEach((id, f) -> { JsonObject one = new JsonObject(); one.addProperty("s", Math.round(f.strength() * 100) / 100.0); one.addProperty("v", f.speed()); if (f.palette() != null) one.addProperty("p", f.palette()); fx.add(id, one); });
-		o.add("fx", fx); o.addProperty("haze", haze); o.addProperty("name", body.name());
+		o.add("fx", fx); for (String k : FELT) if (Math.abs(body.feel(k)) > 0.01) o.addProperty(k, Math.round(body.feel(k) * 50) / 50.0); o.addProperty("haze", haze); o.addProperty("name", body.name());
 		return o;
 	}
 }

@@ -46,8 +46,14 @@ final class Hud {
 	static boolean slots() { return List.of("STORY", "WALK", "SANDBOX").contains(text("mode")); }
 	static int leaf() { return state.has("leaf") ? state.get("leaf").getAsInt() : 0; }
 
+	/** Dark from the top and the bottom, soft at the edge. */
+	private static void lids(GuiGraphicsExtractor g, double l) {
+		int w = g.guiWidth(), h = g.guiHeight(), a = (int) (h * l * 0.72), b = (int) (h * l), c = (int) (h * (1 - l * 0.8)), d = (int) (h * (1 - l * 0.5));
+		g.fill(0, 0, w, a, 0xff0b0708); g.fillGradient(0, a, w, b, 0xff0b0708, 0x000b0708); g.fillGradient(0, c, w, d, 0x000b0708, 0xff0b0708); g.fill(0, d, w, h, 0xff0b0708);
+	}
+
 	static void draw(GuiGraphicsExtractor g) {
-		Minecraft m = Minecraft.getInstance();
+		Minecraft m = Minecraft.getInstance(); double lid = Trip.lids(); if (lid > 0.005) lids(g, lid);
 		if (!PhyceClient.here() || m.gui.screen() instanceof TrimScreen) return;
 		Font f = m.font; int w = g.guiWidth(), h = g.guiHeight();
 		if (Trip.haze() > 0.01) g.fillGradient(0, 0, w, h, (int) (Trip.haze() * 150) << 24 | 0xcfc6d8, (int) (Trip.haze() * 80) << 24 | 0xb9a8c8);

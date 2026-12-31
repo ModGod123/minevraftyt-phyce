@@ -19,7 +19,7 @@ public final class Cheats {
 
 	public static void tick(MinecraftServer server) {
 		if (Game.now == null) return;
-		float rate = (float) (20 * Rules.num("dev.time")); if (Math.abs(server.tickRateManager().tickrate() - rate) > 0.01) server.tickRateManager().setTickRate(rate);
+		float rate = (float) (20 * Rules.num("dev.time") * Math.round(Highs.pace(server) * 20) / 20); if (Math.abs(server.tickRateManager().tickrate() - rate) > 0.01) server.tickRateManager().setTickRate(rate);
 		int w = (int) Rules.num("world.weather"); if (w != weather) { weather = w; server.setWeatherParameters(w < 4 ? 1_000_000 : 0, w < 4 ? 0 : 1_000_000, w >= 4, w == 5); }
 		for (ServerPlayer p : server.getPlayerList().getPlayers()) {
 			scale(p, Attributes.MOVEMENT_SPEED, Rules.num("dev.speed")); scale(p, Attributes.JUMP_STRENGTH, Math.sqrt(Rules.num("dev.jump"))); scale(p, Attributes.GRAVITY, Rules.num("dev.gravity")); scale(p, Attributes.FALL_DAMAGE_MULTIPLIER, Rules.num("dev.jump") > 1 || Rules.num("dev.gravity") < 1 ? 0 : 1);

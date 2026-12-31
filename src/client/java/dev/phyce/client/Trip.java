@@ -28,7 +28,7 @@ public final class Trip {
 	/** What the block grows by. */
 	public static final int SIZE = 2 * 64 + 4 * 16 + 4 * N * 16 + PALETTE.length * 16;
 
-	private static float haze, wantHaze;
+	private static float haze, wantHaze, sway, lids, wiggle, wantSway, wantLids, wantWiggle;
 	/** What the strongest thing taken is called. */
 	static String name = "";
 	/** The flash limiter. On unless the player turns it off. */
@@ -40,15 +40,24 @@ public final class Trip {
 
 	private static float[] rgb(String hex) { int v = Integer.parseInt(hex.substring(1), 16); return new float[] {(v >> 16 & 255) / 255f, (v >> 8 & 255) / 255f, (v & 255) / 255f}; }
 
-	static void clear() { MIX.layer(Map.of()); MIX.mode(Map.of()); MIX.normal(false); wantHaze = haze = 0; name = ""; ground = Double.NaN; }
+	static void clear() { MIX.layer(Map.of()); MIX.mode(Map.of()); MIX.normal(false); wantHaze = haze = wantSway = wantLids = wantWiggle = sway = lids = wiggle = 0; name = ""; ground = Double.NaN; }
 
+	private static float felt(JsonObject o, String k) { return o.has(k) ? o.get(k).getAsFloat() : 0; }
 	static void hear(JsonObject o) {
-		Map<String, Body.Fx> fx = new HashMap<>(); JsonObject all = o.getAsJsonObject("fx"); wantHaze = o.get("haze").getAsFloat(); name = o.has("name") ? o.get("name").getAsString() : "";
+		Map<String, Body.Fx> fx = new HashMap<>(); JsonObject all = o.getAsJsonObject("fx"); wantHaze = o.get("haze").getAsFloat(); wantSway = felt(o, "sway"); wantLids = felt(o, "lids"); wantWiggle = felt(o, "wiggle"); name = o.has("name") ? o.get("name").getAsString() : "";
 		for (String id : all.keySet()) { JsonObject f = all.getAsJsonObject(id); fx.put(id, new Body.Fx(f.get("s").getAsDouble(), f.get("v").getAsDouble(), f.has("p") ? f.get("p").getAsString() : null)); }
 		MIX.layer(fx);
 	}
 
 	static float haze() { return haze; }
+	/** Unsteady on your feet: the view rolls slowly, and a pill makes it twitch. In radians about x, y and z. */
+	public static float[] sway() {
+		if (MIX.normal() || sway < 0.01 && wiggle < 0.05) return null;
+		double t = System.nanoTime() / 1e9, k = Minecraft.getInstance().options.screenEffectScale().get(), s = sway * 0.028 * k, w = limiter || Math.sin(t * 0.9) < 0.55 ? 0 : wiggle * 0.0035 * k;
+		return new float[] {(float) (s * 0.6 * Math.sin(t * 0.73)), (float) (s * 0.8 * Math.sin(t * 0.47) + w * Math.sin(t * 47)), (float) (s * Math.sin(t * 0.61) + s * 0.5 * Math.sin(t * 1.13))};
+	}
+	/** How far the eyelids have come down, 0 to 0.5. Now and then they nearly shut. */
+	static double lids() { double t = System.nanoTime() / 1e9; return MIX.normal() ? 0 : Math.min(0.5, lids * (0.24 + 0.1 * Math.sin(t * 0.5) + 0.5 * Math.pow(Math.max(0, Math.sin(t * 0.37)), 60))); }
 	/** Adds something to the text in the corner: the name of what you feel, or the wood you are in. */
 	static String showing() { return MIX.normal() ? "Normal vision" : !name.isEmpty() ? name : Walk.on() ? Walk.wood() : MIX.on().isEmpty() ? "" : MIX.name(); }
 	/** 0 when everything looks as it is. */
@@ -60,7 +69,7 @@ public final class Trip {
 
 	private static void ease() {
 		long t = System.nanoTime(); float dt = Math.min(0.1f, (t - last) / 1e9f); last = t; seconds += dt;
-		haze += (wantHaze - haze) * (1 - (float) Math.exp(-dt / 1.6)); MIX.calm = limiter; MIX.update(dt);
+		float ease = 1 - (float) Math.exp(-dt / 1.6); haze += (wantHaze - haze) * ease; sway += (wantSway - sway) * ease; lids += (wantLids - lids) * ease; wiggle += (wantWiggle - wiggle) * ease; MIX.calm = limiter; MIX.update(dt);
 		Minecraft m = Minecraft.getInstance(); frames = strength() > 0 ? frames + 1 : 0;
 		if (m.player != null && m.level != null) {
 			Vec3 v = m.player.getDeltaMovement(), look = m.player.getLookAngle(); float y = m.player.getYRot(), p = m.player.getXRot(), k = Math.min(1, dt * 8);
