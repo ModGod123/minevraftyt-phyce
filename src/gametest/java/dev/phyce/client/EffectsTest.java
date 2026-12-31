@@ -22,9 +22,11 @@ public class EffectsTest implements FabricClientGameTest {
 				for (int z = -44; z < 0; z++) for (int y = 0; y < 14; y++) for (int x : new int[] {-12, 12}) level.setBlock(at.offset(x, y, z), y % 4 > 1 && z % 4 != 0 ? net.minecraft.world.level.block.Blocks.GLASS.defaultBlockState() : bricks, 2);
 				for (int x = -12; x <= 12; x++) for (int y = 0; y < 18; y++) level.setBlock(at.offset(x, y, -44), bricks, 2);
 				ArtScene.put(level, at.offset(-7, 0, -12), "wood_oak", 3); ArtScene.put(level, at.offset(7, 0, -9), "street_lamp", 0); ArtScene.put(level, at.offset(-6, 0, -5), "street_bench", 2);
-				var car = new dev.phyce.entity.Car(Kit.CAR, level).set("taxi", 0xe6a817); car.snapTo(at.getX() + 3, at.getY(), at.getZ() - 9, 200, 0); level.addFreshEntity(car);
+				var car = new dev.phyce.entity.Car(Kit.CAR, level).set("taxi", 0xe6a817); car.wanted = true; car.snapTo(at.getX() + 3, at.getY(), at.getZ() - 9, 200, 0); level.addFreshEntity(car);
 			});
-			c.waitTicks(40); world.getConnection().waitForChunksRender(); ArtScene.big(c, "fx-00-clear"); int[] clear = picture(c, "clear"), again = picture(c, "clear-again"); double still = apart(clear, again);
+			// Minecraft darkens the corners at first and shows a line of chat; both have to be gone before the picture of nothing.
+			c.waitTicks(400); world.getConnection().waitForChunksRender(); ArtScene.big(c, "fx-00-clear"); int[] clear = picture(c, "clear"), again = picture(c, "clear-again"); double still = apart(clear, again);
+			if (server.computeOnServer(l -> l.getPlayerList().getPlayers().getFirst().level().getEntitiesOfClass(dev.phyce.entity.Car.class, l.getPlayerList().getPlayers().getFirst().getBoundingBox().inflate(40)).size()) != 1) throw new AssertionError("The parked taxi is gone");
 			List<String> same = new ArrayList<>(); String only = System.getProperty("phyce.fx", "");
 			for (String id : Mixer.IDS) {
 				if (!only.isEmpty() && !List.of(only.split(",")).contains(id)) continue;

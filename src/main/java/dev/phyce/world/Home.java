@@ -27,8 +27,8 @@ public final class Home {
 		for (int x = -5; x <= 4; x++) for (int z = -4; z <= 3; z++) for (int y = -1; y <= 3; y++) r.set(x, y, z, shell(x, y, z));
 		BlockState door = Blocks.MANGROVE_DOOR.defaultBlockState().setValue(DoorBlock.FACING, Direction.WEST);
 		r.set(-5, 0, 0, door); r.set(-5, 1, 0, door.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER));
-		r.put(1, 0, 0, "home_rug", 0); r.put(0, 0, 0, "home_coffee_table", 0); r.put(0, 0, -2, "home_couch", 8); r.put(0, 0, 2, "home_television", 0);
-		r.put(2, 0, 2, "home_speaker", 0); r.put(-3, 0, 2, "home_speaker", 0); r.put(3, 0, 1, "home_bookshelf", 8); r.put(3, 0, -3, "home_floor_lamp", 0); r.put(-3, 0, -3, "home_lava_lamp", 0); r.put(-4, 0, 2, "home_house_plant", 8); r.put(2, 0, -1, "home_pizza_box", 3);
+		r.put(1, 0, 0, "home_rug", 0); r.put(0, 0, 0, "home_coffee_table", 0); r.put(0, 0, -2, "home_couch", 8); r.put(0, 0, 2, "home_television", 8);
+		r.put(2, 0, 2, "home_speaker", 8); r.put(-3, 0, 2, "home_speaker", 8); r.put(3, 0, 1, "home_bookshelf", 8); r.put(3, 0, -3, "home_floor_lamp", 0); r.put(-3, 0, -3, "home_lava_lamp", 0); r.put(-4, 0, 2, "home_house_plant", 8); r.put(2, 0, -1, "home_pizza_box", 3);
 		r.set(-3, 2, -1, Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true));
 	}
 

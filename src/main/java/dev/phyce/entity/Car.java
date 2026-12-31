@@ -168,7 +168,7 @@ public class Car extends VehicleEntity {
 		if (Rules.on("dev.field") && getControllingPassenger() instanceof Player) for (Car c : level.getEntitiesOfClass(Car.class, getBoundingBox().inflate(9), c -> c != this)) { Vec3 d = c.position().subtract(position()).multiply(1, 0, 1); if (d.lengthSqr() > 0.01) c.jolt(d.normalize().scale(0.35)); }
 		if (burns() && ++burning > 110) blow(null);
 		if (siren() && tickCount % 24 == 0) level.playSound(null, blockPosition(), tickCount % 48 == 0 ? SoundEvents.NOTE_BLOCK_BIT.value() : SoundEvents.NOTE_BLOCK_PLING.value(), SoundSource.NEUTRAL, 1.6f, tickCount % 48 == 0 ? 1.2f : 0.9f);
-		if (tickCount % 20 == 0 && getY() < 20) discard();
+		if (tickCount % 20 == 0 && getY() < level().getMinY()) discard();
 	}
 
 	/** Smoke, fire and the flame of the nitro. */

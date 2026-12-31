@@ -64,9 +64,9 @@ final class Dev {
 			case "stars" -> town.heat.set(Math.clamp(n, 0, 5));
 			case "helicopter" -> town.chopper();
 			case "patrol" -> spawn(g, "police", 0xffffff, "drive", 1);
-			case "gang here" -> town.bring(Math.floorMod(n, 4));
+			case "gang here" -> { Rules.set("police.gangs", true); town.bring(Math.floorMod(n, 4)); }
 			case "gang go" -> { Vec3 c = Town.corner(Math.floorMod(n, 4)); go(g, c.x + (c.x > 0 ? 5 : -5), c.y, c.z); }
-			case "gang fight" -> { int q = Math.floorMod(n, 4); if (town.folk(60, p.position()).stream().noneMatch(f -> f.gang == q)) town.bring(q); town.folk(60, p.position()).stream().filter(f -> f.gang == q).forEach(f -> f.fight(p)); }
+			case "gang fight" -> { Rules.set("police.gangs", true); int q = Math.floorMod(n, 4); if (town.folk(60, p.position()).stream().noneMatch(f -> f.gang == q)) town.bring(q); town.folk(60, p.position()).stream().filter(f -> f.gang == q).forEach(f -> f.fight(p)); }
 			// 10 Gore
 			case "clean" -> { for (Entity e : level.getAllEntities()) if (e instanceof Debris || e instanceof Folk f && !f.isAlive()) e.discard(); }
 			// 11 Substances

@@ -31,12 +31,12 @@ public final class Den {
 		for (int x = -4; x <= 1; x++) set(level, x, 0, -4, Blocks.SPRUCE_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.TOP));
 		for (int z = -2; z <= 2; z++) for (int x = 3; x <= 4; x++) set(level, x, 0, z, Blocks.DARK_OAK_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.TOP));
 		for (int x = -4; x <= -3; x++) set(level, x, 0, 3, Blocks.DARK_OAK_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.TOP));
-		Rooms on = new Rooms(level, X, Y, Z); on.put(-4, 1, 3, "den_laptop", 0); on.put(-3, 1, 3, "den_telephone", 0);
+		Rooms on = new Rooms(level, X, Y, Z); on.put(-4, 1, 3, "den_laptop", 8); on.put(-3, 1, 3, "den_telephone", 0);
 		for (int i = 0; i < 2; i++) set(level, 4, i, -4, Blocks.WOOL.white()); // the old plant, under its sheet
 		Rooms r = new Rooms(level, X, Y, Z); r.put(1, 0, 3, "den_cot", 8);
 		BlockState door = Blocks.DARK_OAK_DOOR.defaultBlockState().setValue(DoorBlock.FACING, Direction.EAST);
 		set(level, -6, 0, 1, door); set(level, -6, 1, 1, door.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER));
-		r.put(-5, 0, -2, "den_stove", 4); r.put(4, 1, 0, "den_jar_shelf", 8); r.put(-2, 0, 3, "den_stool", 8); r.put(2, 0, 0, "den_stool", 12); r.put(3, 1, -2, "den_table_lamp", 0); r.put(3, 0, -4, "den_soil_sack", 2); r.put(0, 2, -2, "den_drying_line", 0); r.put(-1, 1, 3, "den_photographs", 0); r.put(-1, 0, 0, "den_rag_rug", 0);
+		r.put(-5, 0, -2, "den_stove", 12); r.put(4, 1, 0, "den_jar_shelf", 8); r.put(-2, 0, 3, "den_stool", 8); r.put(2, 0, 0, "den_stool", 12); r.put(3, 2, -2, "den_table_lamp", 0); r.put(3, 0, -4, "den_soil_sack", 2); r.put(0, 2, -2, "den_drying_line", 0); r.put(-1, 1, 3, "den_photographs", 8); r.put(-1, 0, 0, "den_rag_rug", 0);
 		for (int x : new int[] {-4, -1, 2}) set(level, x, 2, 0, Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true));
 	}
 
